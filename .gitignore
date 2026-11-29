@@ -23,3 +23,6 @@ docs/report_latex_bi/*.aux
 docs/report_latex_bi/*.log
 docs/report_latex_bi/*.out
 docs/report_latex_bi/main.pdf
+
+# your own voice-over recordings for the videos (scripts/video/replace_vo.py)
+recordings/

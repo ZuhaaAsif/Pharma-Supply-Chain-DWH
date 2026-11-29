@@ -1,12 +1,14 @@
 """
 Renders deliverables/Milestone.2.SDI.BI.Video.mp4 (1920x1080, 30 fps, <= 5 min) on Windows:
-  * narration   : Windows SAPI text-to-speech (System.Speech, voice Zira) -> one WAV per scene
+  * narration   : YOUR recordings from recordings/m2/ (1.m4a ... 14.m4a, one per section of docs/VIDEO_SCRIPT_M2.md);
+                  any section without a recording falls back to Windows SAPI text-to-speech (voice Zira)
   * picture     : title bar + REAL screenshot captured from the running stack (scripts/capture_screens.py);
                   tall dashboards scroll slowly from top to bottom while the scene plays
   * captions    : narration burnt in, sentence by sentence, timed by character count
   * assembly    : ffmpeg (imageio-ffmpeg binary), one clip per scene, then concatenated
 
     python scripts/video/build_video_m2.py            (scene text lives in scripts/video/narration_m2.py)
+    python scripts/video/build_video_m2.py --tts      (ignore recordings, computer voice only)
 """
 from __future__ import annotations
 
@@ -27,6 +29,9 @@ from narration_m2 import SCENES  # noqa: E402
 
 OUT = ROOT / "deliverables" / "Milestone.2.SDI.BI.Video.mp4"
 WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/sdi_video_m2"))
+VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "m2"))
+AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wma", ".webm", ".mp4", ".mov", ".3gp", ".amr"}
+USE_TTS_ONLY = "--tts" in sys.argv
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS = 1920, 1080, 30
 TOP, CAP = 96, 150                        # title bar / caption band heights
@@ -45,6 +50,26 @@ def tts(text: str, wav: Path) -> float:
     )
     wav.with_suffix(".txt").write_text(text, encoding="utf-8")
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+    with wave.open(str(wav)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def recording(n: int) -> Path | None:
+    """Section n's recording: 1.m4a, 01.wav, 'section 1.mp3', ... (first digits in the file name = section number)."""
+    if USE_TTS_ONLY or not VO_DIR.is_dir():
+        return None
+    hits = [p for p in sorted(VO_DIR.iterdir()) if p.suffix.lower() in AUDIO_EXT
+            and (m := re.search(r"\d+", p.stem)) and int(m.group()) == n]
+    return hits[0] if hits else None
+
+
+def own_voice(src: Path, wav: Path) -> float:
+    """Recording -> 48 kHz WAV: trim leading/trailing silence, even out loudness across sections, 0.3 s lead-in."""
+    af = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,"
+          "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
+          "loudnorm=I=-16:TP=-1.5:LRA=11,adelay=300:all=1")
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-vn", "-af", af, "-ar", "48000", "-ac", "2",
+                    "-c:a", "pcm_s16le", str(wav)], check=True)
     with wave.open(str(wav)) as w:
         return w.getnframes() / w.getframerate()
 
@@ -105,7 +130,8 @@ def captions(text: str, dur: float, stem: Path) -> list[tuple[Path, float, float
 def clip(i: int, scene: dict) -> Path:
     key = f"{i:02d}_{scene['key']}"
     wav = WORK / f"{key}.wav"
-    dur = tts(scene["say"], wav) + 1.0
+    rec = recording(i + 1)
+    dur = (own_voice(rec, wav) if rec else tts(scene["say"], wav)) + 1.0
     bg, shot = WORK / f"{key}_bg.png", WORK / f"{key}_shot.png"
     background(scene["title"], scene.get("step", ""), bg)
     if scene.get("image"):
@@ -135,7 +161,7 @@ def clip(i: int, scene: dict) -> Path:
                     "-map", f"{len(caps) + 2}:a", "-t", f"{dur:.2f}", "-r", str(FPS), "-c:v", "libx264", "-pix_fmt",
                     "yuv420p", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", str(out)],
                    check=True)
-    print(f"  {key}: {dur:5.1f}s")
+    print(f"  {key}: {dur:5.1f}s   {'voice: ' + rec.name if rec else 'voice: TTS'}")
     return out
 
 
@@ -152,7 +178,9 @@ def main() -> None:
             [FFMPEG, "-i", str(p)], capture_output=True, text=True).stderr).groups()
         return int(h) * 3600 + int(m) * 60 + float(s)
     total = sum(seconds(p) for p in parts)
-    print(f"wrote {OUT.relative_to(ROOT)}  (~{total:.0f}s)")
+    print(f"wrote {OUT.relative_to(ROOT)}  ({int(total // 60)}:{total % 60:04.1f})")
+    if total > 300:
+        print("WARNING: longer than the 5-minute limit - re-record the longest sections a little faster")
     (ROOT / "docs" / "VIDEO_SCRIPT_M2.md").write_text(
         "# Milestone.2.SDI.BI.Video — narration script\n\n" +
         "\n".join(f"## {i + 1}. {s['title']}\n\n{s['say']}\n" for i, s in enumerate(SCENES)), encoding="utf-8")
