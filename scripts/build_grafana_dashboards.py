@@ -196,6 +196,16 @@ qb.add("table", "Speed-up from pre-aggregation", f"""SELECT query_name AS "Query
        round((avg(duration_ms) FILTER (WHERE variant='baseline') / nullif(avg(duration_ms) FILTER (WHERE variant='optimized'),0))::numeric,1) AS "Speed-up x"
        FROM ops.query_log WHERE {BATCH} GROUP BY 1 HAVING count(*) FILTER (WHERE variant='optimized') > 0 ORDER BY 4 DESC""", w=12, h=8)
 
+BI_LATEST = "captured_at = (SELECT max(captured_at) FROM ops.bi_query_stats)"
+qb.add("stat", "BI widget queries served (Grafana -> bi.*)", f"""SELECT sum(calls) AS "Queries" FROM ops.bi_query_stats WHERE {BI_LATEST}""",
+       w=6, h=8, field_cfg=stat("short", color="#6250d6"), options=STAT_OPTS,
+       desc="Milestone 2: every BI dashboard refresh is counted by pg_stat_statements; sampled by the sdi_bi_refresh DAG.")
+qb.add("stat", "BI widget mean latency", f"""SELECT round((sum(total_ms) / nullif(sum(calls), 0))::numeric, 3) AS "ms"
+       FROM ops.bi_query_stats WHERE {BI_LATEST}""", w=6, h=8, field_cfg=stat("ms", 3, color="#6250d6"), options=STAT_OPTS)
+qb.add("table", "Slowest BI widget queries (Postgres serving layer)", f"""SELECT left(regexp_replace(query_text, '\\s+', ' ', 'g'), 110) AS "Query",
+       calls AS "Calls", round(mean_ms::numeric, 3) AS "Mean ms", round(max_ms::numeric, 2) AS "Max ms"
+       FROM ops.bi_query_stats WHERE {BI_LATEST} ORDER BY mean_ms DESC LIMIT 8""", w=12, h=8)
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for board in (b, s, st, qb):

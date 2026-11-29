@@ -1,0 +1,216 @@
+reject_id,source_key,batch_label,record_key,reason
+1,delivery,refresh_01_2026Q1,MFG-SHP-0000921|1,R2 null SKU (MedicineID)
+2,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+3,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+4,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+5,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+6,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+7,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+8,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+9,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+10,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+11,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+12,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+13,warehouse,refresh_01_2026Q1,INV-000112185,R7 duplicate key in batch
+14,warehouse,refresh_01_2026Q1,INV-000113955,R2 null SKU (MedicineID)
+15,warehouse,refresh_01_2026Q1,INV-000114215,R5 invalid date SnapshotDate
+16,warehouse,refresh_01_2026Q1,INV-000114453,R5 invalid date SnapshotDate
+17,warehouse,refresh_01_2026Q1,INV-000114983,R2 null SKU (MedicineID)
+18,warehouse,refresh_01_2026Q1,INV-000115338,R5 invalid date SnapshotDate
+19,warehouse,refresh_01_2026Q1,INV-000115710,R5 invalid date SnapshotDate
+20,warehouse,refresh_01_2026Q1,INV-000115962,R2 null SKU (MedicineID)
+21,warehouse,refresh_01_2026Q1,INV-000117260,R2 null SKU (MedicineID)
+22,warehouse,refresh_01_2026Q1,INV-000117444,R5 invalid date SnapshotDate
+23,warehouse,refresh_01_2026Q1,INV-000118903,R5 invalid date SnapshotDate
+24,warehouse,refresh_01_2026Q1,INV-000118957,R5 invalid date SnapshotDate
+25,warehouse,refresh_01_2026Q1,INV-000119143,R2 null SKU (MedicineID)
+26,warehouse,refresh_01_2026Q1,INV-000119711,R2 null SKU (MedicineID)
+27,warehouse,refresh_01_2026Q1,INV-000119730,R2 null SKU (MedicineID)
+28,warehouse,refresh_01_2026Q1,INV-000120041,R2 null SKU (MedicineID)
+29,warehouse,refresh_01_2026Q1,INV-000120814,R2 null SKU (MedicineID)
+30,warehouse,refresh_01_2026Q1,INV-000121227,R2 null SKU (MedicineID)
+31,warehouse,refresh_01_2026Q1,INV-000121777,R2 null SKU (MedicineID)
+32,warehouse,refresh_01_2026Q1,INV-000122559,R5 invalid date SnapshotDate
+33,warehouse,refresh_01_2026Q1,INV-000122838,R5 invalid date SnapshotDate
+34,warehouse,refresh_01_2026Q1,INV-000123555,R2 null SKU (MedicineID)
+35,warehouse,refresh_01_2026Q1,INV-000123735,R2 null SKU (MedicineID)
+36,warehouse,refresh_01_2026Q1,INV-000124528,R5 invalid date SnapshotDate
+37,warehouse,refresh_01_2026Q1,INV-000125414,R2 null SKU (MedicineID)
+38,warehouse,refresh_01_2026Q1,INV-000125527,R5 invalid date SnapshotDate
+39,warehouse,refresh_01_2026Q1,INV-000126600,R2 null SKU (MedicineID)
+40,warehouse,refresh_01_2026Q1,INV-000126750,R5 invalid date SnapshotDate
+41,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+42,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+43,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+44,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+45,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+46,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+47,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+48,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+49,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+50,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+51,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+52,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+53,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+54,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+55,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+56,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+57,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+58,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+59,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+60,sales,refresh_01_2026Q1,SALE-000500001,R7 duplicate key in batch
+61,sales,refresh_01_2026Q1,SALE-000500270,R4 non-positive UnitRetailPriceUSD
+62,sales,refresh_01_2026Q1,SALE-000501242,R4 non-positive UnitRetailPriceUSD
+63,sales,refresh_01_2026Q1,SALE-000501420,R2 null SKU (MedicineID)
+64,sales,refresh_01_2026Q1,SALE-000501718,R2 null SKU (MedicineID)
+65,sales,refresh_01_2026Q1,SALE-000501814,R4 non-positive UnitRetailPriceUSD
+66,sales,refresh_01_2026Q1,SALE-000501817,R5 invalid date SalesDate
+67,sales,refresh_01_2026Q1,SALE-000502421,R2 null SKU (MedicineID)
+68,sales,refresh_01_2026Q1,SALE-000503205,R4 non-positive UnitRetailPriceUSD
+69,sales,refresh_01_2026Q1,SALE-000503354,R2 null SKU (MedicineID)
+70,sales,refresh_01_2026Q1,SALE-000503482,R5 invalid date SalesDate
+71,sales,refresh_01_2026Q1,SALE-000503499,R5 invalid date SalesDate
+72,sales,refresh_01_2026Q1,SALE-000504088,R2 null SKU (MedicineID)
+73,sales,refresh_01_2026Q1,SALE-000504098,R2 null SKU (MedicineID)
+74,sales,refresh_01_2026Q1,SALE-000505279,R2 null SKU (MedicineID)
+75,sales,refresh_01_2026Q1,SALE-000505998,R2 null SKU (MedicineID)
+76,sales,refresh_01_2026Q1,SALE-000506775,R5 invalid date SalesDate
+77,sales,refresh_01_2026Q1,SALE-000507346,R2 null SKU (MedicineID)
+78,sales,refresh_01_2026Q1,SALE-000507456,R5 invalid date SalesDate
+79,sales,refresh_01_2026Q1,SALE-000508338,R5 invalid date SalesDate
+80,sales,refresh_01_2026Q1,SALE-000509043,R2 null SKU (MedicineID)
+81,sales,refresh_01_2026Q1,SALE-000509124,R2 null SKU (MedicineID)
+82,sales,refresh_01_2026Q1,SALE-000509927,R4 non-positive UnitRetailPriceUSD
+83,sales,refresh_01_2026Q1,SALE-000510114,R4 non-positive UnitRetailPriceUSD
+84,sales,refresh_01_2026Q1,SALE-000510216,R2 null SKU (MedicineID)
+85,sales,refresh_01_2026Q1,SALE-000510802,R4 non-positive UnitRetailPriceUSD
+86,sales,refresh_01_2026Q1,SALE-000511425,R2 null SKU (MedicineID)
+87,sales,refresh_01_2026Q1,SALE-000511917,R2 null SKU (MedicineID)
+88,sales,refresh_01_2026Q1,SALE-000511959,R4 non-positive UnitRetailPriceUSD
+89,sales,refresh_01_2026Q1,SALE-000512336,R2 null SKU (MedicineID)
+90,sales,refresh_01_2026Q1,SALE-000513674,R4 non-positive UnitRetailPriceUSD
+91,sales,refresh_01_2026Q1,SALE-000514896,R2 null SKU (MedicineID)
+92,sales,refresh_01_2026Q1,SALE-000515135,R4 non-positive UnitRetailPriceUSD
+93,sales,refresh_01_2026Q1,SALE-000515394,R2 null SKU (MedicineID)
+94,sales,refresh_01_2026Q1,SALE-000515677,R2 null SKU (MedicineID)
+95,sales,refresh_01_2026Q1,SALE-000516237,R2 null SKU (MedicineID)
+96,sales,refresh_01_2026Q1,SALE-000516477,R2 null SKU (MedicineID)
+97,sales,refresh_01_2026Q1,SALE-000516686,R5 invalid date SalesDate
+98,sales,refresh_01_2026Q1,SALE-000516708,R4 non-positive UnitRetailPriceUSD
+99,sales,refresh_01_2026Q1,SALE-000516994,R5 invalid date SalesDate
+100,sales,refresh_01_2026Q1,SALE-000517299,R5 invalid date SalesDate
+101,sales,refresh_01_2026Q1,SALE-000517445,R4 non-positive UnitRetailPriceUSD
+102,sales,refresh_01_2026Q1,SALE-000519261,R4 non-positive UnitRetailPriceUSD
+103,sales,refresh_01_2026Q1,SALE-000519769,R4 non-positive UnitRetailPriceUSD
+104,sales,refresh_01_2026Q1,SALE-000520027,R4 non-positive UnitRetailPriceUSD
+105,sales,refresh_01_2026Q1,SALE-000520526,R4 non-positive UnitRetailPriceUSD
+106,sales,refresh_01_2026Q1,SALE-000520676,R4 non-positive UnitRetailPriceUSD
+107,sales,refresh_01_2026Q1,SALE-000520945,R4 non-positive UnitRetailPriceUSD
+108,sales,refresh_01_2026Q1,SALE-000520961,R2 null SKU (MedicineID)
+109,sales,refresh_01_2026Q1,SALE-000521215,R2 null SKU (MedicineID)
+110,sales,refresh_01_2026Q1,SALE-000521357,R4 non-positive UnitRetailPriceUSD
+111,sales,refresh_01_2026Q1,SALE-000521578,R4 non-positive UnitRetailPriceUSD
+112,sales,refresh_01_2026Q1,SALE-000522847,R4 non-positive UnitRetailPriceUSD
+113,sales,refresh_01_2026Q1,SALE-000523725,R2 null SKU (MedicineID)
+114,sales,refresh_01_2026Q1,SALE-000524726,R4 non-positive UnitRetailPriceUSD
+115,sales,refresh_01_2026Q1,SALE-000524804,R2 null SKU (MedicineID)
+116,sales,refresh_01_2026Q1,SALE-000525202,R5 invalid date SalesDate
+117,sales,refresh_01_2026Q1,SALE-000525967,R5 invalid date SalesDate
+118,hospital_demand,refresh_01_2026Q1,HDEM-00027368,R5 invalid date DemandMonth
+119,hospital_demand,refresh_01_2026Q1,HDEM-00027676,R4 non-positive ForecastDemandPacks
+120,hospital_demand,refresh_01_2026Q1,HDEM-00027848,R5 invalid date DemandMonth
+121,hospital_demand,refresh_01_2026Q1,HDEM-00027965,R2 null SKU (MedicineID)
+122,hospital_demand,refresh_01_2026Q1,HDEM-00028193,R2 null SKU (MedicineID)
+123,hospital_demand,refresh_01_2026Q1,HDEM-00028451,R5 invalid date DemandMonth
+124,delivery,refresh_02_2026Q2,MFG-SHP-0000990|1,R2 null SKU (MedicineID)
+125,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+126,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+127,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+128,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+129,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+130,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+131,warehouse,refresh_02_2026Q2,INV-000128189,R7 duplicate key in batch
+132,warehouse,refresh_02_2026Q2,INV-000128578,R5 invalid date SnapshotDate
+133,warehouse,refresh_02_2026Q2,INV-000128858,R2 null SKU (MedicineID)
+134,warehouse,refresh_02_2026Q2,INV-000129105,R5 invalid date SnapshotDate
+135,warehouse,refresh_02_2026Q2,INV-000129305,R2 null SKU (MedicineID)
+136,warehouse,refresh_02_2026Q2,INV-000129460,R2 null SKU (MedicineID)
+137,warehouse,refresh_02_2026Q2,INV-000130334,R5 invalid date SnapshotDate
+138,warehouse,refresh_02_2026Q2,INV-000130460,R2 null SKU (MedicineID)
+139,warehouse,refresh_02_2026Q2,INV-000131772,R5 invalid date SnapshotDate
+140,warehouse,refresh_02_2026Q2,INV-000131835,R2 null SKU (MedicineID)
+141,warehouse,refresh_02_2026Q2,INV-000131875,R2 null SKU (MedicineID)
+142,warehouse,refresh_02_2026Q2,INV-000132012,R2 null SKU (MedicineID)
+143,warehouse,refresh_02_2026Q2,INV-000132019,R5 invalid date SnapshotDate
+144,warehouse,refresh_02_2026Q2,INV-000132230,R2 null SKU (MedicineID)
+145,warehouse,refresh_02_2026Q2,INV-000133234,R2 null SKU (MedicineID)
+146,warehouse,refresh_02_2026Q2,INV-000133887,R5 invalid date SnapshotDate
+147,warehouse,refresh_02_2026Q2,INV-000134246,R2 null SKU (MedicineID)
+148,warehouse,refresh_02_2026Q2,INV-000134568,R2 null SKU (MedicineID)
+149,warehouse,refresh_02_2026Q2,INV-000135746,R2 null SKU (MedicineID)
+150,warehouse,refresh_02_2026Q2,INV-000136025,R2 null SKU (MedicineID)
+151,warehouse,refresh_02_2026Q2,INV-000136579,R2 null SKU (MedicineID)
+152,warehouse,refresh_02_2026Q2,INV-000137134,R2 null SKU (MedicineID)
+153,warehouse,refresh_02_2026Q2,INV-000137310,R5 invalid date SnapshotDate
+154,warehouse,refresh_02_2026Q2,INV-000137799,R5 invalid date SnapshotDate
+155,warehouse,refresh_02_2026Q2,INV-000140661,R5 invalid date SnapshotDate
+156,warehouse,refresh_02_2026Q2,INV-000141238,R2 null SKU (MedicineID)
+157,warehouse,refresh_02_2026Q2,INV-000142338,R5 invalid date SnapshotDate
+158,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+159,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+160,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+161,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+162,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+163,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+164,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+165,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+166,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+167,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+168,sales,refresh_02_2026Q2,SALE-000525970,R7 duplicate key in batch
+169,sales,refresh_02_2026Q2,SALE-000526990,R4 non-positive UnitRetailPriceUSD
+170,sales,refresh_02_2026Q2,SALE-000527382,R2 null SKU (MedicineID)
+171,sales,refresh_02_2026Q2,SALE-000527569,R4 non-positive UnitRetailPriceUSD
+172,sales,refresh_02_2026Q2,SALE-000528171,R4 non-positive UnitRetailPriceUSD
+173,sales,refresh_02_2026Q2,SALE-000528497,R5 invalid date SalesDate
+174,sales,refresh_02_2026Q2,SALE-000528776,R5 invalid date SalesDate
+175,sales,refresh_02_2026Q2,SALE-000529909,R2 null SKU (MedicineID)
+176,sales,refresh_02_2026Q2,SALE-000530327,R4 non-positive UnitRetailPriceUSD
+177,sales,refresh_02_2026Q2,SALE-000531192,R5 invalid date SalesDate
+178,sales,refresh_02_2026Q2,SALE-000531239,R4 non-positive UnitRetailPriceUSD
+179,sales,refresh_02_2026Q2,SALE-000531284,R4 non-positive UnitRetailPriceUSD
+180,sales,refresh_02_2026Q2,SALE-000531312,R2 null SKU (MedicineID)
+181,sales,refresh_02_2026Q2,SALE-000531697,R4 non-positive UnitRetailPriceUSD
+182,sales,refresh_02_2026Q2,SALE-000531702,R2 null SKU (MedicineID)
+183,sales,refresh_02_2026Q2,SALE-000532182,R5 invalid date SalesDate
+184,sales,refresh_02_2026Q2,SALE-000534112,R5 invalid date SalesDate
+185,sales,refresh_02_2026Q2,SALE-000534301,R2 null SKU (MedicineID)
+186,sales,refresh_02_2026Q2,SALE-000534517,R4 non-positive UnitRetailPriceUSD
+187,sales,refresh_02_2026Q2,SALE-000534676,R4 non-positive UnitRetailPriceUSD
+188,sales,refresh_02_2026Q2,SALE-000534737,R2 null SKU (MedicineID)
+189,sales,refresh_02_2026Q2,SALE-000534744,R5 invalid date SalesDate
+190,sales,refresh_02_2026Q2,SALE-000535050,R2 null SKU (MedicineID)
+191,sales,refresh_02_2026Q2,SALE-000535569,R2 null SKU (MedicineID)
+192,sales,refresh_02_2026Q2,SALE-000535882,R2 null SKU (MedicineID)
+193,sales,refresh_02_2026Q2,SALE-000537177,R4 non-positive UnitRetailPriceUSD
+194,sales,refresh_02_2026Q2,SALE-000537693,R5 invalid date SalesDate
+195,sales,refresh_02_2026Q2,SALE-000537838,R2 null SKU (MedicineID)
+196,sales,refresh_02_2026Q2,SALE-000538276,R2 null SKU (MedicineID)
+197,sales,refresh_02_2026Q2,SALE-000538769,R2 null SKU (MedicineID)
+198,sales,refresh_02_2026Q2,SALE-000539099,R5 invalid date SalesDate
+199,sales,refresh_02_2026Q2,SALE-000539102,R5 invalid date SalesDate
+200,sales,refresh_02_2026Q2,SALE-000539402,R5 invalid date SalesDate
+201,sales,refresh_02_2026Q2,SALE-000539451,R5 invalid date SalesDate
+202,sales,refresh_02_2026Q2,SALE-000539693,R2 null SKU (MedicineID)
+203,sales,refresh_02_2026Q2,SALE-000540707,R5 invalid date SalesDate
+204,sales,refresh_02_2026Q2,SALE-000541044,R2 null SKU (MedicineID)
+205,sales,refresh_02_2026Q2,SALE-000541550,R5 invalid date SalesDate
+206,sales,refresh_02_2026Q2,SALE-000542407,R4 non-positive UnitRetailPriceUSD
+207,sales,refresh_02_2026Q2,SALE-000542708,R5 invalid date SalesDate
+208,sales,refresh_02_2026Q2,SALE-000542905,R5 invalid date SalesDate
+209,sales,refresh_02_2026Q2,SALE-000543285,R5 invalid date SalesDate
+210,hospital_demand,refresh_02_2026Q2,HDEM-00029815,R4 non-positive ForecastDemandPacks
+211,hospital_demand,refresh_02_2026Q2,HDEM-00029833,R4 non-positive ForecastDemandPacks
+212,hospital_demand,refresh_02_2026Q2,HDEM-00030002,R5 invalid date DemandMonth
+213,hospital_demand,refresh_02_2026Q2,HDEM-00030584,R2 null SKU (MedicineID)
+214,hospital_demand,refresh_02_2026Q2,HDEM-00031355,R5 invalid date DemandMonth
+215,hospital_demand,refresh_02_2026Q2,HDEM-00031662,R5 invalid date DemandMonth

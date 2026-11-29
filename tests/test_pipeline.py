@@ -85,3 +85,46 @@ def test_scd2_has_one_current_row_per_sku():
         bad = con.execute("""SELECT medicine_id FROM mart.dim_medicine WHERE medicine_sk > 0
                              GROUP BY 1 HAVING sum(is_current::INT) <> 1""").fetchall()
         assert bad == []
+
+
+# ------------------------------------------------------------------ milestone 2: BI serving layer
+def test_refresh_numbering_is_stable():
+    from pipeline.bi.publish import refresh_no_for
+    assert refresh_no_for("base") == 0
+    assert refresh_no_for("refresh_01_2026Q1") == 1
+    assert refresh_no_for("refresh_02_2026Q2") == 2
+
+
+def test_bi_dashboards_only_read_the_serving_layer():
+    """BI panels must never touch the DuckDB mart / staging directly (single-writer lock + layering)."""
+    import json
+    root = Path(__file__).resolve().parents[1] / "grafana" / "bi_dashboards"
+    boards = list(root.glob("*.json"))
+    assert len(boards) == 4
+    for f in boards:
+        for p in json.loads(f.read_text())["panels"]:
+            for t in p.get("targets", []):
+                sql = t["rawSql"].lower()
+                assert "bi." in sql and "staging." not in sql and "mart." not in sql, (f.name, p["title"])
+
+
+def _bi_ready() -> bool:
+    try:
+        from pipeline.db import pg_fetch
+        return _mart_ready() and pg_fetch("SELECT count(*) FROM bi.refresh_log")[0][0] > 0
+    except Exception:
+        return False
+
+
+@pytest.mark.skipif(not _bi_ready(), reason="BI layer not published yet")
+def test_bi_layer_reconciles_with_mart():
+    from pipeline.bi.publish import reconcile
+    res = reconcile()
+    assert res["mart_consumed"] == res["bi_consumed"]
+
+
+@pytest.mark.skipif(not _bi_ready(), reason="BI layer not published yet")
+def test_bi_history_has_one_row_per_load():
+    from pipeline.db import pg_fetch
+    n_log, n_kpi = pg_fetch("SELECT count(*), (SELECT count(DISTINCT refresh_no) FROM bi.kpi_history) FROM bi.refresh_log")[0]
+    assert n_log == n_kpi >= 1

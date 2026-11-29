@@ -29,7 +29,7 @@
       "malformed_injected": 0,
       "malformed_breakdown": {},
       "notes": "full snapshot; 6 SKUs re-priced (+3..8%) -> SCD2 versions: MED018, MED010, MED029, MED056, MED048, MED045",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/01_master_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/01_master_data.csv"
     },
     {
       "source_key": "manufacturing",
@@ -42,7 +42,7 @@
       "malformed_injected": 0,
       "malformed_breakdown": {},
       "notes": "",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/02_manufacturing_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/02_manufacturing_data.csv"
     },
     {
       "source_key": "delivery",
@@ -54,10 +54,10 @@
       "rows_generated": 53,
       "malformed_injected": 1,
       "malformed_breakdown": {
-        "bad_date": 1
+        "null_sku": 1
       },
       "notes": "53 shipments resampled as whole units (multi-line shipments preserved)",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/03_manufacturer_delivery_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/03_manufacturer_delivery_data.csv"
     },
     {
       "source_key": "warehouse",
@@ -67,14 +67,14 @@
       "template_rows": 11576,
       "growth_factor": 1.25,
       "rows_generated": 14470,
-      "malformed_injected": 31,
+      "malformed_injected": 33,
       "malformed_breakdown": {
-        "bad_date": 9,
-        "duplicate_pk": 9,
-        "null_sku": 13
+        "null_sku": 16,
+        "duplicate_pk": 7,
+        "bad_date": 10
       },
-      "notes": "246 lot trajectories resampled; DaysToExpiry recomputed",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/04_warehouse_data.csv"
+      "notes": "243 lot trajectories resampled; DaysToExpiry recomputed",
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/04_warehouse_data.csv"
     },
     {
       "source_key": "sales",
@@ -86,13 +86,13 @@
       "rows_generated": 17337,
       "malformed_injected": 52,
       "malformed_breakdown": {
-        "bad_number": 15,
-        "duplicate_pk": 18,
-        "null_sku": 9,
-        "bad_date": 10
+        "bad_date": 16,
+        "duplicate_pk": 11,
+        "bad_number": 11,
+        "null_sku": 14
       },
       "notes": "price/COGS re-derived from current master; lineage re-pointed to new lots; anomalous spike days excluded from template: ['2024-01-01', '2025-01-01']",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/05_pharmacy_sales_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/05_pharmacy_sales_data.csv"
     },
     {
       "source_key": "hospital_demand",
@@ -104,11 +104,12 @@
       "rows_generated": 2268,
       "malformed_injected": 6,
       "malformed_breakdown": {
-        "bad_number": 4,
-        "duplicate_pk": 2
+        "bad_number": 2,
+        "bad_date": 3,
+        "null_sku": 1
       },
       "notes": "complete 12x63xmonth panel; quantities x growth; stock rolled forward from last closing",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/06_hospital_demand_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/06_hospital_demand_data.csv"
     },
     {
       "source_key": "iot",
@@ -118,13 +119,13 @@
       "template_rows": 22346,
       "growth_factor": 0.99043144735774,
       "rows_generated": 22132,
-      "malformed_injected": 29,
+      "malformed_injected": 34,
       "malformed_breakdown": {
-        "bad_date": 16,
-        "duplicate_pk": 13
+        "duplicate_pk": 17,
+        "bad_date": 17
       },
       "notes": "routed to stream_queue (replayed by the streaming DAG); breach flags recomputed",
-      "output": "/home/claude/repo/data/oversampled/refresh_02_2026Q2/07_iot_streaming_data.csv"
+      "output": "/opt/airflow/project/data/oversampled/refresh_02_2026Q2/07_iot_streaming_data.csv"
     }
   ]
 }

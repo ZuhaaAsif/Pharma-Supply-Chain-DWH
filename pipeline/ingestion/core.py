@@ -29,6 +29,7 @@ from pipeline.ingestion.ddl import ods_table, q, stg_table
 from pipeline.schemas import SOURCE_SCHEMAS
 
 log = logging.getLogger(__name__)
+INGEST_CHUNK_ROWS = int(os.getenv("SDI_INGEST_CHUNK_ROWS", "100000"))
 
 
 # ============================================================================ file watcher
@@ -103,24 +104,37 @@ def ingest_file(path: str, batch_label: str | None = None, source_key: str | Non
     batch_label, source_key = batch_label or lbl, source_key or key
     src = config.SOURCES[source_key]
     batch_id = f"{batch_label}__{src.table}"
+    # Idempotent retry: if a previous attempt finished AFTER the Airflow task gave up waiting (HTTP timeout on a
+    # slow machine), the file is already archived + registered. Report that load instead of failing with a 404.
+    archived = config.PROCESSED_DIR / batch_label / p.name
+    if not p.exists() and archived.exists():
+        prev = pg_fetch("""SELECT rows_loaded, duration_s FROM ops.batch_load_log
+                           WHERE batch_id = %s AND stage = 'ODS_LOAD' AND status = 'SUCCESS'
+                           ORDER BY load_id DESC LIMIT 1""", (batch_id,))
+        if prev:
+            log.info("ODS load %s already completed by an earlier attempt - idempotent success", batch_id)
+            return {"batch_id": batch_id, "batch_label": batch_label, "source_key": source_key, "rows": prev[0][0],
+                    "duration_s": round(prev[0][1], 3), "status": "ALREADY_LOADED"}
     started = datetime.now(timezone.utc)
     t0 = time.perf_counter()
     digest = sha256(p)
     size_mb = p.stat().st_size / 1e6
     rows_read = rows_loaded = 0
     try:
-        df = pd.read_csv(p, dtype=str, keep_default_na=False, na_values=[""])
-        rows_read = len(df)                                  # spec: len(df) after loading
         expected = list(SOURCE_SCHEMAS[src.file])
-        missing = set(expected) - set(df.columns)
-        if missing:
-            raise ValueError(f"schema mismatch, missing columns: {sorted(missing)}")
-        df = df[expected]
-        df["_batch_id"], df["_batch_label"], df["_source_file"] = batch_id, batch_label, p.name
-        df["_row_num"] = np.arange(1, rows_read + 1)
-        with pg() as c, c.cursor() as cur:
+        with pg() as c, c.cursor() as cur:                   # ONE transaction: the file loads completely or not at all
             cur.execute(f"DELETE FROM {ods_table(source_key)} WHERE _batch_id = %s", (batch_id,))  # idempotent re-run
-            _copy_df(cur, ods_table(source_key), df)
+            # Chunked read: memory stays flat whatever the file size (the 218 MB sales file needed ~3 GB as a
+            # single all-string DataFrame and got the API worker OOM-killed on a 4 GB docker VM).
+            for df in pd.read_csv(p, dtype=str, keep_default_na=False, na_values=[""], chunksize=INGEST_CHUNK_ROWS):
+                missing = set(expected) - set(df.columns)
+                if missing:
+                    raise ValueError(f"schema mismatch, missing columns: {sorted(missing)}")
+                df = df[expected].copy()
+                df["_batch_id"], df["_batch_label"], df["_source_file"] = batch_id, batch_label, p.name
+                df["_row_num"] = np.arange(rows_read + 1, rows_read + len(df) + 1)
+                rows_read += len(df)                         # spec: len(df) after loading (summed over chunks)
+                _copy_df(cur, ods_table(source_key), df)
             cur.execute("""INSERT INTO ops.file_registry (file_sha256, file_name, source_key, batch_label, size_bytes, status)
                            VALUES (%s,%s,%s,%s,%s,'LOADED')
                            ON CONFLICT (file_sha256) DO UPDATE SET status='LOADED'""",

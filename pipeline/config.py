@@ -29,6 +29,8 @@ INGEST_API_URL = os.getenv("SDI_INGEST_API_URL", "http://localhost:8000")
 # "api" -> Airflow tasks call the FastAPI ingestion service over HTTP (default, as required)
 # "inprocess" -> call the same functions directly (unit tests / no API running)
 INGEST_MODE = os.getenv("SDI_INGEST_MODE", "api")
+# how long an Airflow task waits for one file load (the 218 MB sales file took ~26 min on a swapping 8 GB laptop)
+INGEST_HTTP_TIMEOUT_S = int(os.getenv("SDI_INGEST_HTTP_TIMEOUT_S", "3600"))
 
 # ----------------------------------------------------------------------------- sources
 @dataclass(frozen=True)

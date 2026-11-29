@@ -7,3 +7,10 @@ providers:
     updateIntervalSeconds: 30
     options:
       path: /var/lib/grafana/dashboards
+  - name: SDI business-intelligence dashboards
+    folder: SDI Business Intelligence
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/bi-dashboards

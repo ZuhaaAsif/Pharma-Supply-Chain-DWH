@@ -1,0 +1,58 @@
+\section{Results: the DWH and dashboards refreshed twice}
+The demo started from an empty stack (\texttt{scripts/run\_demo\_m2.py}): base load, then refresh 1 and refresh 2,
+triggering only \texttt{sdi\_oversampling}; every other run was started by Airflow Assets. Across \DagRuns{} SDI DAG runs
+\TaskInstances{} task instances ended successful and none failed in the final state; \TasksRetried{} needed a retry
+(see Section~\ref{sec:problems}). After every publish, \texttt{reconcile\_bi} matched the mart exactly (refresh 2:
+\$6\,467\,555.53 net revenue and 543\,177 transactions in both).
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lLLL@{}}
+\toprule
+ & Base load (2023--2025) & Refresh 1 (+2026 Q1) & Refresh 2 (+2026 Q2)\\\midrule
+Data through & \DataThroughBase & \DataThroughOne & \DataThroughTwo\\
+\texttt{fact\_sales} / \texttt{fact\_hospital\_demand} rows & \SalesRowsBase{} / \HospRowsBase & \SalesRowsOne{} / \HospRowsOne & \SalesRowsTwo{} / \HospRowsTwo\\
+Net revenue, cumulative & \NetSalesBase & \NetSalesOne & \NetSalesTwo\\
+Net revenue, newest 3 months & \LatestNetBase & \LatestNetOne & \LatestNetTwo\\
+Gross margin \% (Retail / Hospital / E-com) & \GmRetBase{} / \GmHospBase{} / \GmEcomBase & \GmRetOne{} / \GmHospOne{} / \GmEcomOne & \GmRetTwo{} / \GmHospTwo{} / \GmEcomTwo\\
+Actual / forecast \;\textperiodcentered\; fill rate & \AtoFBase{} \;\textperiodcentered\; \FillRateBase & \AtoFOne{} \;\textperiodcentered\; \FillRateOne & \AtoFTwo{} \;\textperiodcentered\; \FillRateTwo\\
+Unfulfilled packs, newest 3 months & \UnfulWinBase & \UnfulWinOne & \UnfulWinTwo\\
+Stockout days, cumulative & \StockoutBase & \StockoutOne & \StockoutTwo\\
+\#1 fast mover (newest 3 months) & \TopMoverBase & \TopMoverOne & \TopMoverTwo\\
+BI publish (s) & \PublishSecBase & \PublishSecOne & \PublishSecTwo\\
+\bottomrule
+\end{tabularx}\end{center}
+\begin{figure}[h]\centering
+\includegraphics[width=0.495\linewidth]{fig_A_base.png}\hfill
+\includegraphics[width=0.495\linewidth]{fig_A_r2.png}
+\caption{Dashboard A before (base) and after refresh 2, real screenshots. The freshness strip changes from ``Base load /
+31 Dec 2025'' to ``Refresh 2 / 30 Jun 2026''; red dashed annotations mark where each refresh started.}
+\end{figure}
+
+\subsection{The story each dashboard tells}
+\textbf{0 Overview.} It proves the refresh: the refresh log gains one row per load, cumulative revenue grows
+\NetSalesBase{} $\rightarrow$ \NetSalesOne{} $\rightarrow$ \NetSalesTwo{} (history appended, never replaced), and the
+KPI-change table puts the three states side by side. Revenue of the newest quarter
+(\LatestNetBase{} $\rightarrow$ \LatestNetOne{} $\rightarrow$ \LatestNetTwo) follows last year's seasonality: the generator
+resamples the same quarter of the previous year, and spring was the weakest season in 2025 too.
+
+\textbf{A Hospital forecast vs actual.} Hospitals consume slightly more than they forecast (ratio \AtoFTwo; every hospital is
+between 1.007 and 1.013), so forecasts are well calibrated but systematically low. The fill rate stays at about 92.7\,\%,
+but unmet demand is accelerating: unfulfilled packs per quarter rose \UnfulWinBase{} $\rightarrow$ \UnfulWinOne{}
+$\rightarrow$ \UnfulWinTwo{} and stockout days \StockoutBase{} $\rightarrow$ \StockoutTwo, concentrated in pain/inflammatory
+and neurological medicines at academic medical centres (Pacific University Hospital tops the gap table). This is the hand-off
+to Phase 2 (inventory \& replenishment).
+
+\textbf{B Channel revenue \& margin.} Retail brings 60\,\% of revenue, Hospital 23\,\% and E-commerce 17\,\%, and the split is
+stable across refreshes. Gross margin is about 23.4\,\% in \emph{every} channel and every disease category: pricing is a
+fixed markup on wholesale cost, so channel choice changes volume, not profitability. The January peaks are bulk-posting days
+in the source data (the generator excludes them as templates, Milestone 1).
+
+\textbf{C Fast vs slow movers.} The ranking re-orders with every quarter: \TopMoverBase{} leads in Q4 2025, \TopMoverOne{} and
+the proton-pump inhibitors in Q1 2026, \TopMoverTwo{} in Q2 2026; Bisoprolol moves from slowest to 2nd fastest. Only 3 of 63
+SKUs are cold-chain (two insulins, semaglutide). They are slow movers ($\approx$2\,\% of units), which matters for the
+cold-chain stock policy in Phases 2 and 3.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{fig_overview_r2.png}
+\caption{Dashboard 0 after refresh 2 (real screenshot): cumulative and newest-quarter revenue per refresh, hospital service
+KPIs, the refresh log (one row per load) and how the top-10 movers and headline KPIs moved.}
+\end{figure}

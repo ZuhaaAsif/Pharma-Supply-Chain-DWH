@@ -1,0 +1,208 @@
+query_log_id,executed_at,batch_label,query_name,widget,dashboard,variant,duration_ms,rows_returned,status,error_message,triggered_by
+1,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,21.537,12,SUCCESS,,airflow
+2,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,31.808,12,SUCCESS,,airflow
+3,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,20.601,12,SUCCESS,,airflow
+4,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,7.661,12,SUCCESS,,airflow
+5,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,20.845,12,SUCCESS,,airflow
+6,2026-11-29 16:17:48.642780+00:00,base,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,9.951,12,SUCCESS,,airflow
+7,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,33.814,252,SUCCESS,,airflow
+8,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,44.598,252,SUCCESS,,airflow
+9,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,35.489,252,SUCCESS,,airflow
+10,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,17.725,252,SUCCESS,,airflow
+11,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,18.008,252,SUCCESS,,airflow
+12,2026-11-29 16:17:48.642780+00:00,base,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,21.528,252,SUCCESS,,airflow
+13,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,17.44,36,SUCCESS,,airflow
+14,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,23.797,36,SUCCESS,,airflow
+15,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,39.619,36,SUCCESS,,airflow
+16,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,14.785,36,SUCCESS,,airflow
+17,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,20.997,36,SUCCESS,,airflow
+18,2026-11-29 16:17:48.642780+00:00,base,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,15.859,36,SUCCESS,,airflow
+19,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,64.98,3,SUCCESS,,airflow
+20,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,63.48,3,SUCCESS,,airflow
+21,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,49.175,3,SUCCESS,,airflow
+22,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,27.421,3,SUCCESS,,airflow
+23,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,21.419,3,SUCCESS,,airflow
+24,2026-11-29 16:17:48.642780+00:00,base,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,9.702,3,SUCCESS,,airflow
+25,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,79.738,108,SUCCESS,,airflow
+26,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,87.285,108,SUCCESS,,airflow
+27,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,95.629,108,SUCCESS,,airflow
+28,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,30.251,108,SUCCESS,,airflow
+29,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,23.363,108,SUCCESS,,airflow
+30,2026-11-29 16:17:48.642780+00:00,base,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,18.186,108,SUCCESS,,airflow
+31,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,97.297,21,SUCCESS,,airflow
+32,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,61.098,21,SUCCESS,,airflow
+33,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,72.356,21,SUCCESS,,airflow
+34,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,18.41,21,SUCCESS,,airflow
+35,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,9.75,21,SUCCESS,,airflow
+36,2026-11-29 16:17:48.642780+00:00,base,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,16.956,21,SUCCESS,,airflow
+37,2026-11-29 16:17:48.642780+00:00,base,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,36.23,10,SUCCESS,,airflow
+38,2026-11-29 16:17:48.642780+00:00,base,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,36.926,10,SUCCESS,,airflow
+39,2026-11-29 16:17:48.642780+00:00,base,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,54.62,10,SUCCESS,,airflow
+40,2026-11-29 16:17:48.642780+00:00,base,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,62.96,10,SUCCESS,,airflow
+41,2026-11-29 16:17:48.642780+00:00,base,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,157.53,10,SUCCESS,,airflow
+42,2026-11-29 16:17:48.642780+00:00,base,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,134.0,10,SUCCESS,,airflow
+43,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,76.487,63,SUCCESS,,airflow
+44,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,62.59,63,SUCCESS,,airflow
+45,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,84.774,63,SUCCESS,,airflow
+46,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,28.393,63,SUCCESS,,airflow
+47,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,27.079,63,SUCCESS,,airflow
+48,2026-11-29 16:17:48.642780+00:00,base,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,31.053,63,SUCCESS,,airflow
+49,2026-11-29 16:17:48.642780+00:00,base,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,108.077,38,SUCCESS,,airflow
+50,2026-11-29 16:17:48.642780+00:00,base,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,118.913,38,SUCCESS,,airflow
+51,2026-11-29 16:17:48.642780+00:00,base,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,105.667,38,SUCCESS,,airflow
+52,2026-11-29 16:17:48.642780+00:00,base,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,143.434,32,SUCCESS,,airflow
+53,2026-11-29 16:17:48.642780+00:00,base,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,122.338,32,SUCCESS,,airflow
+54,2026-11-29 16:17:48.642780+00:00,base,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,118.88,32,SUCCESS,,airflow
+55,2026-11-29 16:17:48.642780+00:00,base,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,21.006,7,SUCCESS,,airflow
+56,2026-11-29 16:17:48.642780+00:00,base,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,23.194,7,SUCCESS,,airflow
+57,2026-11-29 16:17:48.642780+00:00,base,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,14.938,7,SUCCESS,,airflow
+58,2026-11-29 16:17:48.642780+00:00,base,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,164.633,3,SUCCESS,,airflow
+59,2026-11-29 16:17:48.642780+00:00,base,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,265.671,3,SUCCESS,,airflow
+60,2026-11-29 16:17:48.642780+00:00,base,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,145.586,3,SUCCESS,,airflow
+61,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,69.214,252,SUCCESS,,airflow
+62,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,59.886,252,SUCCESS,,airflow
+63,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,68.034,252,SUCCESS,,airflow
+64,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,24.964,252,SUCCESS,,airflow
+65,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,30.509,252,SUCCESS,,airflow
+66,2026-11-29 16:17:48.642780+00:00,base,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,24.767,252,SUCCESS,,airflow
+67,2026-11-29 16:17:48.642780+00:00,base,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,16.466,0,SUCCESS,,airflow
+68,2026-11-29 16:17:48.642780+00:00,base,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,15.976,0,SUCCESS,,airflow
+69,2026-11-29 16:17:48.642780+00:00,base,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,16.927,0,SUCCESS,,airflow
+70,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,33.0,12,SUCCESS,,airflow
+71,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,36.745,12,SUCCESS,,airflow
+72,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,33.563,12,SUCCESS,,airflow
+73,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,6.244,12,SUCCESS,,airflow
+74,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,13.705,12,SUCCESS,,airflow
+75,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,10.88,12,SUCCESS,,airflow
+76,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,203.826,273,SUCCESS,,airflow
+77,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,91.096,273,SUCCESS,,airflow
+78,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,81.515,273,SUCCESS,,airflow
+79,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,56.638,273,SUCCESS,,airflow
+80,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,30.62,273,SUCCESS,,airflow
+81,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,46.578,273,SUCCESS,,airflow
+82,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,92.003,39,SUCCESS,,airflow
+83,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,61.054,39,SUCCESS,,airflow
+84,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,67.515,39,SUCCESS,,airflow
+85,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,46.002,39,SUCCESS,,airflow
+86,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,52.606,39,SUCCESS,,airflow
+87,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,41.599,39,SUCCESS,,airflow
+88,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,119.408,3,SUCCESS,,airflow
+89,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,115.432,3,SUCCESS,,airflow
+90,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,127.382,3,SUCCESS,,airflow
+91,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,27.744,3,SUCCESS,,airflow
+92,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,14.11,3,SUCCESS,,airflow
+93,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,23.209,3,SUCCESS,,airflow
+94,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,101.644,117,SUCCESS,,airflow
+95,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,124.775,117,SUCCESS,,airflow
+96,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,103.714,117,SUCCESS,,airflow
+97,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,56.68,117,SUCCESS,,airflow
+98,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,40.082,117,SUCCESS,,airflow
+99,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,24.589,117,SUCCESS,,airflow
+100,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,163.413,21,SUCCESS,,airflow
+101,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,188.376,21,SUCCESS,,airflow
+102,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,125.456,21,SUCCESS,,airflow
+103,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,32.711,21,SUCCESS,,airflow
+104,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,36.728,21,SUCCESS,,airflow
+105,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,35.761,21,SUCCESS,,airflow
+106,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,84.92,10,SUCCESS,,airflow
+107,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,91.704,10,SUCCESS,,airflow
+108,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,76.199,10,SUCCESS,,airflow
+109,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,54.535,10,SUCCESS,,airflow
+110,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,60.149,10,SUCCESS,,airflow
+111,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,55.551,10,SUCCESS,,airflow
+112,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,111.47,63,SUCCESS,,airflow
+113,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,162.554,63,SUCCESS,,airflow
+114,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,162.438,63,SUCCESS,,airflow
+115,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,74.7,63,SUCCESS,,airflow
+116,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,106.314,63,SUCCESS,,airflow
+117,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,106.096,63,SUCCESS,,airflow
+118,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,339.469,38,SUCCESS,,airflow
+119,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,338.832,38,SUCCESS,,airflow
+120,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,456.282,38,SUCCESS,,airflow
+121,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,245.875,32,SUCCESS,,airflow
+122,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,224.735,32,SUCCESS,,airflow
+123,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,274.146,32,SUCCESS,,airflow
+124,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,74.302,7,SUCCESS,,airflow
+125,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,53.36,7,SUCCESS,,airflow
+126,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,130.681,7,SUCCESS,,airflow
+127,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,200.142,3,SUCCESS,,airflow
+128,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,233.326,3,SUCCESS,,airflow
+129,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,265.545,3,SUCCESS,,airflow
+130,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,110.637,273,SUCCESS,,airflow
+131,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,123.559,273,SUCCESS,,airflow
+132,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,161.526,273,SUCCESS,,airflow
+133,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,93.134,273,SUCCESS,,airflow
+134,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,114.379,273,SUCCESS,,airflow
+135,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,70.345,273,SUCCESS,,airflow
+136,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,238.294,12,SUCCESS,,airflow
+137,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,215.577,12,SUCCESS,,airflow
+138,2026-11-29 16:59:48.179893+00:00,refresh_01_2026Q1,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,256.317,12,SUCCESS,,airflow
+139,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,10.644,12,SUCCESS,,airflow
+140,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,18.893,12,SUCCESS,,airflow
+141,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,baseline,11.532,12,SUCCESS,,airflow
+142,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,7.998,12,SUCCESS,,airflow
+143,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,6.24,12,SUCCESS,,airflow
+144,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A1_forecast_vs_actual_by_hospital,Forecast vs Actual ratio by hospital (bar),A Hospital Forecast vs Actual,optimized,5.792,12,SUCCESS,,airflow
+145,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,13.398,294,SUCCESS,,airflow
+146,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,25.018,294,SUCCESS,,airflow
+147,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,baseline,17.842,294,SUCCESS,,airflow
+148,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,8.206,294,SUCCESS,,airflow
+149,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,10.272,294,SUCCESS,,airflow
+150,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A2_unfulfilled_by_category_month,Unfulfilled demand heatmap (category x month),A Hospital Forecast vs Actual,optimized,11.077,294,SUCCESS,,airflow
+151,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,30.059,42,SUCCESS,,airflow
+152,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,10.904,42,SUCCESS,,airflow
+153,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,baseline,11.213,42,SUCCESS,,airflow
+154,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,7.345,42,SUCCESS,,airflow
+155,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,8.366,42,SUCCESS,,airflow
+156,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,A3_forecast_error_trend,Monthly forecast bias & MAPE (line),A Hospital Forecast vs Actual,optimized,16.638,42,SUCCESS,,airflow
+157,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,80.876,3,SUCCESS,,airflow
+158,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,67.043,3,SUCCESS,,airflow
+159,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,baseline,55.591,3,SUCCESS,,airflow
+160,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,10.318,3,SUCCESS,,airflow
+161,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,16.159,3,SUCCESS,,airflow
+162,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B1_channel_kpis,KPI cards: Net revenue / GM% / Units / Transactions,B Channel Revenue & Margin,optimized,23.589,3,SUCCESS,,airflow
+163,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,118.545,126,SUCCESS,,airflow
+164,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,71.597,126,SUCCESS,,airflow
+165,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,baseline,52.755,126,SUCCESS,,airflow
+166,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,20.313,126,SUCCESS,,airflow
+167,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,10.772,126,SUCCESS,,airflow
+168,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B2_channel_monthly_trend,Monthly net revenue by channel (stacked area),B Channel Revenue & Margin,optimized,19.515,126,SUCCESS,,airflow
+169,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,78.951,21,SUCCESS,,airflow
+170,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,48.2,21,SUCCESS,,airflow
+171,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,baseline,59.499,21,SUCCESS,,airflow
+172,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,8.089,21,SUCCESS,,airflow
+173,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,19.467,21,SUCCESS,,airflow
+174,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,B3_margin_by_category_channel,Gross margin % matrix (disease category x channel),B Channel Revenue & Margin,optimized,12.85,21,SUCCESS,,airflow
+175,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,42.022,10,SUCCESS,,airflow
+176,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,30.586,10,SUCCESS,,airflow
+177,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C1_top10_fast_movers,Top-10 fast-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,50.448,10,SUCCESS,,airflow
+178,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,31.92,10,SUCCESS,,airflow
+179,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,34.083,10,SUCCESS,,airflow
+180,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C2_bottom10_slow_movers,Bottom-10 slow-moving medicines (last 90 days),C Fast vs Slow Movers,baseline,31.477,10,SUCCESS,,airflow
+181,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,60.425,63,SUCCESS,,airflow
+182,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,69.221,63,SUCCESS,,airflow
+183,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,baseline,82.45,63,SUCCESS,,airflow
+184,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,16.455,63,SUCCESS,,airflow
+185,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,26.243,63,SUCCESS,,airflow
+186,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,C3_velocity_rank_by_category,Velocity rank within each disease category (table),C Fast vs Slow Movers,optimized,27.324,63,SUCCESS,,airflow
+187,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,87.509,38,SUCCESS,,airflow
+188,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,118.839,38,SUCCESS,,airflow
+189,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O1_rollup_region_state,OLAP roll-up: region > state > city,OLAP,baseline,135.36,38,SUCCESS,,airflow
+190,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,136.486,32,SUCCESS,,airflow
+191,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,94.681,32,SUCCESS,,airflow
+192,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O2_cube_channel_category,OLAP cube: channel x disease category,OLAP,baseline,121.688,32,SUCCESS,,airflow
+193,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,26.405,7,SUCCESS,,airflow
+194,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,22.717,7,SUCCESS,,airflow
+195,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O3_slice_dice_2025_hospital_cold,"OLAP slice/dice: 2025, Hospital channel, cold-chain SKUs",OLAP,baseline,15.464,7,SUCCESS,,airflow
+196,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,93.382,3,SUCCESS,,airflow
+197,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,100.973,3,SUCCESS,,airflow
+198,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O4_pivot_year_channel,"OLAP pivot: net sales, years as columns",OLAP,baseline,104.647,3,SUCCESS,,airflow
+199,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,62.743,294,SUCCESS,,airflow
+200,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,62.664,294,SUCCESS,,airflow
+201,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,baseline,61.909,294,SUCCESS,,airflow
+202,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,27.73,294,SUCCESS,,airflow
+203,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,34.687,294,SUCCESS,,airflow
+204,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O5_drill_across_sales_vs_hospital,Drill-across: pharmacy units vs hospital consumption per month,OLAP,optimized,28.529,294,SUCCESS,,airflow
+205,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,80.136,24,SUCCESS,,airflow
+206,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,81.24,24,SUCCESS,,airflow
+207,2026-11-29 17:15:59.242144+00:00,refresh_02_2026Q2,O6_scd2_price_versions,SCD-2 audit: revenue by price version,OLAP,baseline,90.276,24,SUCCESS,,airflow

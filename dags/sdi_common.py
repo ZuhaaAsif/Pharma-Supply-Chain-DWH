@@ -16,7 +16,8 @@ from airflow.sdk import Asset  # noqa: E402
 
 LANDING_ASSET = Asset("sdi://landing_zone")        # emitted when the generator drops batch files
 STREAM_ASSET = Asset("sdi://stream_queue")         # emitted when IoT events are queued for streaming
-MART_ASSET = Asset("sdi://sdi_mart")               # emitted after the mart is refreshed (BI refresh hook)
+MART_ASSET = Asset("sdi://sdi_mart")               # emitted after the mart is refreshed -> schedules sdi_bi_refresh
+BI_ASSET = Asset("sdi://bi_serving_layer")         # emitted after the BI serving layer (Postgres bi.*) is republished
 DUCKDB_POOL = "duckdb_mart"   # size-1 pool: DuckDB allows one writer process, so mart tasks are serialised
 
 DEFAULT_ARGS = {
@@ -24,7 +25,7 @@ DEFAULT_ARGS = {
     "retries": 2,
     "retry_delay": timedelta(seconds=30),
     "retry_exponential_backoff": True,
-    "execution_timeout": timedelta(minutes=30),
+    "execution_timeout": timedelta(minutes=90),   # slow laptops: the 218 MB sales load alone took ~26 min
 }
 
 

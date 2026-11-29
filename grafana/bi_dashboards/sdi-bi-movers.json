@@ -1,0 +1,1080 @@
+{
+  "uid": "sdi-bi-movers",
+  "title": "SDI BI \u00b7 C \u00b7 Fast vs Slow-Moving Cold-Chain Medicines",
+  "description": "Which SKUs move fastest / slowest in the newest 3 months of the selected range, by therapeutic class?",
+  "tags": [
+    "sdi",
+    "business-intelligence"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "liveNow": false,
+  "time": {
+    "from": "2023-01-01T00:00:00.000Z",
+    "to": "2026-12-31T23:59:59.000Z"
+  },
+  "links": [
+    {
+      "title": "SDI BI dashboards",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true
+    },
+    {
+      "title": "DE dashboards",
+      "type": "dashboards",
+      "tags": [
+        "data-engineering"
+      ],
+      "asDropdown": true
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Refreshes",
+        "enable": true,
+        "iconColor": "#e34948",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "target": {
+          "refId": "Anno",
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT data_from::timestamptz AS time, 'Refresh ' || refresh_no || ' loaded: ' || latest_label AS text, 'refresh' AS tags FROM bi.refresh_log WHERE refresh_no > 0 AND data_from IS NOT NULL"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "tclass",
+        "label": "Therapeutic class",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT therapeutic_class FROM bi.sales_monthly",
+        "definition": "SELECT DISTINCT therapeutic_class FROM bi.sales_monthly"
+      },
+      {
+        "name": "category",
+        "label": "Disease category",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT disease_category FROM bi.sales_monthly",
+        "definition": "SELECT DISTINCT disease_category FROM bi.sales_monthly"
+      },
+      {
+        "name": "cold",
+        "label": "Cold chain (Y/N)",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "query": "Y,N",
+        "options": [
+          {
+            "text": "Y",
+            "value": "Y",
+            "selected": false
+          },
+          {
+            "text": "N",
+            "value": "N",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "channel",
+        "label": "Channel",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT channel_group FROM bi.sales_monthly",
+        "definition": "SELECT DISTINCT channel_group FROM bi.sales_monthly"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Refresh",
+      "description": "Latest refresh published to the BI serving layer.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE WHEN refresh_no = 0 THEN 'Base load' ELSE 'Refresh ' || refresh_no END AS \"Showing\" FROM bi.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#6250d6"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Data through",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(data_through, 'DD Mon YYYY') AS \"Last sale date\" FROM bi.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Published",
+      "description": "When Airflow (sdi_bi_refresh) last republished bi.*. Dashboards poll every 30 s.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(published_at AT TIME ZONE 'UTC', 'DD Mon HH24:MI \"UTC\"') AS \"Published\" FROM bi.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Sales transactions in DWH",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT fact_sales_rows AS \"fact_sales rows\" FROM bi.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2a78d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Batches",
+      "description": "Base load + every refresh so far (history is appended).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS \"Loads\" FROM bi.refresh_log"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#6250d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Velocity window = newest 3 months inside the time picker (filters: therapeutic class, category, cold chain, channel)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Velocity window",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1) SELECT to_char(mx - interval '2 months', 'Mon YYYY') || ' - ' || to_char(mx, 'Mon YYYY') AS \"Window\" FROM w"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "SKUs analysed",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1) SELECT count(*) AS \"SKUs\" FROM u"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2a78d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Top-10 share of units",
+      "description": "Concentration: share of all units sold by the 10 fastest SKUs.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), r AS (SELECT units, row_number() OVER (ORDER BY units DESC) rn FROM u) SELECT round(100 * sum(units) FILTER (WHERE rn <= 10)::numeric / nullif(sum(units), 0), 1) AS \"Top-10 share %\" FROM r"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1baf7a"
+          },
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Cold-chain SKUs in top 10",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), r AS (SELECT cold_chain_flag, row_number() OVER (ORDER BY units DESC) rn FROM u) SELECT count(*) FILTER (WHERE rn <= 10 AND cold_chain_flag = 'Y') AS \"Cold-chain SKUs\" FROM r"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2a78d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "barchart",
+      "title": "Top 10 fast-moving medicines (units, newest 3 months)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1) SELECT generic_name || ' (' || therapeutic_class || ')' AS \"Medicine\", units AS \"Units\" FROM u ORDER BY units DESC LIMIT 10"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1baf7a"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "barWidth": 0.7,
+        "groupWidth": 0.75,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.05,
+        "xTickLabelMaxLength": 40
+      }
+    },
+    {
+      "id": 12,
+      "type": "barchart",
+      "title": "Bottom 10 slow-moving medicines (units, newest 3 months)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1) SELECT generic_name || ' (' || therapeutic_class || ')' AS \"Medicine\", units AS \"Units\" FROM u ORDER BY units ASC LIMIT 10"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e34948"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "barWidth": 0.7,
+        "groupWidth": 0.75,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.05,
+        "xTickLabelMaxLength": 40
+      }
+    },
+    {
+      "id": 13,
+      "type": "row",
+      "title": "By therapeutic class",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "Velocity rank within each therapeutic class",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 14,
+        "x": 0,
+        "y": 21
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), r AS ( SELECT therapeutic_class, generic_name, cold_chain_flag, units, net, rank() OVER (PARTITION BY therapeutic_class ORDER BY units DESC) AS rk, percent_rank() OVER (ORDER BY units DESC) AS pr FROM u) SELECT therapeutic_class AS \"Therapeutic class\", rk AS \"Rank in class\", generic_name AS \"Medicine\", cold_chain_flag AS \"Cold chain\", units AS \"Units\", round(net::numeric, 0) AS \"Net revenue\", CASE WHEN pr <= 0.2 THEN 'Fast (top 20%)' WHEN pr >= 0.8 THEN 'Slow (bottom 20%)' ELSE 'Medium' END AS \"Velocity\" FROM r ORDER BY 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Velocity"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Fast (top 20%)": {
+                        "color": "#1baf7a",
+                        "index": 0
+                      },
+                      "Medium": {
+                        "color": "#d9d7cf",
+                        "index": 1
+                      },
+                      "Slow (bottom 20%)": {
+                        "color": "#e34948",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Net revenue"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "barchart",
+      "title": "Units by therapeutic class and velocity tier (top 15 classes)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 10,
+        "x": 14,
+        "y": 21
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), r AS ( SELECT therapeutic_class, units, percent_rank() OVER (ORDER BY units DESC) AS pr FROM u) SELECT therapeutic_class AS \"Therapeutic class\", sum(units) FILTER (WHERE pr <= 0.2) AS \"Fast\", sum(units) FILTER (WHERE pr > 0.2 AND pr < 0.8) AS \"Medium\", sum(units) FILTER (WHERE pr >= 0.8) AS \"Slow\" FROM r GROUP BY 1 ORDER BY sum(units) DESC LIMIT 15"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fast"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1baf7a"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Medium"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b8b6ad"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Slow"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e34948"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "barWidth": 0.7,
+        "groupWidth": 0.75,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.05,
+        "xTickLabelMaxLength": 30,
+        "stacking": "normal"
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Monthly units of the current top-5 fast movers",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 33
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), top AS (SELECT medicine_id FROM u ORDER BY units DESC LIMIT 5) SELECT month_start::timestamptz AS time, generic_name AS metric, sum(quantity_packs) AS value FROM bi.sales_monthly WHERE $__timeFilter(month_start) AND medicine_id IN (SELECT medicine_id FROM top) AND channel_group IN (${channel:sqlstring}) GROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "drawStyle": "line",
+            "pointSize": 5,
+            "showPoints": "auto",
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Monthly units of the current bottom-5 slow movers",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 33
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH w AS (SELECT max(month_start) AS mx FROM bi.sales_monthly WHERE $__timeFilter(month_start)), u AS (SELECT medicine_id, max(generic_name) AS generic_name, max(therapeutic_class) AS therapeutic_class, max(cold_chain_flag) AS cold_chain_flag, sum(quantity_packs) AS units, sum(net_sales_usd) AS net FROM bi.sales_monthly, w WHERE month_start > w.mx - interval '3 months' AND month_start <= w.mx AND channel_group IN (${channel:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND disease_category IN (${category:sqlstring}) GROUP BY 1), bot AS (SELECT medicine_id FROM u ORDER BY units ASC LIMIT 5) SELECT month_start::timestamptz AS time, generic_name AS metric, sum(quantity_packs) AS value FROM bi.sales_monthly WHERE $__timeFilter(month_start) AND medicine_id IN (SELECT medicine_id FROM bot) AND channel_group IN (${channel:sqlstring}) GROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "drawStyle": "line",
+            "pointSize": 5,
+            "showPoints": "auto",
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}

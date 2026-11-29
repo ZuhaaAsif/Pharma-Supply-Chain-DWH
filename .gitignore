@@ -1,5 +1,6 @@
 # instructor dataset (05_pharmacy_sales_data.csv is 218 MB > GitHub 100 MB limit)
 data/raw/*.csv
+data/raw/*.bak
 # runtime state
 data/landing/
 data/stream_queue/
@@ -18,3 +19,7 @@ docs/report_latex/*.out
 docs/report_latex/*.fls
 docs/report_latex/*.fdb_latexmk
 docs/report_latex/main.pdf
+docs/report_latex_bi/*.aux
+docs/report_latex_bi/*.log
+docs/report_latex_bi/*.out
+docs/report_latex_bi/main.pdf

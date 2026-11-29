@@ -1,0 +1,4 @@
+refresh_no,published_at,batch_labels,latest_label,data_from,data_through,fact_sales_rows,fact_hospital_rows,sales_monthly_rows,hospital_monthly_rows,publish_seconds,dag_run_id
+0,2026-11-29 16:18:09.258981+00:00,base,base,2023-01-30,2025-12-31,500000,27216,22111,27216,5.712730870999621,asset_triggered__2026-11-29T16:17:49.864615+00:00_SaRmUZBD
+1,2026-11-29 17:00:29.869431+00:00,"base,refresh_01_2026Q1",refresh_01_2026Q1,2026-01-01,2026-03-31,525892,29478,24036,29478,14.198641282000608,asset_triggered__2026-11-29T16:59:48.849242+00:00_MCwrjo7Q
+2,2026-11-29 17:16:10.984898+00:00,"base,refresh_01_2026Q1,refresh_02_2026Q2",refresh_02_2026Q2,2026-04-01,2026-06-30,543177,31740,25966,31740,4.153131257000496,asset_triggered__2026-11-29T17:15:59.639245+00:00_oOklBsff

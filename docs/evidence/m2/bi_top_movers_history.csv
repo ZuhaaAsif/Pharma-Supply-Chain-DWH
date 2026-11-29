@@ -1,0 +1,61 @@
+refresh_no,latest_label,window_from,window_to,tier,rank_no,medicine_id,generic_name,therapeutic_class,units
+0,base,2025-10-01,2025-12-31,fast,1,MED053,Levetiracetam,Antiepileptic,1782
+0,base,2025-10-01,2025-12-31,fast,2,MED049,Duloxetine,SNRI antidepressant,1723
+0,base,2025-10-01,2025-12-31,fast,3,MED029,Azithromycin,Macrolide antibiotic,1658
+0,base,2025-10-01,2025-12-31,fast,4,MED028,Amoxicillin,Penicillin antibiotic,1343
+0,base,2025-10-01,2025-12-31,fast,5,MED004,Empagliflozin,SGLT2 inhibitor,1287
+0,base,2025-10-01,2025-12-31,fast,6,MED054,Donepezil,Acetylcholinesterase inhibitor,1197
+0,base,2025-10-01,2025-12-31,fast,7,MED017,Clopidogrel,Platelet aggregation inhibitor,1051
+0,base,2025-10-01,2025-12-31,fast,8,MED061,Pregabalin,Neuropathic pain agent,1041
+0,base,2025-10-01,2025-12-31,fast,9,MED044,Mesalazine,Intestinal anti-inflammatory,947
+0,base,2025-10-01,2025-12-31,fast,10,MED059,Celecoxib,Selective COX-2 inhibitor,909
+0,base,2025-10-01,2025-12-31,slow,1,MED014,Bisoprolol,Beta blocker,100
+0,base,2025-10-01,2025-12-31,slow,2,MED062,Colchicine,Antigout agent,130
+0,base,2025-10-01,2025-12-31,slow,3,MED010,Amlodipine,Calcium-channel blocker,133
+0,base,2025-10-01,2025-12-31,slow,4,MED033,Metronidazole,Nitroimidazole antimicrobial,163
+0,base,2025-10-01,2025-12-31,slow,5,MED050,Quetiapine,Atypical antipsychotic,183
+0,base,2025-10-01,2025-12-31,slow,6,MED026,Ipratropium Bromide,Short-acting antimuscarinic,185
+0,base,2025-10-01,2025-12-31,slow,7,MED007,Insulin Glargine,Long-acting insulin,196
+0,base,2025-10-01,2025-12-31,slow,8,MED020,Budesonide,Inhaled corticosteroid,196
+0,base,2025-10-01,2025-12-31,slow,9,MED057,Diclofenac Sodium,NSAID,209
+0,base,2025-10-01,2025-12-31,slow,10,MED055,Paracetamol,Analgesic and antipyretic,221
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,1,MED044,Mesalazine,Intestinal anti-inflammatory,1582
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,2,MED049,Duloxetine,SNRI antidepressant,1466
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,3,MED037,Omeprazole,Proton-pump inhibitor,1221
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,4,MED038,Esomeprazole,Proton-pump inhibitor,1119
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,5,MED054,Donepezil,Acetylcholinesterase inhibitor,851
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,6,MED043,Lactulose,Osmotic laxative,839
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,7,MED029,Azithromycin,Macrolide antibiotic,813
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,8,MED028,Amoxicillin,Penicillin antibiotic,786
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,9,MED039,Pantoprazole,Proton-pump inhibitor,733
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,fast,10,MED056,Ibuprofen,NSAID,727
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,1,MED048,Escitalopram,SSRI antidepressant,20
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,2,MED024,Montelukast,Leukotriene receptor antagonist,30
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,3,MED012,Valsartan,Angiotensin II antagonist,35
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,4,MED009,Semaglutide,GLP-1 receptor agonist,91
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,5,MED016,Rosuvastatin,Lipid-modifying agent,120
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,6,MED007,Insulin Glargine,Long-acting insulin,166
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,7,MED035,Fluconazole,Triazole antifungal,170
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,8,MED058,Naproxen,NSAID,182
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,9,MED008,Insulin Aspart,Rapid-acting insulin,194
+1,refresh_01_2026Q1,2026-01-01,2026-03-31,slow,10,MED041,Domperidone,Prokinetic antiemetic,195
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,1,MED002,Gliclazide MR,Sulfonylurea,725
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,2,MED014,Bisoprolol,Beta blocker,701
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,3,MED019,Salbutamol,Short-acting beta-2 agonist,684
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,4,MED026,Ipratropium Bromide,Short-acting antimuscarinic,627
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,5,MED047,Fluoxetine,SSRI antidepressant,614
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,6,MED027,Acetylcysteine,Mucolytic,585
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,7,MED046,Sertraline,SSRI antidepressant,585
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,8,MED032,Cefixime,Third-generation cephalosporin,576
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,9,MED062,Colchicine,Antigout agent,552
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,fast,10,MED063,Allopurinol,Uric-acid production inhibitor,510
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,1,MED009,Semaglutide,GLP-1 receptor agonist,13
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,2,MED042,Ondansetron,5-HT3 antagonist,21
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,3,MED016,Rosuvastatin,Lipid-modifying agent,38
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,4,MED008,Insulin Aspart,Rapid-acting insulin,83
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,5,MED040,Famotidine,H2-receptor antagonist,99
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,6,MED004,Empagliflozin,SGLT2 inhibitor,111
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,7,MED035,Fluconazole,Triazole antifungal,118
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,8,MED052,Sodium Valproate,Antiepileptic,118
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,9,MED041,Domperidone,Prokinetic antiemetic,135
+2,refresh_02_2026Q2,2026-04-01,2026-06-30,slow,10,MED061,Pregabalin,Neuropathic pain agent,145

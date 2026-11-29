@@ -48,6 +48,8 @@ def create_all() -> None:
         cur.execute("""CREATE TABLE IF NOT EXISTS staging.rejects (
             reject_id bigserial PRIMARY KEY, source_key text, batch_id text, batch_label text,
             record_key text, reason text, raw jsonb, rejected_at timestamptz DEFAULT now())""")
+        # BI serving layer (milestone 2) - read-only tables the Grafana BI dashboards query
+        cur.execute((Path(__file__).resolve().parents[2] / "sql" / "03_bi_postgres.sql").read_text())
 
 
 if __name__ == "__main__":

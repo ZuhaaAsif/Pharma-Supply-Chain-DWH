@@ -12,7 +12,8 @@ def ingest_batch(path: str, batch_label: str | None = None, dag_run_id: str | No
     if config.INGEST_MODE == "inprocess":
         return core.ingest_file(path, batch_label=batch_label, dag_run_id=dag_run_id)
     r = requests.post(f"{config.INGEST_API_URL}/ingest/batch",
-                      json={"path": path, "batch_label": batch_label, "dag_run_id": dag_run_id}, timeout=900)
+                      json={"path": path, "batch_label": batch_label, "dag_run_id": dag_run_id},
+                      timeout=config.INGEST_HTTP_TIMEOUT_S)
     if r.status_code != 200:
         raise RuntimeError(f"ingest API {r.status_code}: {r.text[:500]}")
     return r.json()
