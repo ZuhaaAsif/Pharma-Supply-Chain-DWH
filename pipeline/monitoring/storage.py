@@ -16,6 +16,14 @@ MART_TABLES = {"fact_sales": ("Pharmacy Sales", "sale_date_key"),
                "dim_hospital": ("Hospital Demand", None), "dim_location": ("Conformed", None),
                "dim_channel": ("Pharmacy Sales", None), "dim_sales_profile": ("Pharmacy Sales", None),
                "dim_demand_profile": ("Hospital Demand", None), "dim_date": ("Conformed", None)}
+INV_TABLES = {"fact_inventory_snapshot": ("Warehouse", "snapshot_date_key"),          # Phase 2 mart (schema inv)
+              "fact_inbound_shipment": ("Manufacturer Delivery", "dispatch_date_key"),
+              "fact_production_batch": ("Manufacturing", "order_date_key"),
+              "agg_stock_daily": ("Warehouse", None), "agg_fefo_monthly": ("Warehouse", None),
+              "dim_warehouse": ("Warehouse", None), "dim_storage_zone": ("Warehouse", None),
+              "dim_batch": ("Manufacturing", None), "dim_plant": ("Manufacturing", None),
+              "dim_carrier": ("Manufacturer Delivery", None), "dim_inventory_profile": ("Warehouse", None),
+              "dim_shelf_life_band": ("Warehouse", None)}
 
 
 def capture(batch_label: str) -> list[dict]:
@@ -45,6 +53,15 @@ def capture(batch_label: str) -> list[dict]:
                 mn, mx, months = con.execute(f"""SELECT min(d.full_date), max(d.full_date), count(DISTINCT d.year_month)
                                                 FROM mart.{t} f JOIN mart.dim_date d ON d.date_key = f.{dk}""").fetchone()
             rows.append(dict(batch_label=batch_label, store="duckdb", layer="mart", table_name=f"mart.{t}", domain=domain,
+                             row_count=n, size_mb=None, min_date=mn, max_date=mx, distinct_months=months))
+        has_inv = con.execute("SELECT count(*) FROM duckdb_tables() WHERE schema_name = 'inv'").fetchone()[0]
+        for t, (domain, dk) in (INV_TABLES.items() if has_inv else ()):
+            n = con.execute(f"SELECT count(*) FROM inv.{t}").fetchone()[0]
+            mn = mx = months = None
+            if dk:
+                mn, mx, months = con.execute(f"""SELECT min(d.full_date), max(d.full_date), count(DISTINCT d.year_month)
+                                                FROM inv.{t} f JOIN mart.dim_date d ON d.date_key = f.{dk}""").fetchone()
+            rows.append(dict(batch_label=batch_label, store="duckdb", layer="mart", table_name=f"inv.{t}", domain=domain,
                              row_count=n, size_mb=None, min_date=mn, max_date=mx, distinct_months=months))
     rows.append(dict(batch_label=batch_label, store="duckdb", layer="database", table_name="sdi_mart.duckdb (file)",
                      domain="All", row_count=None, size_mb=os.path.getsize(config.DUCKDB_PATH) / 1048576.0,

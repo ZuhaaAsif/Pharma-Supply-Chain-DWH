@@ -1,0 +1,1379 @@
+{
+  "uid": "ier-bi-expiry",
+  "title": "IER BI \u00b7 B \u00b7 Near-Expiry Risk Matrix & Financial At-Risk Value",
+  "description": "Which stock will expire before it is sold, where is it, and what is it worth?",
+  "tags": [
+    "ier",
+    "phase-2",
+    "business-intelligence-inventory"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "30s",
+  "liveNow": false,
+  "time": {
+    "from": "2023-01-01T00:00:00.000Z",
+    "to": "2026-12-31T23:59:59.000Z"
+  },
+  "links": [
+    {
+      "title": "IER BI dashboards",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence-inventory"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true
+    },
+    {
+      "title": "SDI BI dashboards (Phase 1)",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence"
+      ],
+      "asDropdown": true
+    },
+    {
+      "title": "DE dashboards",
+      "type": "dashboards",
+      "tags": [
+        "data-engineering"
+      ],
+      "asDropdown": true
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Refreshes",
+        "enable": true,
+        "iconColor": "#e34948",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "target": {
+          "refId": "Anno",
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT data_from::timestamptz AS time, 'Phase-2 refresh ' || refresh_no || ' loaded: ' || latest_label AS text, 'refresh' AS tags FROM bi_inv.refresh_log WHERE refresh_no > 0 AND data_from IS NOT NULL"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "warehouse",
+        "label": "Warehouse",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT warehouse_name FROM bi_inv.stock_daily",
+        "definition": "SELECT DISTINCT warehouse_name FROM bi_inv.stock_daily"
+      },
+      {
+        "name": "tclass",
+        "label": "Therapeutic class",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT therapeutic_class FROM bi_inv.stock_daily",
+        "definition": "SELECT DISTINCT therapeutic_class FROM bi_inv.stock_daily"
+      },
+      {
+        "name": "cold",
+        "label": "Cold chain (Y/N)",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "query": "Y,N",
+        "options": [
+          {
+            "text": "Y",
+            "value": "Y",
+            "selected": false
+          },
+          {
+            "text": "N",
+            "value": "N",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Refresh",
+      "description": "Phase 2: base load (history through Jun 2026), refresh 1 = 2026Q3, refresh 2 = 2026Q4.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE WHEN refresh_no = 0 THEN 'Base load' ELSE 'Refresh ' || refresh_no END AS \"Showing\" FROM bi_inv.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#6250d6"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Snapshot as of",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(data_through, 'DD Mon YYYY') AS \"Last snapshot day\" FROM bi_inv.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Published",
+      "description": "When Airflow (ier_bi_refresh) last republished bi_inv.*. Dashboards poll every 30 s.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(published_at AT TIME ZONE 'UTC', 'DD Mon HH24:MI \"UTC\"') AS \"Published\" FROM bi_inv.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Lot-day snapshots in DWH",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT snapshot_rows AS \"fact_inventory_snapshot rows\" FROM bi_inv.refresh_log ORDER BY refresh_no DESC LIMIT 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2a78d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Loads",
+      "description": "Base load + every refresh so far (history is appended).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS \"Loads\" FROM bi_inv.refresh_log"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#6250d6"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Latest snapshot day (bi_inv.expiry_lots: every lot with stock)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Expiring in <= 30 days (packs)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(sum(closing_packs), 0) AS \"Packs\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND days_to_expiry BETWEEN 0 AND 30"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d03b3b"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Expiring in 31-60 days (packs)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 4,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(sum(closing_packs), 0) AS \"Packs\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND days_to_expiry BETWEEN 31 AND 60"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#eb6834"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Expiring in 61-90 days (packs)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 8,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(sum(closing_packs), 0) AS \"Packs\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND days_to_expiry BETWEEN 61 AND 90"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#fab219"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Financial value at risk (<= 90 d)",
+      "description": "Closing packs x wholesale price valid on the snapshot day (point-in-time SCD-2 price).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(sum(stock_value_usd), 0) AS \"USD\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) AND days_to_expiry <= 90"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d03b3b"
+          },
+          "unit": "currencyUSD",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "stat",
+      "title": "Lots below min. remaining shelf life",
+      "description": "Days to expiry < MinimumRemainingShelfLifeDays of the master file: customers will not accept these lots.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) FILTER (WHERE below_min_shelf_life) AS \"Lots\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#eb6834"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Expired packs written off (time range)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sum(expired_packs) AS \"Packs\" FROM bi_inv.stock_daily WHERE $__timeFilter(snapshot_date) AND warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#9a9890"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Risk matrix: warehouse x days-to-expiry band (packs | value USD)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT warehouse_name AS \"Warehouse\", coalesce(sum(closing_packs) FILTER (WHERE days_to_expiry BETWEEN 0 AND 30), 0) AS \"<= 30 days packs\", coalesce(sum(closing_packs) FILTER (WHERE days_to_expiry BETWEEN 31 AND 60), 0) AS \"31-60 days packs\", coalesce(sum(closing_packs) FILTER (WHERE days_to_expiry BETWEEN 61 AND 90), 0) AS \"61-90 days packs\", coalesce(sum(closing_packs) FILTER (WHERE days_to_expiry BETWEEN 91 AND 180), 0) AS \"91-180 days packs\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 0 AND 30), 0)::numeric) AS \"<= 30 days USD\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 31 AND 60), 0)::numeric) AS \"31-60 days USD\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 61 AND 90), 0)::numeric) AS \"61-90 days USD\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 91 AND 180), 0)::numeric) AS \"91-180 days USD\", sum(closing_packs) AS \"All stock packs\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* days packs$"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "#b8860b",
+                      "value": 1
+                    },
+                    {
+                      "color": "#eb6834",
+                      "value": 2000
+                    },
+                    {
+                      "color": "#d03b3b",
+                      "value": 10000
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* USD$"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "#b8860b",
+                      "value": 1
+                    },
+                    {
+                      "color": "#eb6834",
+                      "value": 25000
+                    },
+                    {
+                      "color": "#d03b3b",
+                      "value": 100000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "All stock packs"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "Risk matrix: therapeutic class x band (value USD)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT therapeutic_class AS \"Therapeutic class\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 0 AND 30), 0)::numeric) AS \"<= 30 days\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 31 AND 60), 0)::numeric) AS \"31-60 days\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 61 AND 90), 0)::numeric) AS \"61-90 days\", round(coalesce(sum(stock_value_usd) FILTER (WHERE days_to_expiry BETWEEN 91 AND 180), 0)::numeric) AS \"91-180 days\", round(sum(stock_value_usd)::numeric) AS \"All stock\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) GROUP BY 1 HAVING sum(stock_value_usd) FILTER (WHERE days_to_expiry <= 180) > 0 ORDER BY 2 DESC, 3 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(<=|31|61|91).*"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "#b8860b",
+                      "value": 1
+                    },
+                    {
+                      "color": "#eb6834",
+                      "value": 25000
+                    },
+                    {
+                      "color": "#d03b3b",
+                      "value": 100000
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "barchart",
+      "title": "Stock by days-to-expiry band and warehouse (packs)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT band_label AS \"Band\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH001') AS \"WH001\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH002') AS \"WH002\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH003') AS \"WH003\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH004') AS \"WH004\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH005') AS \"WH005\", sum(closing_packs) FILTER (WHERE warehouse_id = 'WH006') AS \"WH006\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) GROUP BY band_label, band_sort ORDER BY band_sort"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "vertical",
+        "showValue": "never",
+        "barWidth": 0.7,
+        "groupWidth": 0.75,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.05,
+        "xTickLabelMaxLength": 22,
+        "xTickLabelRotation": 0,
+        "stacking": "normal"
+      }
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "History: how much value was at risk, and what was actually lost",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Value expiring within 30 / 60 / 90 days (daily)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 29
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT snapshot_date::timestamptz AS time, sum(exp_30_value_usd) AS \"<= 30 days\", sum(exp_60_value_usd) AS \"31-60 days\", sum(exp_90_value_usd) AS \"61-90 days\" FROM bi_inv.stock_daily WHERE $__timeFilter(snapshot_date) AND warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 60,
+            "drawStyle": "line",
+            "pointSize": 5,
+            "showPoints": "auto",
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "<= 30 days"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d03b3b"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "31-60 days"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#eb6834"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "61-90 days"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#fab219"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "91-180 days"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8ab4f8"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "barchart",
+      "title": "Packs written off as expired, per quarter",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 29
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(date_trunc('quarter', snapshot_date), 'YYYY \"Q\"Q') AS \"Quarter\", sum(expired_packs) AS \"Expired packs\", sum(damaged_packs) AS \"Damaged packs\" FROM bi_inv.stock_daily WHERE $__timeFilter(snapshot_date) AND warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Expired packs"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d03b3b"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Damaged packs"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#9a9890"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "barWidth": 0.7,
+        "groupWidth": 0.75,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.05,
+        "xTickLabelMaxLength": 22,
+        "xTickLabelRotation": -35,
+        "stacking": "normal"
+      }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Lots closest to expiry (drill-through to batch and plant)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT warehouse_lot_id AS \"Lot\", warehouse_name AS \"Warehouse\", zone_type AS \"Zone\", generic_name AS \"Medicine\", production_batch_id AS \"Batch\", plant_name AS \"Plant\", to_char(expiry_date, 'YYYY-MM-DD') AS \"Expiry\", days_to_expiry AS \"Days left\", band_label AS \"Band\", closing_packs AS \"Packs\", round(stock_value_usd::numeric, 0) AS \"Value USD\", CASE WHEN below_min_shelf_life THEN 'Below minimum' ELSE 'OK' END AS \"Shelf life vs customer minimum\" FROM bi_inv.expiry_lots WHERE warehouse_name IN (${warehouse:sqlstring}) AND therapeutic_class IN (${tclass:sqlstring}) AND cold_chain_flag IN (${cold:sqlstring}) ORDER BY days_to_expiry LIMIT 25"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Days left"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "#d03b3b",
+                      "value": 0
+                    },
+                    {
+                      "color": "#eb6834",
+                      "value": 31
+                    },
+                    {
+                      "color": "#b8860b",
+                      "value": 61
+                    },
+                    {
+                      "color": "#3d6fb0",
+                      "value": 91
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Shelf life vs customer minimum"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Below minimum": {
+                        "color": "#eb6834",
+                        "index": 0
+                      },
+                      "OK": {
+                        "color": "#0ca30c",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ]
+}

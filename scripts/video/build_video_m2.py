@@ -9,6 +9,7 @@ Renders deliverables/Milestone.2.SDI.BI.Video.mp4 (1920x1080, 30 fps, <= 5 min) 
 
     python scripts/video/build_video_m2.py            (scene text lives in scripts/video/narration_m2.py)
     python scripts/video/build_video_m2.py --tts      (ignore recordings, computer voice only)
+    python scripts/video/build_video_m2.py --phase2   (Phase 2 video: narration_p2.py, recordings/p2/, Milestone.1.IER.Video.mp4)
 """
 from __future__ import annotations
 
@@ -25,11 +26,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "video"))
-from narration_m2 import SCENES  # noqa: E402
-
-OUT = ROOT / "deliverables" / "Milestone.2.SDI.BI.Video.mp4"
-WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/sdi_video_m2"))
-VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "m2"))
+PHASE2 = "--phase2" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "2"
+if PHASE2:   # Phase 2 (IER inventory mart): same renderer, its own narration, output, script and recordings folder
+    from narration_p2 import SCENES  # noqa: E402
+    OUT = ROOT / "deliverables" / "Milestone.1.IER.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P2.md", "Milestone.1.IER.Video"
+    WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/ier_video_p2"))
+    VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p2"))
+else:
+    from narration_m2 import SCENES  # noqa: E402
+    OUT = ROOT / "deliverables" / "Milestone.2.SDI.BI.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_M2.md", "Milestone.2.SDI.BI.Video"
+    WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/sdi_video_m2"))
+    VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "m2"))
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wma", ".webm", ".mp4", ".mov", ".3gp", ".amr"}
 USE_TTS_ONLY = "--tts" in sys.argv
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -181,8 +190,8 @@ def main() -> None:
     print(f"wrote {OUT.relative_to(ROOT)}  ({int(total // 60)}:{total % 60:04.1f})")
     if total > 300:
         print("WARNING: longer than the 5-minute limit - re-record the longest sections a little faster")
-    (ROOT / "docs" / "VIDEO_SCRIPT_M2.md").write_text(
-        "# Milestone.2.SDI.BI.Video — narration script\n\n" +
+    SCRIPT_MD.write_text(
+        f"# {SCRIPT_TITLE} — narration script\n\n" +
         "\n".join(f"## {i + 1}. {s['title']}\n\n{s['say']}\n" for i, s in enumerate(SCENES)), encoding="utf-8")
 
 

@@ -1,0 +1,4 @@
+refresh_no,published_at,batch_labels,latest_label,data_from,data_through,snapshot_rows,shipment_rows,production_rows,stock_daily_rows,publish_seconds,dag_run_id
+0,2026-12-04 16:59:08.322439+00:00,"base,refresh_01_2026Q1,refresh_02_2026Q2",refresh_02_2026Q2,,2026-06-30,142586,1155,652,133683,12.023176744000011,asset_triggered__2026-12-04T16:58:58.766699+00:00_9UY5wKaB
+1,2026-12-04 17:19:12.675872+00:00,"base,refresh_01_2026Q1,refresh_02_2026Q2,refresh_03_2026Q3",refresh_03_2026Q3,2026-07-01,2026-09-30,155982,1228,692,141750,12.087518503000183,asset_triggered__2026-12-04T17:18:25.727013+00:00_tyHGykn8
+2,2026-12-04 17:49:00.716842+00:00,"base,refresh_01_2026Q1,refresh_02_2026Q2,refresh_03_2026Q3,refresh_04_2026Q4",refresh_04_2026Q4,2026-10-01,2026-12-31,170406,1318,747,150938,11.375934164000228,asset_triggered__2026-12-04T17:48:51.249136+00:00_BLvIb50a

@@ -1,0 +1,97 @@
+snapshot_id,captured_at,batch_label,store,layer,table_name,domain,row_count,size_mb,min_date,max_date,distinct_months
+168,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,142586,,2023-01-23,2026-06-30,42.0
+169,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1155,,2023-01-22,2026-06-30,42.0
+170,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.fact_production_batch,Manufacturing,652,,2023-01-01,2026-06-14,42.0
+171,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.agg_stock_daily,Warehouse,320008,,,,
+172,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.agg_fefo_monthly,Warehouse,251,,,,
+173,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+174,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+175,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_batch,Manufacturing,653,,,,
+176,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+177,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+178,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+179,2026-12-04 17:00:03.896636+00:00,refresh_02_2026Q2,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+208,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,142586,,2023-01-23,2026-06-30,42.0
+209,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1155,,2023-01-22,2026-06-30,42.0
+210,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.fact_production_batch,Manufacturing,652,,2023-01-01,2026-06-14,42.0
+211,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.agg_stock_daily,Warehouse,320008,,,,
+212,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.agg_fefo_monthly,Warehouse,251,,,,
+213,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+214,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+215,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_batch,Manufacturing,653,,,,
+216,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+217,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+218,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+219,2026-12-04 17:14:00.907100+00:00,refresh_03_2026Q3__stream,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+248,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,155982,,2023-01-23,2026-09-30,45.0
+249,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1228,,2023-01-22,2026-09-30,45.0
+250,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_production_batch,Manufacturing,692,,2023-01-01,2026-09-06,45.0
+251,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.agg_stock_daily,Warehouse,350828,,,,
+252,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.agg_fefo_monthly,Warehouse,269,,,,
+253,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+254,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+255,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_batch,Manufacturing,693,,,,
+256,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+257,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+258,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+259,2026-12-04 17:19:03.596948+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+288,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,155982,,2023-01-23,2026-09-30,45.0
+289,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1228,,2023-01-22,2026-09-30,45.0
+290,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.fact_production_batch,Manufacturing,692,,2023-01-01,2026-09-06,45.0
+291,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.agg_stock_daily,Warehouse,350828,,,,
+292,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.agg_fefo_monthly,Warehouse,269,,,,
+293,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+294,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+295,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_batch,Manufacturing,693,,,,
+296,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+297,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+298,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+299,2026-12-04 17:20:02.794096+00:00,refresh_03_2026Q3,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+328,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,155982,,2023-01-23,2026-09-30,45.0
+329,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1228,,2023-01-22,2026-09-30,45.0
+330,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_production_batch,Manufacturing,692,,2023-01-01,2026-09-06,45.0
+331,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.agg_stock_daily,Warehouse,350828,,,,
+332,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.agg_fefo_monthly,Warehouse,269,,,,
+333,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+334,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+335,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_batch,Manufacturing,693,,,,
+336,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+337,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+338,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+339,2026-12-04 17:28:35.247489+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+448,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,155982,,2023-01-23,2026-09-30,45.0
+449,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1228,,2023-01-22,2026-09-30,45.0
+450,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.fact_production_batch,Manufacturing,692,,2023-01-01,2026-09-06,45.0
+451,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.agg_stock_daily,Warehouse,381648,,,,
+452,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.agg_fefo_monthly,Warehouse,287,,,,
+453,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+454,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+455,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_batch,Manufacturing,693,,,,
+456,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+457,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+458,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_inventory_profile,Warehouse,26,,,,
+459,2026-12-04 17:46:52.408649+00:00,refresh_04_2026Q4__stream,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+488,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,170406,,2023-01-23,2026-12-31,48.0
+489,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1318,,2023-01-22,2026-12-31,48.0
+490,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_production_batch,Manufacturing,747,,2023-01-01,2026-12-13,48.0
+491,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.agg_stock_daily,Warehouse,381648,,,,
+492,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.agg_fefo_monthly,Warehouse,287,,,,
+493,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+494,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+495,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_batch,Manufacturing,749,,,,
+496,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+497,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+498,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_inventory_profile,Warehouse,30,,,,
+499,2026-12-04 17:50:01.159242+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,
+528,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_inventory_snapshot,Warehouse,170406,,2023-01-23,2026-12-31,48.0
+529,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_inbound_shipment,Manufacturer Delivery,1318,,2023-01-22,2026-12-31,48.0
+530,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.fact_production_batch,Manufacturing,747,,2023-01-01,2026-12-13,48.0
+531,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.agg_stock_daily,Warehouse,381648,,,,
+532,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.agg_fefo_monthly,Warehouse,287,,,,
+533,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_warehouse,Warehouse,7,,,,
+534,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_storage_zone,Warehouse,85,,,,
+535,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_batch,Manufacturing,749,,,,
+536,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_plant,Manufacturing,5,,,,
+537,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_carrier,Manufacturer Delivery,6,,,,
+538,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_inventory_profile,Warehouse,30,,,,
+539,2026-12-04 17:50:52.969828+00:00,refresh_04_2026Q4,duckdb,mart,inv.dim_shelf_life_band,Warehouse,7,,,,

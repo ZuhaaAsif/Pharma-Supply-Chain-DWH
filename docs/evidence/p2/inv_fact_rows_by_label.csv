@@ -1,0 +1,16 @@
+fact,batch_label,rows
+fact_inbound_shipment,base,999
+fact_inbound_shipment,refresh_01_2026Q1,104
+fact_inbound_shipment,refresh_02_2026Q2,52
+fact_inbound_shipment,refresh_03_2026Q3,73
+fact_inbound_shipment,refresh_04_2026Q4,90
+fact_inventory_snapshot,base,112184
+fact_inventory_snapshot,refresh_01_2026Q1,15965
+fact_inventory_snapshot,refresh_02_2026Q2,14437
+fact_inventory_snapshot,refresh_03_2026Q3,13396
+fact_inventory_snapshot,refresh_04_2026Q4,14424
+fact_production_batch,base,561
+fact_production_batch,refresh_01_2026Q1,56
+fact_production_batch,refresh_02_2026Q2,35
+fact_production_batch,refresh_03_2026Q3,40
+fact_production_batch,refresh_04_2026Q4,55

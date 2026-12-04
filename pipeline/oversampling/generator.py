@@ -142,6 +142,7 @@ class OversamplingEngine:
         self.stats: list[GenStats] = []
         self.history: dict[str, pd.DataFrame] = {}
         self.generated: dict[str, pd.DataFrame] = {}
+        self.raw_max: dict[str, pd.Timestamp] = {}   # last event date of the instructor (base) file per source
 
     # -------------------------------------------------- history = base + earlier refreshes
     def _load_history(self, key: str) -> pd.DataFrame:
@@ -149,6 +150,8 @@ class OversamplingEngine:
             return self.history[key]
         f = config.SOURCES[key].file
         frames = [pd.read_csv(self.raw_dir / f, dtype=str, keep_default_na=False, na_values=[""])]
+        ecol = config.SOURCES[key].event_date
+        self.raw_max[key] = pd.to_datetime(frames[0][ecol].astype(str).str[:10], errors="coerce").max()
         for rid in sorted(config.REFRESHES):
             if rid >= self.refresh_id:
                 break
@@ -285,7 +288,11 @@ class OversamplingEngine:
         key, f = "warehouse", config.SOURCES["warehouse"].file
         hist = self._load_history(key)
         g = _growth(hist.SnapshotDate, self.t_start, self.t_end)
-        win = _in_window(hist.SnapshotDate, self.t_start, self.t_end)
+        # Lot trajectories must be continuous. The 52-week shift makes a Q4 template end on 1 Jan, one day past the
+        # instructor data, where the "next" day belongs to an earlier refresh's (different) lot population. Clip the
+        # template to the base data and carry the last day forward instead (see _carry_forward below).
+        t_end = min(self.t_end, self.raw_max["warehouse"])
+        win = _in_window(hist.SnapshotDate, self.t_start, t_end)
         tmpl = hist[win]
         target = int(round(len(tmpl) * g))
         lots = tmpl.WarehouseLotID.value_counts()
@@ -315,6 +322,8 @@ class OversamplingEngine:
             total += len(p); i += 1
         out = pd.concat(parts, ignore_index=True).iloc[:target]
         out = _shift_dates(out, f, SHIFT)
+        if t_end < self.t_end:
+            out = self._carry_forward(out, t_end + SHIFT, self.end)
         out["DaysToExpiry"] = (pd.to_datetime(out.BatchExpiryDate) - pd.to_datetime(out.SnapshotDate)).dt.days.clip(lower=0)
         jit = self.rng.normal(1.0, 0.02, len(out))
         for c in ("OpeningQuantityPacks", "AvailableQuantityPacks", "ClosingQuantityPacks"):
@@ -326,6 +335,25 @@ class OversamplingEngine:
         self.stats.append(GenStats(key, f, str(self.start.date()), str(self.end.date()), len(tmpl), g, len(out),
                                    notes=f"{i} lot trajectories resampled; DaysToExpiry recomputed"))
         return out
+
+    @staticmethod
+    def _carry_forward(out: pd.DataFrame, last: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
+        """Repeat the lots still holding stock on `last` for every day up to `end`: a quiet day (no receipts,
+        picks or shipments), opening = closing. Keeps the daily snapshot complete at the window edge."""
+        d = pd.to_datetime(out.SnapshotDate)
+        base = out[(d == last) & (pd.to_numeric(out.ClosingQuantityPacks, errors="coerce") > 0)]
+        extra = []
+        for day in pd.date_range(last + pd.Timedelta(days=1), end):
+            e = base.copy()
+            e["SnapshotDate"] = day.strftime("%Y-%m-%d")
+            e["OpeningQuantityPacks"] = e["ClosingQuantityPacks"]
+            for c in ("ReceivedQuantityPacks", "PutawayQuantityPacks", "PickedQuantityPacks", "ShippedQuantityPacks",
+                      "TransferInQuantityPacks", "TransferOutQuantityPacks", "DamagedQuantityPacks",
+                      "ExpiredQuantityPacks", "AdjustmentQuantityPacks", "CycleCountVariancePacks"):
+                e[c] = 0
+            e["WarehouseActivityStatus"] = "Storage monitoring"
+            extra.append(e)
+        return pd.concat([out, *extra], ignore_index=True) if extra else out
 
     # -------------------------------------------------- 05 pharmacy sales
     def gen_sales(self) -> pd.DataFrame:

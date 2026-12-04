@@ -32,6 +32,11 @@ def optimize(con) -> None:
         "CREATE INDEX IF NOT EXISTS ix_fh_rec ON mart.fact_hospital_demand (hospital_demand_record_id)",
     ):
         con.execute(stmt)
+    if con.execute("SELECT count(*) FROM duckdb_tables() WHERE schema_name = 'inv'").fetchone()[0]:   # Phase 2
+        for stmt in ("CREATE INDEX IF NOT EXISTS ix_inv_lot ON inv.fact_inventory_snapshot (warehouse_lot_id)",
+                     "CREATE INDEX IF NOT EXISTS ix_inv_batch ON inv.dim_batch (production_batch_id)",
+                     "CREATE INDEX IF NOT EXISTS ix_inv_ship ON inv.fact_inbound_shipment (shipment_id)"):
+            con.execute(stmt)
     con.execute("ANALYZE")
 
 
@@ -45,12 +50,14 @@ def timed(con, sql: str) -> tuple[float, int, str | None]:
 
 
 def run_catalog(batch_label: str, repeats: int = 3, triggered_by: str = "airflow",
-                snapshot: bool = True, names: list[str] | None = None) -> dict:
+                snapshot: bool = True, names: list[str] | None = None, catalog: list[dict] | None = None,
+                snapshot_subdir: str = "") -> dict:
+    """catalog=None -> the SDI catalog; Phase 2 passes pipeline.inventory.catalog.CATALOG."""
     rows, summary = [], {}
-    snap_dir = config.WAREHOUSE_DIR / "query_results" / batch_label
+    snap_dir = config.WAREHOUSE_DIR / "query_results" / snapshot_subdir / batch_label
     with duck() as con:
         optimize(con)
-        for q in CATALOG:
+        for q in (catalog or CATALOG):
             if names and q["name"] not in names:
                 continue
             for variant in ("baseline", "optimized"):

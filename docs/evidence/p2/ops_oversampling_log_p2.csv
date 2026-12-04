@@ -1,0 +1,15 @@
+id,generated_at,refresh_label,source_key,window_start,window_end,template_rows,growth_factor,rows_generated,malformed_injected,output_file
+15,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,master,2026-07-01,2026-09-30,63,1.0,63,0,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/01_master_data.csv
+16,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,manufacturing,2026-07-01,2026-09-30,42,0.9581151832460733,40,0,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/02_manufacturing_data.csv
+17,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,delivery,2026-07-01,2026-09-30,80,0.9470588235294117,74,1,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/03_manufacturer_delivery_data.csv
+18,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,warehouse,2026-07-01,2026-09-30,10873,1.2350162779527138,13428,32,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/04_warehouse_data.csv
+19,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,sales,2026-07-01,2026-09-30,17882,0.9,16094,48,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/05_pharmacy_sales_data.csv
+20,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,hospital_demand,2026-07-01,2026-09-30,2268,1.0366887558704667,2268,6,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/06_hospital_demand_data.csv
+21,2026-12-04 17:11:32.063151+00:00,refresh_03_2026Q3,iot,2026-07-01,2026-09-30,24861,0.983601768752707,24453,37,/opt/airflow/project/data/oversampled/refresh_03_2026Q3/07_iot_streaming_data.csv
+29,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,master,2026-10-01,2026-12-31,63,1.0,63,0,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/01_master_data.csv
+30,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,manufacturing,2026-10-01,2026-12-31,55,1.016304347826087,56,1,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/02_manufacturing_data.csv
+31,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,delivery,2026-10-01,2026-12-31,91,1.0,91,1,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/03_manufacturer_delivery_data.csv
+32,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,warehouse,2026-10-01,2026-12-31,12242,1.168452278800657,14458,34,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/04_warehouse_data.csv
+33,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,sales,2026-10-01,2026-12-31,31898,0.9,28708,86,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/05_pharmacy_sales_data.csv
+34,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,hospital_demand,2026-10-01,2026-12-31,2268,1.034297098082307,2268,6,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/06_hospital_demand_data.csv
+35,2026-12-04 17:44:40.205343+00:00,refresh_04_2026Q4,iot,2026-10-01,2026-12-31,25504,0.9934031741541819,25336,35,/opt/airflow/project/data/oversampled/refresh_04_2026Q4/07_iot_streaming_data.csv

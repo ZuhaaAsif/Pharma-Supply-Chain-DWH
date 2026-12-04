@@ -8,6 +8,7 @@ Replace the computer voice in the Milestone 2 video with your own recordings, on
   3. Run:
          python scripts/video/replace_vo.py                 # uses recordings/m2/
          python scripts/video/replace_vo.py D:/my/vo_folder # or any folder
+         python scripts/video/replace_vo.py --phase2        # Phase 2 video: recordings/p2/, docs/VIDEO_SCRIPT_P2.md
 
 What happens
   * each scene is rebuilt around YOUR recording: the scene lasts as long as you speak, so the screenshot scroll and
@@ -29,9 +30,13 @@ BUILD = ROOT / "scripts" / "video" / "build_video_m2.py"
 
 
 def main() -> None:
-    if len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1] in {"-h", "--help"}):
+    if len([a for a in sys.argv[1:] if a != "--phase2"]) > 1 or "-h" in sys.argv or "--help" in sys.argv:
         raise SystemExit(__doc__)
-    folder = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / "recordings" / "m2"
+    phase2 = "--phase2" in sys.argv
+    if phase2:
+        sys.argv.remove("--phase2")
+        os.environ["SDI_VIDEO_PHASE"] = "2"
+    folder = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / "recordings" / ("p2" if phase2 else "m2")
     if not folder.is_dir():
         folder.mkdir(parents=True, exist_ok=True)
         raise SystemExit(f"Created {folder}\nPut your recordings 1 ... 14 there and run this again.")
@@ -39,7 +44,7 @@ def main() -> None:
     os.environ["SDI_VO_DIR"] = str(folder)
     sys.path.insert(0, str(BUILD.parent))
     import build_video_m2 as b  # noqa: E402  (reads SDI_VO_DIR at import)
-    from narration_m2 import SCENES  # noqa: E402
+    SCENES = b.SCENES
 
     found = {n: b.recording(n) for n in range(1, len(SCENES) + 1)}
     print(f"recordings folder: {folder}")

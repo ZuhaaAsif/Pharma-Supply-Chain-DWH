@@ -72,10 +72,15 @@ FILE_TO_SOURCE = {s.file: k for k, s in SOURCES.items()}
 
 # ----------------------------------------------------------------------------- refresh plan
 # Base data covers 2023-01 .. 2025-12. Each refresh appends one new calendar quarter.
+#   Phase 1 (SDI mart)        : refresh 1 = 2026Q1, refresh 2 = 2026Q2
+#   Phase 2 (Inventory mart)  : its base load is everything through 2026Q2; refresh 3 = 2026Q3, refresh 4 = 2026Q4
 REFRESHES = {
     1: {"label": "refresh_01_2026Q1", "start": "2026-01-01", "end": "2026-03-31"},
     2: {"label": "refresh_02_2026Q2", "start": "2026-04-01", "end": "2026-06-30"},
+    3: {"label": "refresh_03_2026Q3", "start": "2026-07-01", "end": "2026-09-30"},
+    4: {"label": "refresh_04_2026Q4", "start": "2026-10-01", "end": "2026-12-31"},
 }
+PHASE2_FIRST_REFRESH = 3   # Phase-2 refresh number = refresh id - 2  (refresh 3 -> Phase-2 refresh 1)
 MALFORMED_RATE = float(os.getenv("SDI_MALFORMED_RATE", "0.003"))  # injected bad rows to exercise validation
 RANDOM_SEED = int(os.getenv("SDI_SEED", "42"))
 

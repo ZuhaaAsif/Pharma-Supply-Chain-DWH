@@ -14,3 +14,10 @@ providers:
     updateIntervalSeconds: 30
     options:
       path: /var/lib/grafana/bi-dashboards
+  - name: IER business-intelligence dashboards (Phase 2)
+    folder: IER Business Intelligence
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/ier-dashboards

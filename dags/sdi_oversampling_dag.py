@@ -1,7 +1,7 @@
 """
 DAG 1 - sdi_oversampling
 Simulates the 24/7 source systems: synthesises one new calendar quarter for all 7 source files
-(refresh 1 = 2026Q1, refresh 2 = 2026Q2) and publishes them atomically to the landing zone
+(Phase 1: refresh 1 = 2026Q1, 2 = 2026Q2; Phase 2: refresh 3 = 2026Q3, 4 = 2026Q4) and publishes them atomically to the landing zone
 (batch files) and the stream queue (IoT). Publishing emits Assets, which automatically
 schedule sdi_batch_pipeline and sdi_stream_ingest (data-aware scheduling).
 
@@ -24,7 +24,8 @@ from sdi_common import DEFAULT_ARGS, LANDING_ASSET, STREAM_ASSET, on_failure, re
     catchup=False,
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
-    params={"refresh_id": Param(1, type="integer", enum=[1, 2], description="1 = 2026Q1, 2 = 2026Q2")},
+    params={"refresh_id": Param(1, type="integer", enum=[1, 2, 3, 4],
+                             description="Phase 1: 1 = 2026Q1, 2 = 2026Q2 | Phase 2: 3 = 2026Q3, 4 = 2026Q4")},
     tags=["sdi", "oversampling", "milestone-1"],
 )
 def sdi_oversampling():

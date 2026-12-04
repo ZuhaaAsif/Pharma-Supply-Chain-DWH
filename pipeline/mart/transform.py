@@ -98,8 +98,13 @@ def load_dim_medicine(con) -> dict:
             con.execute("""UPDATE mart.dim_medicine d SET effective_to = v.effectivefromdate - INTERVAL 1 DAY, is_current = FALSE
                            FROM m_v v WHERE d.medicine_id = v.medicineid AND d.is_current AND d.scd_hash <> v.scd_hash""")
         stats["new_versions"] += len(changed)
+        # explicit column list: Phase 2 appends Type-1 replenishment columns to this conformed dimension
         new_rows = con.execute(f"""
-            INSERT INTO mart.dim_medicine
+            INSERT INTO mart.dim_medicine (medicine_sk, medicine_id, internal_sku, gtin14, generic_name, brand_name,
+                   disease_category, icd10_category, atc_code, therapeutic_class, dosage_form, strength, route, pack_size,
+                   prescription_class, controlled_flag, cold_chain_flag, storage_min_temp_c, storage_max_temp_c,
+                   shelf_life_months, primary_supplier_id, primary_plant_id, unit_mfg_cost_usd, wholesale_price_usd,
+                   retail_price_usd, product_status, scd_hash, effective_from, effective_to, is_current, version, loaded_batch)
             SELECT nextval('mart.seq_medicine'), v.medicineid, v.internalsku, CAST(v.gtin14 AS VARCHAR), v.genericname,
                    v.fictionalbrandname, v.diseasecategory, v.icd10category, v.atccode, v.therapeuticclass, v.dosageform,
                    v.strength, v.routeofadministration, v.packsize, v.prescriptionclass, v.controlledmedicineflag,

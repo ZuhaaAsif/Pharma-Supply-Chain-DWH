@@ -18,6 +18,9 @@ LANDING_ASSET = Asset("sdi://landing_zone")        # emitted when the generator 
 STREAM_ASSET = Asset("sdi://stream_queue")         # emitted when IoT events are queued for streaming
 MART_ASSET = Asset("sdi://sdi_mart")               # emitted after the mart is refreshed -> schedules sdi_bi_refresh
 BI_ASSET = Asset("sdi://bi_serving_layer")         # emitted after the BI serving layer (Postgres bi.*) is republished
+# Phase 2 - Inventory, Expiry & Replenishment
+INV_MART_ASSET = Asset("ier://inventory_mart")     # emitted after the inv mart + its query layer are refreshed
+INV_BI_ASSET = Asset("ier://bi_inv_serving_layer") # emitted after Postgres bi_inv.* is republished
 DUCKDB_POOL = "duckdb_mart"   # size-1 pool: DuckDB allows one writer process, so mart tasks are serialised
 
 DEFAULT_ARGS = {

@@ -1,0 +1,145 @@
+query_log_id,executed_at,batch_label,query_name,widget,dashboard,variant,duration_ms,rows_returned,status,error_message,triggered_by
+208,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,7.492,6,SUCCESS,,airflow
+209,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,7.942,6,SUCCESS,,airflow
+210,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,11.246,6,SUCCESS,,airflow
+211,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,5.397,6,SUCCESS,,airflow
+212,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,4.832,6,SUCCESS,,airflow
+213,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,6.219,6,SUCCESS,,airflow
+214,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,82.381,180,SUCCESS,,airflow
+215,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,61.562,180,SUCCESS,,airflow
+216,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,50.76,180,SUCCESS,,airflow
+217,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,7.739,1060,SUCCESS,,airflow
+218,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,8.897,1060,SUCCESS,,airflow
+219,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,10.45,1060,SUCCESS,,airflow
+220,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,4.955,38,SUCCESS,,airflow
+221,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,4.799,38,SUCCESS,,airflow
+222,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,5.347,38,SUCCESS,,airflow
+223,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,5.876,1,SUCCESS,,airflow
+224,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,6.055,1,SUCCESS,,airflow
+225,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,11.701,1,SUCCESS,,airflow
+226,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,5.192,6,SUCCESS,,airflow
+227,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,5.8,6,SUCCESS,,airflow
+228,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,5.807,6,SUCCESS,,airflow
+229,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,6.574,42,SUCCESS,,airflow
+230,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,5.568,42,SUCCESS,,airflow
+231,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,5.429,42,SUCCESS,,airflow
+232,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,3.635,42,SUCCESS,,airflow
+233,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,3.968,42,SUCCESS,,airflow
+234,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,3.967,42,SUCCESS,,airflow
+235,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,6.624,2,SUCCESS,,airflow
+236,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,6.595,2,SUCCESS,,airflow
+237,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,8.316,2,SUCCESS,,airflow
+238,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,16.172,6,SUCCESS,,airflow
+239,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,15.585,6,SUCCESS,,airflow
+240,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,15.089,6,SUCCESS,,airflow
+241,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,3.434,6,SUCCESS,,airflow
+242,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,3.585,6,SUCCESS,,airflow
+243,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,3.29,6,SUCCESS,,airflow
+244,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,2.318,251,SUCCESS,,airflow
+245,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,2.344,251,SUCCESS,,airflow
+246,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,1.758,251,SUCCESS,,airflow
+247,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,3.683,5,SUCCESS,,airflow
+248,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,3.384,5,SUCCESS,,airflow
+249,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,3.555,5,SUCCESS,,airflow
+250,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,5.962,42,SUCCESS,,airflow
+251,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,6.875,42,SUCCESS,,airflow
+252,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,6.133,42,SUCCESS,,airflow
+253,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,41.674,50,SUCCESS,,airflow
+254,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,42.305,50,SUCCESS,,airflow
+255,2026-12-04 16:58:58.381371+00:00,refresh_02_2026Q2,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,40.917,50,SUCCESS,,airflow
+325,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,8.873,6,SUCCESS,,airflow
+326,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,50.756,6,SUCCESS,,airflow
+327,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,14.987,6,SUCCESS,,airflow
+328,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,6.365,6,SUCCESS,,airflow
+329,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,8.582,6,SUCCESS,,airflow
+330,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,8.071,6,SUCCESS,,airflow
+331,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,46.864,193,SUCCESS,,airflow
+332,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,52.024,193,SUCCESS,,airflow
+333,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,57.114,193,SUCCESS,,airflow
+334,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,17.319,1136,SUCCESS,,airflow
+335,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,17.21,1136,SUCCESS,,airflow
+336,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,17.831,1136,SUCCESS,,airflow
+337,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,11.09,35,SUCCESS,,airflow
+338,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,10.617,35,SUCCESS,,airflow
+339,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,10.208,35,SUCCESS,,airflow
+340,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,17.258,7,SUCCESS,,airflow
+341,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,16.667,7,SUCCESS,,airflow
+342,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,16.055,7,SUCCESS,,airflow
+343,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,10.448,6,SUCCESS,,airflow
+344,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,7.391,6,SUCCESS,,airflow
+345,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,8.722,6,SUCCESS,,airflow
+346,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,15.213,45,SUCCESS,,airflow
+347,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,10.643,45,SUCCESS,,airflow
+348,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,15.576,45,SUCCESS,,airflow
+349,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,8.645,45,SUCCESS,,airflow
+350,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,8.431,45,SUCCESS,,airflow
+351,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,7.67,45,SUCCESS,,airflow
+352,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,14.475,15,SUCCESS,,airflow
+353,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,12.792,15,SUCCESS,,airflow
+354,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,12.092,15,SUCCESS,,airflow
+355,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,17.08,6,SUCCESS,,airflow
+356,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,20.365,6,SUCCESS,,airflow
+357,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,22.813,6,SUCCESS,,airflow
+358,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,6.096,6,SUCCESS,,airflow
+359,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,5.798,6,SUCCESS,,airflow
+360,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,4.649,6,SUCCESS,,airflow
+361,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,4.164,269,SUCCESS,,airflow
+362,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,3.215,269,SUCCESS,,airflow
+363,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,2.891,269,SUCCESS,,airflow
+364,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,5.457,5,SUCCESS,,airflow
+365,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,5.492,5,SUCCESS,,airflow
+366,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,7.619,5,SUCCESS,,airflow
+367,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,8.239,42,SUCCESS,,airflow
+368,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,9.576,42,SUCCESS,,airflow
+369,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,8.452,42,SUCCESS,,airflow
+370,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,80.769,50,SUCCESS,,airflow
+371,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,104.954,50,SUCCESS,,airflow
+372,2026-12-04 17:18:25.580899+00:00,refresh_03_2026Q3,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,103.777,50,SUCCESS,,airflow
+559,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,26.353,6,SUCCESS,,airflow
+560,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,17.893,6,SUCCESS,,airflow
+561,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,baseline,19.006,6,SUCCESS,,airflow
+562,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,9.655,6,SUCCESS,,airflow
+563,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,10.828,6,SUCCESS,,airflow
+564,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA1_stock_position_by_warehouse,Stock on hand & value by warehouse (latest day),IER A Stockout vs Overstock,optimized,10.033,6,SUCCESS,,airflow
+565,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,51.158,206,SUCCESS,,airflow
+566,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,58.559,206,SUCCESS,,airflow
+567,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,baseline,110.132,206,SUCCESS,,airflow
+568,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,17.084,1213,SUCCESS,,airflow
+569,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,16.496,1213,SUCCESS,,airflow
+570,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA2_stock_status_trend,Warehouse x SKU pairs by stock status (weekly),IER A Stockout vs Overstock,optimized,13.677,1213,SUCCESS,,airflow
+571,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,8.733,49,SUCCESS,,airflow
+572,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,10.791,49,SUCCESS,,airflow
+573,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IA3_replenishment_list,Replenishment recommendations (below reorder point),IER A Stockout vs Overstock,optimized,6.407,49,SUCCESS,,airflow
+574,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,12.134,6,SUCCESS,,airflow
+575,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,10.934,6,SUCCESS,,airflow
+576,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,baseline,7.745,6,SUCCESS,,airflow
+577,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,7.254,6,SUCCESS,,airflow
+578,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,9.945,6,SUCCESS,,airflow
+579,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB1_expiry_matrix,Near-expiry risk matrix (warehouse x 30/60/90-day band),IER B Near-Expiry Risk,optimized,7.317,6,SUCCESS,,airflow
+580,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,12.259,48,SUCCESS,,airflow
+581,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,15.568,48,SUCCESS,,airflow
+582,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,baseline,11.869,48,SUCCESS,,airflow
+583,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,13.147,48,SUCCESS,,airflow
+584,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,16.29,48,SUCCESS,,airflow
+585,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB2_at_risk_value_trend,Financial at-risk value trend (monthly average),IER B Near-Expiry Risk,optimized,10.784,48,SUCCESS,,airflow
+586,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,33.556,7,SUCCESS,,airflow
+587,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,18.375,7,SUCCESS,,airflow
+588,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IB3_expiring_lots,Lots expiring within 90 days (drill-through),IER B Near-Expiry Risk,optimized,29.745,7,SUCCESS,,airflow
+589,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,28.066,6,SUCCESS,,airflow
+590,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,32.939,6,SUCCESS,,airflow
+591,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,baseline,24.72,6,SUCCESS,,airflow
+592,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,15.374,6,SUCCESS,,airflow
+593,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,6.691,6,SUCCESS,,airflow
+594,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC1_fefo_score_by_warehouse,FEFO compliance score per warehouse (WMS vs strict),IER C FEFO Compliance,optimized,6.936,6,SUCCESS,,airflow
+595,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,3.258,287,SUCCESS,,airflow
+596,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,3.271,287,SUCCESS,,airflow
+597,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IC2_fefo_monthly_trend,FEFO score trend by warehouse (monthly),IER C FEFO Compliance,optimized,7.606,287,SUCCESS,,airflow
+598,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,7.961,5,SUCCESS,,airflow
+599,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,9.788,5,SUCCESS,,airflow
+600,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO1_batch_cycle_time,Order-to-release cycle time & yield by plant (accumulating snapshot),IER OLAP,baseline,6.438,5,SUCCESS,,airflow
+601,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,11.908,42,SUCCESS,,airflow
+602,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,9.254,42,SUCCESS,,airflow
+603,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO2_inbound_lead_time,Inbound replenishment lead time by warehouse x carrier (CUBE),IER OLAP,baseline,13.283,42,SUCCESS,,airflow
+604,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,86.333,50,SUCCESS,,airflow
+605,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,81.026,50,SUCCESS,,airflow
+606,2026-12-04 17:48:51.075068+00:00,refresh_04_2026Q4,IO3_lot_genealogy,Lot genealogy drill-across: batch -> shipment -> warehouse lot,IER OLAP,baseline,74.529,50,SUCCESS,,airflow

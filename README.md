@@ -1,4 +1,4 @@
-# Pharma Cold-Chain DWH + BI — Phase 1: Sales & Demand Intelligence (SDI) Mart
+# Pharma Cold-Chain DWH + BI — Phase 1 (SDI mart) + Phase 2 (Inventory, Expiry & Replenishment mart)
 
 **Intelligent Data Architectures · Fall 2026 · Phase 1 complete: Milestone 1 (pipeline up to the query layer) + Milestone 2 (BI layer, dashboards refreshed twice)**
 
@@ -12,6 +12,34 @@ timed **OLAP query layer**. Every layer emits metrics that drive four **Grafana*
 gold tables into a Postgres **BI serving layer** (`bi.*`, one atomic transaction, reconciled against the mart), and four
 **Grafana BI dashboards** (overview + A/B/C) re-render automatically. The DWH and the dashboards were refreshed twice
 (base 2023-2025 → refresh 1 = 2026Q1 → refresh 2 = 2026Q2) with only the oversampling DAG triggered by hand.
+
+**Phase 2** adds the **Inventory, Expiry & Replenishment (IER) data mart** (DuckDB schema `inv`) from
+`02_manufacturing`, `03_manufacturer_delivery` and `04_warehouse`, sharing the conformed `dim_medicine` (SCD-2) and
+`dim_date` with the SDI mart. Two new DAGs (`ier_inventory_pipeline`, `ier_bi_refresh`) are started by Airflow assets
+after every ingestion, publish to a Postgres serving layer (`bi_inv.*`), and four Grafana dashboards answer:
+stockout vs overstock against SKU-level thresholds, a 30/60/90-day near-expiry risk matrix with financial value at
+risk, and a FEFO compliance score per warehouse. The mart and dashboards were refreshed twice
+(base = history through Jun 2026 → refresh 1 = 2026Q3 → refresh 2 = 2026Q4), with one manual trigger per refresh.
+
+## 📦 Phase 2 deliverables — Inventory, Expiry & Replenishment (due 5 Dec 2026)
+
+| Deliverable | Location |
+|---|---|
+| Project report (PDF, LaTeX) | [`deliverables/Milestone.1.IER.Report.pdf`](deliverables/Milestone.1.IER.Report.pdf) · source: [`docs/report_latex_ier/`](docs/report_latex_ier/) |
+| Excel workbook | [`deliverables/Milestone.1.IER.Excel.xlsx`](deliverables/Milestone.1.IER.Excel.xlsx) · generator: [`scripts/build_ier_excel.py`](scripts/build_ier_excel.py) |
+| Demo video (≤5 min, mart + dashboards refreshed twice) | [`deliverables/Milestone.1.IER.Video.mp4`](deliverables/Milestone.1.IER.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P2.md`](docs/VIDEO_SCRIPT_P2.md) |
+| Mart code | `pipeline/inventory/` (`transform.py`, `catalog.py`, `publish.py`), `sql/04_inventory_mart_ddl.sql`, `sql/05_bi_inventory_postgres.sql` |
+| DAGs | `dags/ier_inventory_pipeline_dag.py`, `dags/ier_bi_refresh_dag.py` (+ refresh ids 3/4 in `sdi_oversampling`) |
+| Dashboards | `grafana/ier_dashboards/` (generator `scripts/build_grafana_ier_dashboards.py`) — Grafana folder *IER Business Intelligence* |
+| Refresh evidence | screenshots after each stage: [`docs/dashboards/p2/`](docs/dashboards/p2/) (`base/`, `r1/`, `r2/`) · run logs: [`docs/evidence/p2/`](docs/evidence/p2/) |
+
+![Phase 2 star schema](docs/diagrams/p2_star_schema.png)
+
+![Phase 2 refresh chain](docs/diagrams/p2_refresh_flow.png)
+
+**Phase 2 demo** (stack up, Phase 1 already loaded): `python scripts/run_demo_p2.py` — base backfill, then
+`sdi_oversampling` with `{"refresh_id": 3}` and `{"refresh_id": 4}`; screenshots + evidence are captured after each
+stage. Then `python scripts/build_ier_excel.py` and `python scripts/video/build_video_m2.py --phase2`.
 
 ## 👥 Group members
 

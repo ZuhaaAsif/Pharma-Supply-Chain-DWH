@@ -1,4 +1,4 @@
-# SDI Phase 1 stack (Milestone 1 DWH + Milestone 2 BI):  docker compose up -d --build
+# Pharma cold-chain DWH stack - Phase 1 SDI mart (DWH + BI) and Phase 2 IER inventory mart:  docker compose up -d --build
 #   Airflow UI  http://localhost:8080      Ingestion API docs  http://localhost:8000/docs
 #   Grafana     http://localhost:3000 (admin / $GRAFANA_ADMIN_PASSWORD)      Postgres  localhost:5432
 x-airflow-common: &airflow-common
@@ -121,6 +121,7 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - ./grafana/dashboards:/var/lib/grafana/dashboards
       - ./grafana/bi_dashboards:/var/lib/grafana/bi-dashboards
+      - ./grafana/ier_dashboards:/var/lib/grafana/ier-dashboards
     depends_on:
       postgres: {condition: service_healthy}
 
