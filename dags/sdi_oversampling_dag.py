@@ -24,8 +24,8 @@ from sdi_common import DEFAULT_ARGS, LANDING_ASSET, STREAM_ASSET, on_failure, re
     catchup=False,
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
-    params={"refresh_id": Param(1, type="integer", enum=[1, 2, 3, 4],
-                             description="Phase 1: 1 = 2026Q1, 2 = 2026Q2 | Phase 2: 3 = 2026Q3, 4 = 2026Q4")},
+    params={"refresh_id": Param(1, type="integer", enum=[1, 2, 3, 4, 5, 6],
+                             description="Phase 1: 1 = 2026Q1, 2 = 2026Q2 | Phase 2: 3 = 2026Q3, 4 = 2026Q4 | Phase 3: 5 = 2027Q1, 6 = 2027Q2")},
     tags=["sdi", "oversampling", "milestone-1"],
 )
 def sdi_oversampling():

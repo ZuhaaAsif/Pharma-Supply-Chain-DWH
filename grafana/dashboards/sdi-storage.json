@@ -358,7 +358,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT batch_label AS \"Batch\", max(row_count) FILTER (WHERE table_name='mart.fact_sales') AS \"fact_sales\", max(row_count) FILTER (WHERE table_name='staging.stg_iot') AS \"stg_iot\", max(row_count) FILTER (WHERE table_name='staging.stg_warehouse') AS \"stg_warehouse\" FROM ops.storage_snapshot GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT batch_label AS \"Batch\", max(row_count) FILTER (WHERE table_name='mart.fact_sales') AS \"fact_sales\", max(row_count) FILTER (WHERE table_name='staging.stg_iot') AS \"stg_iot\", max(row_count) FILTER (WHERE table_name='staging.stg_warehouse') AS \"stg_warehouse\", max(row_count) FILTER (WHERE table_name='trc.fact_sensor_reading') AS \"trc.fact_sensor_reading\" FROM ops.storage_snapshot GROUP BY 1 ORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -390,6 +390,61 @@
     },
     {
       "id": 8,
+      "type": "barchart",
+      "title": "Phase 3 \u00b7 speed layer (Postgres trc_live) vs batch layer (DuckDB trc) rows",
+      "description": "Every validated reading exists once in each layer; trc_traceability_pipeline reconciles them.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT table_name AS \"Table\", row_count AS \"Rows\" FROM ops.storage_snapshot WHERE (layer = 'speed' OR table_name LIKE 'trc.%') AND captured_at = (SELECT max(captured_at) FROM ops.storage_snapshot) ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#6250d6"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": null,
+        "showValue": "always",
+        "barWidth": 0.6,
+        "groupWidth": 0.7,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "barRadius": 0.1
+      }
+    },
+    {
+      "id": 9,
       "type": "table",
       "title": "Date coverage span (validation of 2023 -> 2026 range)",
       "description": "",
@@ -400,8 +455,8 @@
       "gridPos": {
         "h": 9,
         "w": 12,
-        "x": 12,
-        "y": 15
+        "x": 0,
+        "y": 24
       },
       "targets": [
         {

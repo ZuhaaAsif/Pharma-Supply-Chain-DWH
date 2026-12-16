@@ -21,3 +21,10 @@ providers:
     updateIntervalSeconds: 30
     options:
       path: /var/lib/grafana/ier-dashboards
+  - name: TRC business-intelligence dashboards (Phase 3)
+    folder: TRC Business Intelligence
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/trc-dashboards

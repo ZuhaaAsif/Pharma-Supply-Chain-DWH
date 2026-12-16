@@ -1,0 +1,204 @@
+{
+  "refresh": "refresh_05_2027Q1",
+  "window": [
+    "2027-01-01",
+    "2027-03-31"
+  ],
+  "template_window": [
+    "2026-01-02",
+    "2026-04-01"
+  ],
+  "malformed_rate": 0.003,
+  "price_changes": [
+    "MED003",
+    "MED036",
+    "MED051",
+    "MED040",
+    "MED046",
+    "MED009"
+  ],
+  "iot_scenarios": [
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001262",
+      "device_id": "IOT-TRN-0000976",
+      "start": "2027-03-26T22:30:00Z",
+      "readings": 3,
+      "peak_above_max_c": 5.13
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001242",
+      "device_id": "IOT-TRN-0000956",
+      "start": "2027-03-26T12:00:00Z",
+      "readings": 3,
+      "peak_above_max_c": 4.23
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001286",
+      "device_id": "IOT-TRN-0001000",
+      "start": "2027-01-01T19:00:00Z",
+      "readings": 5,
+      "peak_above_max_c": 3.81
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001249",
+      "device_id": "IOT-TRN-0000963",
+      "start": "2027-02-18T04:00:00Z",
+      "readings": 3,
+      "peak_above_max_c": 4.23
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001227",
+      "device_id": "IOT-TRN-0000941",
+      "start": "2027-01-10T23:00:00Z",
+      "readings": 5,
+      "peak_above_max_c": 3.52
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH005-COLD-02",
+      "zone_id": "WH005-COLD-02",
+      "start": "2027-03-27T15:00:00Z",
+      "readings": 3,
+      "peak_above_limit": 3.07
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH002-AMB-01",
+      "zone_id": "WH002-AMB-01",
+      "start": "2027-02-13T12:00:00Z",
+      "readings": 3,
+      "peak_above_limit": 4.22
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH002-COLD-01",
+      "zone_id": "WH002-COLD-01",
+      "start": "2027-03-20T09:00:00Z",
+      "readings": 4,
+      "peak_above_limit": 2.49
+    },
+    {
+      "scenario": "Humidity fault (warehouse zone)",
+      "device_id": "IOT-WH006-COLD-01",
+      "zone_id": "WH006-COLD-01",
+      "start": "2027-01-14T18:00:00Z",
+      "readings": 2,
+      "peak_above_limit": 4.2
+    }
+  ],
+  "files": [
+    {
+      "source_key": "master",
+      "file": "01_master_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 63,
+      "growth_factor": 1.0,
+      "rows_generated": 63,
+      "malformed_injected": 0,
+      "malformed_breakdown": {},
+      "notes": "full snapshot; 6 SKUs re-priced (+3..8%) -> SCD2 versions: MED003, MED036, MED051, MED040, MED046, MED009",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/01_master_data.csv"
+    },
+    {
+      "source_key": "manufacturing",
+      "file": "02_manufacturing_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 65,
+      "growth_factor": 1.0483870967741935,
+      "rows_generated": 68,
+      "malformed_injected": 0,
+      "malformed_breakdown": {},
+      "notes": "",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/02_manufacturing_data.csv"
+    },
+    {
+      "source_key": "delivery",
+      "file": "03_manufacturer_delivery_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 136,
+      "growth_factor": 1.0906344410876132,
+      "rows_generated": 156,
+      "malformed_injected": 1,
+      "malformed_breakdown": {
+        "bad_number": 1
+      },
+      "notes": "125 shipments resampled as whole units (multi-line shipments preserved)",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/03_manufacturer_delivery_data.csv"
+    },
+    {
+      "source_key": "warehouse",
+      "file": "04_warehouse_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 15799,
+      "growth_factor": 1.1523587151179924,
+      "rows_generated": 18419,
+      "malformed_injected": 42,
+      "malformed_breakdown": {
+        "bad_date": 15,
+        "null_sku": 14,
+        "duplicate_pk": 13
+      },
+      "notes": "391 lot trajectories resampled; DaysToExpiry recomputed",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/04_warehouse_data.csv"
+    },
+    {
+      "source_key": "sales",
+      "file": "05_pharmacy_sales_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 25483,
+      "growth_factor": 0.9,
+      "rows_generated": 22935,
+      "malformed_injected": 68,
+      "malformed_breakdown": {
+        "duplicate_pk": 27,
+        "bad_date": 9,
+        "null_sku": 19,
+        "bad_number": 13
+      },
+      "notes": "price/COGS re-derived from current master; lineage re-pointed to new lots; anomalous spike days excluded from template: ['2024-01-01', '2025-01-01']",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/05_pharmacy_sales_data.csv"
+    },
+    {
+      "source_key": "hospital_demand",
+      "file": "06_hospital_demand_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 2262,
+      "growth_factor": 1.0347545831404772,
+      "rows_generated": 2262,
+      "malformed_injected": 6,
+      "malformed_breakdown": {
+        "duplicate_pk": 3,
+        "bad_date": 3
+      },
+      "notes": "complete 12x63xmonth panel; quantities x growth; stock rolled forward from last closing",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/06_hospital_demand_data.csv"
+    },
+    {
+      "source_key": "iot",
+      "file": "07_iot_streaming_data.csv",
+      "window_start": "2027-01-01",
+      "window_end": "2027-03-31",
+      "template_rows": 28877,
+      "growth_factor": 1.0,
+      "rows_generated": 28877,
+      "malformed_injected": 36,
+      "malformed_breakdown": {
+        "bad_date": 19,
+        "duplicate_pk": 17
+      },
+      "notes": "IoT v2: 24 zone trajectories (base 2025 quarter +2x52w) + 125 shipment traces on new loggers; 9 cold-chain scenarios injected (ground truth in iot_scenarios)",
+      "output": "/home/claude/p3/repo/data/oversampled/refresh_05_2027Q1/07_iot_streaming_data.csv"
+    }
+  ]
+}

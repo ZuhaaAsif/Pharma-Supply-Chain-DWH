@@ -1,0 +1,14 @@
+KPI,Base,Refresh 1,Refresh 2,Change base -> R2
+Ambient-zone mean kinetic temperature (C),21.15,21.16,21.13,-0.02
+Cold-zone mean kinetic temperature (C),4.86,4.87,4.85,0.0
+Critical excursions,23.0,41.0,30.0,7.0
+Excursion episodes,33.0,79.0,63.0,30.0
+"Freight USD / 1,000 pack-miles",0.26,0.27,0.28,0.02
+Freight USD / pack,0.31,0.27,0.29,-0.02
+Goods value exposed (USD),1299587.86,5212017.99,8192974.43,6893386.57
+In full %,91.11,95.48,96.43,5.32
+Median alert latency (s),227.03,204.75,201.15,-25.89
+Monitored shipments intact %,100.0,96.0,96.43,-3.57
+OTIF %,80.0,90.97,87.5,7.5
+On time %,88.89,95.48,91.07,2.18
+Zone time in range %,99.69,99.52,99.62,-0.08

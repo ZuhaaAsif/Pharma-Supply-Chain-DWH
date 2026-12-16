@@ -1,0 +1,229 @@
+time,metric,value
+2023-01-01 00:00:00+00:00,BlueLine Healthcare Freight,0.0
+2023-01-01 00:00:00+00:00,Continental Pharma Transport,66.7
+2023-01-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-01-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-02-01 00:00:00+00:00,BlueLine Healthcare Freight,80.0
+2023-02-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2023-02-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-02-01 00:00:00+00:00,NorthStar Medical Logistics,73.3
+2023-02-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-03-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2023-03-01 00:00:00+00:00,Continental Pharma Transport,80.0
+2023-03-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-03-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-03-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-04-01 00:00:00+00:00,BlueLine Healthcare Freight,85.7
+2023-04-01 00:00:00+00:00,Continental Pharma Transport,80.0
+2023-04-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-04-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-04-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-05-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2023-05-01 00:00:00+00:00,Continental Pharma Transport,85.7
+2023-05-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-05-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-05-01 00:00:00+00:00,SecureCold Transport,66.7
+2023-06-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2023-06-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-06-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-07-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2023-07-01 00:00:00+00:00,Continental Pharma Transport,90.0
+2023-07-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-07-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-07-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-08-01 00:00:00+00:00,BlueLine Healthcare Freight,83.3
+2023-08-01 00:00:00+00:00,Continental Pharma Transport,80.0
+2023-08-01 00:00:00+00:00,MedExpress Air Cargo,77.8
+2023-08-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-08-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-09-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2023-09-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-09-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-10-01 00:00:00+00:00,BlueLine Healthcare Freight,60.0
+2023-10-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2023-10-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-10-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2023-10-01 00:00:00+00:00,SecureCold Transport,100.0
+2023-11-01 00:00:00+00:00,BlueLine Healthcare Freight,88.9
+2023-11-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2023-11-01 00:00:00+00:00,MedExpress Air Cargo,88.2
+2023-11-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2023-11-01 00:00:00+00:00,SecureCold Transport,81.8
+2023-12-01 00:00:00+00:00,BlueLine Healthcare Freight,80.0
+2023-12-01 00:00:00+00:00,Continental Pharma Transport,50.0
+2023-12-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2023-12-01 00:00:00+00:00,NorthStar Medical Logistics,75.0
+2023-12-01 00:00:00+00:00,SecureCold Transport,85.7
+2024-01-01 00:00:00+00:00,BlueLine Healthcare Freight,90.0
+2024-01-01 00:00:00+00:00,Continental Pharma Transport,83.3
+2024-01-01 00:00:00+00:00,MedExpress Air Cargo,50.0
+2024-01-01 00:00:00+00:00,NorthStar Medical Logistics,66.7
+2024-01-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-02-01 00:00:00+00:00,BlueLine Healthcare Freight,87.5
+2024-02-01 00:00:00+00:00,Continental Pharma Transport,60.0
+2024-02-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-02-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2024-02-01 00:00:00+00:00,SecureCold Transport,71.4
+2024-03-01 00:00:00+00:00,BlueLine Healthcare Freight,80.0
+2024-03-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-03-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-03-01 00:00:00+00:00,NorthStar Medical Logistics,87.5
+2024-03-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-04-01 00:00:00+00:00,BlueLine Healthcare Freight,57.1
+2024-04-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-04-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-04-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2024-04-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-05-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2024-05-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-05-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-05-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-05-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-06-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2024-06-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-06-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-06-01 00:00:00+00:00,SecureCold Transport,50.0
+2024-07-01 00:00:00+00:00,BlueLine Healthcare Freight,50.0
+2024-07-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-07-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-07-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-07-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-08-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2024-08-01 00:00:00+00:00,Continental Pharma Transport,87.5
+2024-08-01 00:00:00+00:00,MedExpress Air Cargo,60.0
+2024-08-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-08-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-09-01 00:00:00+00:00,BlueLine Healthcare Freight,50.0
+2024-09-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-09-01 00:00:00+00:00,MedExpress Air Cargo,50.0
+2024-09-01 00:00:00+00:00,NorthStar Medical Logistics,60.0
+2024-09-01 00:00:00+00:00,SecureCold Transport,80.0
+2024-10-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2024-10-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2024-10-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2024-10-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-10-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-11-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2024-11-01 00:00:00+00:00,Continental Pharma Transport,0.0
+2024-11-01 00:00:00+00:00,MedExpress Air Cargo,90.9
+2024-11-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-11-01 00:00:00+00:00,SecureCold Transport,100.0
+2024-12-01 00:00:00+00:00,BlueLine Healthcare Freight,83.3
+2024-12-01 00:00:00+00:00,Continental Pharma Transport,81.8
+2024-12-01 00:00:00+00:00,MedExpress Air Cargo,90.9
+2024-12-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2024-12-01 00:00:00+00:00,SecureCold Transport,100.0
+2025-01-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-01-01 00:00:00+00:00,Continental Pharma Transport,71.4
+2025-01-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-01-01 00:00:00+00:00,NorthStar Medical Logistics,83.3
+2025-01-01 00:00:00+00:00,SecureCold Transport,85.7
+2025-02-01 00:00:00+00:00,BlueLine Healthcare Freight,62.5
+2025-02-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-02-01 00:00:00+00:00,MedExpress Air Cargo,90.0
+2025-02-01 00:00:00+00:00,NorthStar Medical Logistics,85.7
+2025-02-01 00:00:00+00:00,SecureCold Transport,100.0
+2025-03-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-03-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-03-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-03-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2025-03-01 00:00:00+00:00,SecureCold Transport,62.5
+2025-04-01 00:00:00+00:00,BlueLine Healthcare Freight,75.0
+2025-04-01 00:00:00+00:00,Continental Pharma Transport,50.0
+2025-04-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-04-01 00:00:00+00:00,NorthStar Medical Logistics,66.7
+2025-04-01 00:00:00+00:00,SecureCold Transport,71.4
+2025-05-01 00:00:00+00:00,BlueLine Healthcare Freight,83.3
+2025-05-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-05-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-05-01 00:00:00+00:00,SecureCold Transport,100.0
+2025-06-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-06-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-06-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-06-01 00:00:00+00:00,SecureCold Transport,100.0
+2025-07-01 00:00:00+00:00,BlueLine Healthcare Freight,87.5
+2025-07-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-07-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-07-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-07-01 00:00:00+00:00,SecureCold Transport,100.0
+2025-08-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-08-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-08-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-08-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2025-08-01 00:00:00+00:00,SecureCold Transport,66.7
+2025-09-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-09-01 00:00:00+00:00,Continental Pharma Transport,60.0
+2025-09-01 00:00:00+00:00,MedExpress Air Cargo,80.0
+2025-09-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-09-01 00:00:00+00:00,SecureCold Transport,87.5
+2025-10-01 00:00:00+00:00,BlueLine Healthcare Freight,80.0
+2025-10-01 00:00:00+00:00,Continental Pharma Transport,66.7
+2025-10-01 00:00:00+00:00,MedExpress Air Cargo,77.8
+2025-10-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-10-01 00:00:00+00:00,SecureCold Transport,88.9
+2025-11-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-11-01 00:00:00+00:00,Continental Pharma Transport,85.7
+2025-11-01 00:00:00+00:00,MedExpress Air Cargo,60.0
+2025-11-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2025-11-01 00:00:00+00:00,SecureCold Transport,25.0
+2025-12-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2025-12-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2025-12-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2025-12-01 00:00:00+00:00,NorthStar Medical Logistics,80.0
+2025-12-01 00:00:00+00:00,SecureCold Transport,81.8
+2026-01-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-01-01 00:00:00+00:00,Continental Pharma Transport,85.7
+2026-01-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-01-01 00:00:00+00:00,NorthStar Medical Logistics,88.9
+2026-01-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-02-01 00:00:00+00:00,BlueLine Healthcare Freight,62.5
+2026-02-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-02-01 00:00:00+00:00,MedExpress Air Cargo,92.9
+2026-02-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-02-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-03-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-03-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-03-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-03-01 00:00:00+00:00,NorthStar Medical Logistics,66.7
+2026-03-01 00:00:00+00:00,SecureCold Transport,81.3
+2026-04-01 00:00:00+00:00,BlueLine Healthcare Freight,33.3
+2026-04-01 00:00:00+00:00,Continental Pharma Transport,33.3
+2026-04-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-04-01 00:00:00+00:00,NorthStar Medical Logistics,75.0
+2026-04-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-05-01 00:00:00+00:00,BlueLine Healthcare Freight,85.7
+2026-05-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-05-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-06-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-06-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-06-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-06-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-07-01 00:00:00+00:00,BlueLine Healthcare Freight,91.7
+2026-07-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-07-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-07-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-07-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-08-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-08-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-08-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-08-01 00:00:00+00:00,SecureCold Transport,83.3
+2026-09-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-09-01 00:00:00+00:00,Continental Pharma Transport,66.7
+2026-09-01 00:00:00+00:00,MedExpress Air Cargo,83.3
+2026-09-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-09-01 00:00:00+00:00,SecureCold Transport,100.0
+2026-10-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-10-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-10-01 00:00:00+00:00,MedExpress Air Cargo,54.5
+2026-10-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-10-01 00:00:00+00:00,SecureCold Transport,75.0
+2026-11-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-11-01 00:00:00+00:00,Continental Pharma Transport,66.7
+2026-11-01 00:00:00+00:00,MedExpress Air Cargo,75.0
+2026-11-01 00:00:00+00:00,NorthStar Medical Logistics,100.0
+2026-11-01 00:00:00+00:00,SecureCold Transport,40.0
+2026-12-01 00:00:00+00:00,BlueLine Healthcare Freight,100.0
+2026-12-01 00:00:00+00:00,Continental Pharma Transport,100.0
+2026-12-01 00:00:00+00:00,MedExpress Air Cargo,100.0
+2026-12-01 00:00:00+00:00,NorthStar Medical Logistics,66.7
+2026-12-01 00:00:00+00:00,SecureCold Transport,70.0

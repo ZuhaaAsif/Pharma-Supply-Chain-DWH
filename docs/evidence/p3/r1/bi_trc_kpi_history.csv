@@ -1,0 +1,129 @@
+refresh_no,latest_label,published_at,kpi,segment,value
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,ambient_zone_mkt_c,All,21.151153899382393
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,All,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,BlueLine Healthcare Freight,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,Continental Pharma Transport,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,MedExpress Air Cargo,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,NorthStar Medical Logistics,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_chain_intact_pct,SecureCold Transport,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,cold_zone_mkt_c,All,4.855397464646785
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,critical_excursions,All,23.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_minutes,All,9000.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,All,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,BlueLine Healthcare Freight,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,Continental Pharma Transport,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,MedExpress Air Cargo,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,NorthStar Medical Logistics,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursion_shipments,SecureCold Transport,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,excursions,All,33.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,All,270016.1
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,BlueLine Healthcare Freight,30272.099999999995
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,Continental Pharma Transport,26940.399999999998
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,MedExpress Air Cargo,118666.39999999998
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,NorthStar Medical Logistics,26804.1
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_cost_usd,SecureCold Transport,67333.1
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,All,0.2636494611736435
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,BlueLine Healthcare Freight,0.17369129005491837
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,Continental Pharma Transport,0.14765402665022434
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,MedExpress Air Cargo,0.49707969907565164
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,NorthStar Medical Logistics,0.21052048726467332
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_1k_pack_miles_usd,SecureCold Transport,0.22343452092898225
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,All,0.3107755574635781
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,BlueLine Healthcare Freight,0.2324528330863325
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,Continental Pharma Transport,0.17240311268110375
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,MedExpress Air Cargo,0.5535923716043795
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,NorthStar Medical Logistics,0.21075885169721414
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,freight_per_pack_usd,SecureCold Transport,0.2796027689075107
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,All,91.11111111111111
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,BlueLine Healthcare Freight,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,Continental Pharma Transport,86.66666666666667
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,MedExpress Air Cargo,95.83333333333334
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,NorthStar Medical Logistics,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,in_full_pct,SecureCold Transport,78.26086956521739
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,median_detection_latency_s,All,227.033872
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,All,88.88888888888889
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,BlueLine Healthcare Freight,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,Continental Pharma Transport,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,MedExpress Air Cargo,79.16666666666666
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,NorthStar Medical Logistics,85.71428571428571
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,on_time_pct,SecureCold Transport,86.95652173913044
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,All,80.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,BlueLine Healthcare Freight,100.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,Continental Pharma Transport,86.66666666666667
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,MedExpress Air Cargo,75.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,NorthStar Medical Logistics,85.71428571428571
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,otif_pct,SecureCold Transport,65.21739130434783
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,All,79.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,BlueLine Healthcare Freight,12.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,Continental Pharma Transport,14.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,MedExpress Air Cargo,20.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,NorthStar Medical Logistics,12.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,shipments,SecureCold Transport,21.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,transit_excursions,All,0.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,value_exposed_usd,All,1299587.8599999999
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,zone_excursions,All,33.0
+0,refresh_04_2026Q4,2026-12-09 07:42:53.279680+00:00,zone_time_in_range_pct,All,99.6947004608295
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,ambient_zone_mkt_c,All,21.155243531637097
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,All,96.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,BlueLine Healthcare Freight,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,Continental Pharma Transport,96.42857142857143
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,MedExpress Air Cargo,92.5925925925926
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,NorthStar Medical Logistics,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_chain_intact_pct,SecureCold Transport,94.28571428571429
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,cold_zone_mkt_c,All,4.873025428150129
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,critical_excursions,All,41.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_minutes,All,15480.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,All,5.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,BlueLine Healthcare Freight,0.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,Continental Pharma Transport,1.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,MedExpress Air Cargo,2.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,NorthStar Medical Logistics,0.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursion_shipments,SecureCold Transport,2.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,excursions,All,79.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,All,402043.9000000001
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,BlueLine Healthcare Freight,40623.600000000006
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,Continental Pharma Transport,52822.90000000001
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,MedExpress Air Cargo,133971.8
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,NorthStar Medical Logistics,40306.59999999999
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_cost_usd,SecureCold Transport,134319.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,All,0.2687948688196454
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,BlueLine Healthcare Freight,0.19010276619469332
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,Continental Pharma Transport,0.18256066607690807
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,MedExpress Air Cargo,0.47860764735224776
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,NorthStar Medical Logistics,0.21111793363738063
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_1k_pack_miles_usd,SecureCold Transport,0.25738972908456226
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,All,0.273824674630326
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,BlueLine Healthcare Freight,0.16687589345865034
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,Continental Pharma Transport,0.14361698078324328
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,MedExpress Air Cargo,0.5144471025539611
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,NorthStar Medical Logistics,0.20447955032011278
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,freight_per_pack_usd,SecureCold Transport,0.3362379717429833
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,All,95.48387096774194
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,BlueLine Healthcare Freight,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,Continental Pharma Transport,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,MedExpress Air Cargo,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,NorthStar Medical Logistics,77.27272727272727
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,in_full_pct,SecureCold Transport,95.23809523809523
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,median_detection_latency_s,All,204.747874
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,All,95.48387096774194
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,BlueLine Healthcare Freight,76.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,Continental Pharma Transport,97.36842105263158
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,MedExpress Air Cargo,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,NorthStar Medical Logistics,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,on_time_pct,SecureCold Transport,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,All,90.96774193548387
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,BlueLine Healthcare Freight,76.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,Continental Pharma Transport,97.36842105263158
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,MedExpress Air Cargo,100.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,NorthStar Medical Logistics,77.27272727272727
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,otif_pct,SecureCold Transport,95.23809523809523
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,All,125.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,BlueLine Healthcare Freight,21.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,Continental Pharma Transport,28.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,MedExpress Air Cargo,27.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,NorthStar Medical Logistics,14.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,shipments,SecureCold Transport,35.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,transit_excursions,All,5.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,value_exposed_usd,All,5212017.989999999
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,zone_excursions,All,74.0
+1,refresh_05_2027Q1,2026-12-09 07:48:12.825359+00:00,zone_time_in_range_pct,All,99.52408589669182

@@ -1,0 +1,6 @@
+Carrier,Mode,Shipments,Lines,OTIF %,Avg delay d,Avg transit h,USD / pack,USD / mile,Damaged packs,Excursion rate %
+MedExpress Air Cargo,Air,281.0,327.0,91.1,0.08,25.8,0.5639,4.177,590.0,0.79
+SecureCold Transport,Refrigerated road,306.0,342.0,89.5,0.13,64.6,0.2838,2.394,391.0,0.75
+Continental Pharma Transport,Road,241.0,276.0,88.8,0.27,68.0,0.1613,1.563,440.0,0.46
+NorthStar Medical Logistics,Road,219.0,251.0,88.8,0.08,65.0,0.1958,1.769,564.0,0.0
+BlueLine Healthcare Freight,Road,258.0,277.0,85.9,0.24,67.9,0.1771,1.648,613.0,0.0

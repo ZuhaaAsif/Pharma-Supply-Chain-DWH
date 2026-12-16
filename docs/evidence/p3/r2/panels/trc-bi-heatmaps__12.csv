@@ -1,0 +1,41 @@
+Status,Severity,Type,Where,Shipment,Start,Minutes,Readings,Peak,Limit,Alert latency s
+Closed,Critical,Temperature high,VEH-0001075 · NorthStar Medical Logistics,MFG-SHP-0001361,2027-06-30 15:00:00+00:00,120.0,4,31.0,25.0,201.5
+Closed,Major,Temperature high,VEH-0001064 · SecureCold Transport,MFG-SHP-0001350,2027-06-29 19:30:00+00:00,90.0,2,26.7,25.0,201.6
+Closed,Critical,Temperature high,WH001-AMB-02,,2027-06-28 15:00:00+00:00,720.0,4,27.0,25.0,201.6
+Closed,Major,Temperature low,WH001-COLD-01,,2027-06-25 09:00:00+00:00,180.0,1,1.3,2.0,201.7
+Closed,Major,Temperature high,WH005-COLD-01,,2027-06-23 15:00:00+00:00,180.0,1,9.9,8.0,201.7
+Closed,Critical,Temperature low,WH004-AMB-02,,2027-06-22 18:00:00+00:00,180.0,1,12.7,15.0,201.8
+Closed,Critical,Temperature low,WH005-AMB-01,,2027-06-22 00:00:00+00:00,180.0,1,10.8,15.0,201.8
+Closed,Critical,Temperature high,WH006-AMB-01,,2027-06-19 21:00:00+00:00,180.0,1,28.0,25.0,200.5
+Closed,Major,Temperature low,WH004-COLD-02,,2027-06-18 12:00:00+00:00,180.0,1,1.0,2.0,200.5
+Closed,Major,Temperature high,WH003-COLD-01,,2027-06-18 03:00:00+00:00,180.0,1,8.5,8.0,200.5
+Closed,Major,Temperature low,WH003-COLD-02,,2027-06-16 09:00:00+00:00,180.0,1,1.0,2.0,200.6
+Closed,Major,Temperature high,WH004-AMB-02,,2027-06-16 00:00:00+00:00,180.0,1,26.4,25.0,200.6
+Closed,Critical,Temperature high,WH001-AMB-02,,2027-06-14 06:00:00+00:00,180.0,1,28.9,25.0,200.6
+Closed,Critical,Temperature high,WH004-COLD-02,,2027-06-13 18:00:00+00:00,180.0,1,10.4,8.0,200.6
+Closed,Critical,Temperature high,WH006-COLD-01,,2027-06-13 12:00:00+00:00,180.0,1,10.0,8.0,200.6
+Closed,Major,Temperature low,WH002-COLD-01,,2027-06-12 06:00:00+00:00,180.0,1,1.8,2.0,200.6
+Closed,Major,Temperature high,WH005-AMB-02,,2027-06-11 18:00:00+00:00,180.0,1,25.5,25.0,200.6
+Closed,Critical,Temperature high,WH001-AMB-02,,2027-06-10 12:00:00+00:00,180.0,1,28.9,25.0,200.7
+Closed,Major,Temperature low,WH002-COLD-01,,2027-06-09 06:00:00+00:00,180.0,1,0.7,2.0,200.7
+Closed,Major,Temperature low,WH006-COLD-01,,2027-06-08 06:00:00+00:00,180.0,1,1.5,2.0,200.7
+Closed,Critical,Temperature high,WH006-AMB-01,,2027-06-07 00:00:00+00:00,360.0,2,26.9,25.0,200.7
+Closed,Critical,Temperature high,WH003-AMB-02,,2027-06-06 18:00:00+00:00,180.0,1,30.3,25.0,200.7
+Closed,Major,Temperature high,WH001-COLD-01,,2027-06-05 18:00:00+00:00,180.0,1,10.0,8.0,200.7
+Closed,Critical,Temperature high,WH001-AMB-02,,2027-06-04 12:00:00+00:00,180.0,1,30.7,25.0,200.8
+Closed,Major,Temperature high,WH002-COLD-02,,2027-06-01 09:00:00+00:00,180.0,1,9.8,8.0,200.9
+Closed,Critical,Temperature high,WH006-AMB-02,,2027-05-31 03:00:00+00:00,180.0,1,27.4,25.0,200.9
+Closed,Critical,Temperature high,WH002-COLD-01,,2027-05-30 06:00:00+00:00,180.0,1,11.0,8.0,200.9
+Closed,Critical,Humidity,WH006-COLD-01,,2027-05-30 00:00:00+00:00,360.0,2,82.1,75.0,200.9
+Closed,Critical,Temperature high,WH001-COLD-02,,2027-05-30 00:00:00+00:00,180.0,1,11.6,8.0,200.9
+Closed,Critical,Temperature high,WH001-AMB-02,,2027-05-29 00:00:00+00:00,180.0,1,29.3,25.0,200.9
+Closed,Major,Temperature low,WH001-COLD-01,,2027-05-28 09:00:00+00:00,180.0,1,1.3,2.0,200.9
+Closed,Major,Temperature high,WH004-COLD-02,,2027-05-28 09:00:00+00:00,180.0,1,9.6,8.0,200.9
+Closed,Major,Temperature high,WH006-COLD-02,,2027-05-25 00:00:00+00:00,180.0,1,9.7,8.0,201.1
+Closed,Major,Temperature high,WH006-AMB-02,,2027-05-24 18:00:00+00:00,180.0,1,26.6,25.0,201.1
+Closed,Major,Temperature high,WH002-COLD-01,,2027-05-24 18:00:00+00:00,180.0,1,9.1,8.0,201.1
+Closed,Major,Temperature high,WH004-COLD-02,,2027-05-22 09:00:00+00:00,180.0,1,8.8,8.0,201.1
+Closed,Critical,Temperature high,WH005-AMB-01,,2027-05-21 09:00:00+00:00,180.0,1,30.7,25.0,201.1
+Closed,Critical,Temperature high,WH001-COLD-01,,2027-05-19 15:00:00+00:00,180.0,1,10.5,8.0,201.1
+Closed,Major,Temperature high,WH006-COLD-01,,2027-05-18 18:00:00+00:00,180.0,1,8.5,8.0,201.1
+Closed,Critical,Temperature high,WH001-COLD-01,,2027-05-14 21:00:00+00:00,180.0,1,10.8,8.0,201.2

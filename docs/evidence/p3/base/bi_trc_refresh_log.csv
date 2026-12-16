@@ -1,0 +1,2 @@
+refresh_no,published_at,batch_labels,latest_label,data_from,data_through,reading_rows,hourly_rows,excursion_rows,shipment_lines,publish_seconds,dag_run_id
+0,2026-12-09 07:42:53.279680+00:00,"base,refresh_01_2026Q1,refresh_02_2026Q2,refresh_03_2026Q3,refresh_04_2026Q4",refresh_04_2026Q4,,2026-12-31,390611,318167,927,1318,0.5729055289998541,manual__2026-12-09T07:42:51.543391+00:00

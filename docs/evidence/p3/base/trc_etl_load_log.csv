@@ -1,0 +1,2 @@
+loaded_at,step,batch_labels,rows_in,rows_out,duration_s
+2026-12-09 07:42:31.827121,load_traceability_mart,"base,refresh_01_2026Q1,refresh_02_2026Q2,refresh_03_2026Q3,refresh_04_2026Q4",391929,391929,7.096382485000049

@@ -1,0 +1,311 @@
+Vehicle,trip_hour,idx
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+000h,53.0
+VEH-0000170 · Continental Pharma Transport · MFG-SHP-0001134 [15-25 C],+000h,28.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+000h,11.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+000h,15.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+000h,53.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+000h,9.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+000h,64.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+000h,21.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+000h,38.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+000h,6.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+000h,46.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+000h,14.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+001h,5.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+001h,45.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+001h,
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+001h,50.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+001h,37.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+001h,58.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+001h,27.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+001h,12.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+001h,72.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+001h,28.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+002h,29.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+002h,21.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+002h,78.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+002h,61.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+002h,37.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+002h,4.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+002h,31.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+002h,21.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+002h,1.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+002h,69.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+003h,32.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+003h,60.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+003h,44.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+003h,26.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+003h,45.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+003h,6.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+003h,17.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+003h,36.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+003h,49.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+003h,57.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+004h,42.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+004h,3.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+004h,29.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+004h,39.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+004h,67.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+004h,43.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+004h,64.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+004h,65.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+004h,25.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+004h,34.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+005h,44.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+005h,46.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+005h,27.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+005h,60.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+005h,17.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+005h,53.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+005h,48.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+005h,55.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+005h,59.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+005h,41.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+006h,9.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+006h,19.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+006h,61.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+006h,40.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+006h,38.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+006h,57.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+006h,73.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+006h,36.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+006h,5.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+006h,47.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+006h,6.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+007h,12.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+007h,26.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+007h,31.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+007h,31.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+007h,52.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+007h,24.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+007h,21.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+007h,7.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+007h,24.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+007h,29.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+007h,33.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+008h,17.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+008h,17.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+008h,37.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+008h,26.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+008h,33.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+008h,42.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+008h,35.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+008h,30.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+008h,15.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+008h,15.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+009h,48.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+009h,28.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+009h,72.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+009h,49.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+009h,3.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+009h,41.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+010h,17.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+010h,21.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+010h,23.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+010h,17.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+010h,61.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+010h,9.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+010h,27.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+010h,36.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+010h,23.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+011h,44.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+011h,62.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+011h,23.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+011h,12.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+011h,37.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+011h,56.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+011h,45.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+011h,5.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+011h,36.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+012h,32.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+012h,55.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+012h,36.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+012h,47.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+012h,49.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+012h,58.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+012h,40.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+012h,57.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+012h,51.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+012h,48.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+013h,67.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+013h,34.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+013h,29.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+013h,62.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+014h,48.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+014h,46.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+014h,60.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+014h,53.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+014h,19.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+014h,9.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+014h,22.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+014h,49.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+014h,50.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+014h,11.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+015h,19.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+015h,30.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+015h,12.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+015h,34.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+015h,73.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+015h,23.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+015h,51.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+015h,76.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+016h,38.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+016h,26.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+016h,9.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+016h,22.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+016h,60.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+016h,49.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+016h,37.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+016h,24.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+016h,44.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+016h,29.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+017h,
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+017h,41.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+017h,60.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+017h,15.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+017h,16.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+017h,0.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+017h,45.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+017h,28.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+017h,18.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+017h,46.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+018h,38.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+018h,13.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+018h,12.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+018h,56.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+018h,21.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+018h,13.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+018h,3.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+018h,25.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+018h,15.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+019h,31.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+019h,44.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+019h,41.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+019h,24.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+019h,36.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+019h,74.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+019h,58.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+019h,4.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+020h,63.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+020h,42.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+020h,31.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+020h,63.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+020h,61.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+020h,32.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+020h,51.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+020h,11.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+020h,69.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+020h,46.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+021h,9.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+021h,46.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+021h,50.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+021h,20.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+021h,32.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+021h,36.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+021h,4.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+021h,19.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+021h,15.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+022h,40.0
+VEH-0000250 · SecureCold Transport · MFG-SHP-0001149 [15-25 C],+022h,21.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+022h,20.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+022h,44.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+022h,17.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+022h,20.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+022h,4.0
+VEH-0000734 · MedExpress Air Cargo · MFG-SHP-0001140 [15-25 C],+022h,30.0
+VEH-0000803 · MedExpress Air Cargo · MFG-SHP-0000803 [15-25 C],+022h,11.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+022h,17.0
+VEH-0000886 · NorthStar Medical Logistics · MFG-SHP-0000886 [15-25 C],+022h,16.0
+VEH-0000032 · SecureCold Transport · MFG-SHP-0000032 [15-25 C],+023h,23.0
+VEH-0000273 · MedExpress Air Cargo · MFG-SHP-0001126 [15-25 C],+023h,54.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+023h,19.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+023h,10.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+023h,35.0
+VEH-0000808 · NorthStar Medical Logistics · MFG-SHP-0001172 [15-25 C],+023h,73.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+024h,22.0
+VEH-0000455 · BlueLine Healthcare Freight · MFG-SHP-0000455 [15-25 C],+024h,14.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+024h,17.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+025h,31.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+026h,56.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+026h,27.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+027h,51.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+027h,58.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+028h,36.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+028h,15.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+029h,16.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+029h,9.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+030h,21.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+030h,38.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+031h,35.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+031h,42.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+032h,57.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+032h,49.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+032h,49.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+033h,36.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+033h,35.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+033h,12.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+034h,60.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+034h,58.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+035h,54.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+035h,51.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+036h,26.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+036h,61.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+037h,36.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+037h,44.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+038h,64.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+038h,40.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+039h,49.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+039h,18.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+040h,70.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+040h,25.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+040h,27.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+041h,36.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+041h,62.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+042h,46.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+042h,21.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+043h,40.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+044h,36.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+044h,63.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+044h,6.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+045h,11.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+045h,56.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+046h,73.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+047h,53.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+047h,58.0
+VEH-0000274 · BlueLine Healthcare Freight · MFG-SHP-0001171 [15-25 C],+048h,40.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+048h,41.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+049h,37.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+049h,10.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+051h,70.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+051h,21.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+052h,0.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+052h,18.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+053h,25.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+053h,27.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+054h,51.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+054h,42.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+055h,3.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+056h,8.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+057h,38.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+057h,5.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+058h,69.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+060h,48.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+061h,61.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+061h,23.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+062h,18.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+063h,32.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+064h,6.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+064h,22.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+065h,43.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+065h,29.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+066h,13.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+066h,21.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+067h,20.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+067h,26.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+068h,7.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+069h,65.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+070h,3.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+070h,3.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+071h,46.0
+VEH-0000576 · BlueLine Healthcare Freight · MFG-SHP-0001142 [15-25 C],+071h,68.0
+VEH-0000575 · BlueLine Healthcare Freight · MFG-SHP-0000575 [15-25 C],+072h,28.0

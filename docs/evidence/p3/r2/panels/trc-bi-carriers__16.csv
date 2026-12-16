@@ -1,0 +1,31 @@
+Reason,carrier,lines
+Carrier capacity delay,BlueLine Healthcare Freight,1
+Carrier capacity delay,Continental Pharma Transport,12
+Carrier capacity delay,SecureCold Transport,2
+Delivery appointment missed,BlueLine Healthcare Freight,10
+Delivery appointment missed,Continental Pharma Transport,7
+Delivery appointment missed,NorthStar Medical Logistics,1
+Delivery appointment missed,SecureCold Transport,4
+Handling damage,BlueLine Healthcare Freight,7
+Handling damage,Continental Pharma Transport,6
+Handling damage,MedExpress Air Cargo,10
+Handling damage,NorthStar Medical Logistics,11
+Handling damage,SecureCold Transport,8
+None,BlueLine Healthcare Freight,4
+None,MedExpress Air Cargo,5
+None,SecureCold Transport,2
+Quantity shortage,BlueLine Healthcare Freight,5
+Quantity shortage,Continental Pharma Transport,2
+Quantity shortage,MedExpress Air Cargo,6
+Quantity shortage,NorthStar Medical Logistics,13
+Quantity shortage,SecureCold Transport,14
+Severe weather,BlueLine Healthcare Freight,6
+Severe weather,Continental Pharma Transport,5
+Severe weather,MedExpress Air Cargo,5
+Severe weather,NorthStar Medical Logistics,4
+Severe weather,SecureCold Transport,4
+Traffic disruption,BlueLine Healthcare Freight,8
+Traffic disruption,Continental Pharma Transport,2
+Traffic disruption,MedExpress Air Cargo,3
+Traffic disruption,NorthStar Medical Logistics,1
+Traffic disruption,SecureCold Transport,2

@@ -10,6 +10,8 @@ Renders deliverables/Milestone.2.SDI.BI.Video.mp4 (1920x1080, 30 fps, <= 5 min) 
     python scripts/video/build_video_m2.py            (scene text lives in scripts/video/narration_m2.py)
     python scripts/video/build_video_m2.py --tts      (ignore recordings, computer voice only)
     python scripts/video/build_video_m2.py --phase2   (Phase 2 video: narration_p2.py, recordings/p2/, Milestone.1.IER.Video.mp4)
+    python scripts/video/build_video_m2.py --phase3   (Phase 3 video: narration_p3.py, recordings/p3/, Milestone.1.TRC.Video.mp4;
+                                                       on Linux/macOS the fallback voice is espeak-ng)
 """
 from __future__ import annotations
 
@@ -27,7 +29,14 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "video"))
 PHASE2 = "--phase2" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "2"
-if PHASE2:   # Phase 2 (IER inventory mart): same renderer, its own narration, output, script and recordings folder
+PHASE3 = "--phase3" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "3"
+if PHASE3:   # Phase 3 (TRC traceability & cold-chain mart)
+    from narration_p3 import SCENES  # noqa: E402
+    OUT = ROOT / "deliverables" / "Milestone.1.TRC.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P3.md", "Milestone.1.TRC.Video"
+    WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/trc_video_p3" if os.name == "nt" else "/tmp/trc_video_p3"))
+    VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p3"))
+elif PHASE2:   # Phase 2 (IER inventory mart): same renderer, its own narration, output, script and recordings folder
     from narration_p2 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "Milestone.1.IER.Video.mp4"
     SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P2.md", "Milestone.1.IER.Video"
@@ -46,12 +55,16 @@ W, H, FPS = 1920, 1080, 30
 TOP, CAP = 96, 150                        # title bar / caption band heights
 VIEW_W, VIEW_H = 1800, H - TOP - CAP - 24  # screenshot viewport
 NAVY, INK, SURF = (31, 58, 95), (20, 20, 20), (250, 250, 248)
-FONT = "C:/Windows/Fonts/segoeui.ttf"
-FONTB = "C:/Windows/Fonts/segoeuib.ttf"
+FONT = "C:/Windows/Fonts/segoeui.ttf" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONTB = "C:/Windows/Fonts/segoeuib.ttf" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 f = lambda s, b=False: ImageFont.truetype(FONTB if b else FONT, s)
 
 
 def tts(text: str, wav: Path) -> float:
+    if os.name != "nt":   # Linux / macOS fallback: espeak-ng (draft voice; replace with recordings/<phase>/N.m4a)
+        subprocess.run(["espeak-ng", "-v", "en-us+f3", "-s", "158", "-w", str(wav), text], check=True)
+        with wave.open(str(wav)) as w:
+            return w.getnframes() / w.getframerate()
     ps = (
         "Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
         "try { $s.SelectVoice('Microsoft Zira Desktop') } catch {}; $s.Rate = 0; "
@@ -144,7 +157,10 @@ def clip(i: int, scene: dict) -> Path:
     bg, shot = WORK / f"{key}_bg.png", WORK / f"{key}_shot.png"
     background(scene["title"], scene.get("step", ""), bg)
     if scene.get("image"):
-        src = trim_bottom(Image.open(ROOT / scene["image"]).convert("RGB"))
+        img = ROOT / scene["image"]
+        if not img.exists() and scene.get("fallback"):   # Phase 3: preview render until the real screenshot exists
+            img = ROOT / scene["fallback"]
+        src = trim_bottom(Image.open(img).convert("RGB"))
         if scene.get("crop"):
             src = src.crop(scene["crop"])
         src = src.resize((VIEW_W, max(1, round(src.height * VIEW_W / src.width))))

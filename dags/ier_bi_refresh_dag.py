@@ -44,7 +44,7 @@ def ier_bi_refresh():
     @task
     def capture_bi_query_stats(recon: dict) -> int:
         from pipeline.bi.publish import capture_bi_queries
-        return capture_bi_queries(100 + recon["refresh_no"])   # 100+n = Phase-2 refresh n in ops.bi_query_stats
+        return capture_bi_queries(100 + recon["refresh_no"], ("%bi_inv.%",))  # 100+n = Phase-2 refresh n
 
     @task(outlets=[INV_BI_ASSET])
     def bi_summary(pub: dict, recon: dict, n_stats: int) -> None:

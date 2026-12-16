@@ -1,0 +1,6 @@
+carrier_name,transport_mode,lines,otif_lines,otif_pct,usd_per_pack
+BlueLine Healthcare Freight,Road,252.0,219.0,86.9,0.1781
+Continental Pharma Transport,Road,238.0,208.0,87.39,0.164
+MedExpress Air Cargo,Air,299.0,270.0,90.3,0.5684
+NorthStar Medical Logistics,Road,229.0,206.0,89.96,0.195
+SecureCold Transport,Refrigerated road,300.0,266.0,88.67,0.2765

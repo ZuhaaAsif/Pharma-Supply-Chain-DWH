@@ -1,4 +1,4 @@
-# Pharma Cold-Chain DWH + BI — Phase 1 (SDI mart) + Phase 2 (Inventory, Expiry & Replenishment mart)
+# Pharma Cold-Chain DWH + BI — Phase 1 (SDI) + Phase 2 (Inventory, Expiry & Replenishment) + Phase 3 (Traceability & Cold-Chain)
 
 **Intelligent Data Architectures · Fall 2026 · Phase 1 complete: Milestone 1 (pipeline up to the query layer) + Milestone 2 (BI layer, dashboards refreshed twice)**
 
@@ -20,6 +20,43 @@ after every ingestion, publish to a Postgres serving layer (`bi_inv.*`), and fou
 stockout vs overstock against SKU-level thresholds, a 30/60/90-day near-expiry risk matrix with financial value at
 risk, and a FEFO compliance score per warehouse. The mart and dashboards were refreshed twice
 (base = history through Jun 2026 → refresh 1 = 2026Q3 → refresh 2 = 2026Q4), with one manual trigger per refresh.
+
+**Phase 3** adds the **End-to-End Traceability & Cold-Chain Performance (TRC) data mart** (DuckDB schema `trc`) from
+`03_manufacturer_delivery`, `04_warehouse` and `07_iot_streaming`, on the conformed dimensions of Phases 1–2, plus a
+**speed layer**: `trc_telemetry_microbatch` runs **every 2 minutes**, validates every sensor reading against the limits
+of the medicine it protects (dynamic range validation), keeps per-logger state between micro-batches, upserts **hourly
+thermal exposure** and opens/closes **excursion episodes** in Postgres `trc_live` — the live Grafana heatmaps read it
+directly. `trc_traceability_pipeline` (started when both the inventory mart and the speed layer are new) builds four facts
+(reading, hourly exposure, excursion episode, shipment traceability) and reconciles speed layer = batch layer;
+`trc_bi_refresh` publishes `bi_trc.*`. Dashboards: live temperature & humidity excursion heatmaps (warehouse zones and
+in-transit vehicles), carrier OTIF & freight cost efficiency, end-to-end traceability. Refreshed twice
+(base = history through Dec 2026 → refresh 1 = 2027Q1 → refresh 2 = 2027Q2) with one manual trigger per refresh.
+
+## 📦 Phase 3 deliverables — End-to-End Traceability & Cold-Chain (due 14 Dec 2026)
+
+| Deliverable | Location |
+|---|---|
+| Project report (PDF, 5 pages, LaTeX) | [`deliverables/Milestone.1.TRC.Report.pdf`](deliverables/Milestone.1.TRC.Report.pdf) · source: [`docs/report_latex_trc/`](docs/report_latex_trc/) (numbers: `scripts/build_trc_report_numbers.py`, figures: `scripts/build_trc_report_figures.py`) |
+| Excel workbook | [`deliverables/Milestone.1.TRC.Excel.xlsx`](deliverables/Milestone.1.TRC.Excel.xlsx) · generator: [`scripts/build_trc_excel.py`](scripts/build_trc_excel.py) |
+| Demo video (≤5 min) | [`deliverables/Milestone.1.TRC.Video.mp4`](deliverables/Milestone.1.TRC.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P3.md`](docs/VIDEO_SCRIPT_P3.md) · `python scripts/video/build_video_m2.py --phase3` (own voice: `recordings/p3/1.m4a … 14.m4a`) |
+| Speed layer + mart code | `pipeline/traceability/` (`stream.py`, `transform.py`, `catalog.py`, `publish.py`), `sql/06_trc_live_postgres.sql`, `sql/07_traceability_mart_ddl.sql`, `sql/08_bi_traceability_postgres.sql` |
+| DAGs | `dags/trc_telemetry_microbatch_dag.py` (every 2 min), `dags/trc_traceability_pipeline_dag.py`, `dags/trc_bi_refresh_dag.py` (+ refresh ids 5/6 and IoT generator v2 in `sdi_oversampling`) |
+| Dashboards | `grafana/trc_dashboards/` (generator `scripts/build_grafana_trc_dashboards.py`) — Grafana folder *TRC Business Intelligence*; Phase-3 panels added to the DE streaming / storage / query dashboards |
+| Refresh evidence | panel query results + run logs after each stage: [`docs/evidence/p3/`](docs/evidence/p3/) (`base/`, `r1/`, `r2/`) · Grafana screenshots: `docs/dashboards/p3/<stage>/` (from `run_demo_p3.py`) · previews: [`docs/dashboards/p3/preview/`](docs/dashboards/p3/preview/) |
+| Oversampled data | [`data/oversampled/refresh_05_2027Q1`](data/oversampled/refresh_05_2027Q1), [`refresh_06_2027Q2`](data/oversampled/refresh_06_2027Q2) · [`DATA_DICTIONARY_REFRESHES_3-6.md`](data/oversampled/DATA_DICTIONARY_REFRESHES_3-6.md) (incl. injected cold-chain scenarios) |
+| Tests | `pytest -q tests/test_traceability.py` (severity, episodes across micro-batches, grain, reconciliation, 100 % recall on injected scenarios) |
+
+![Phase 3 refresh chain](docs/diagrams/p3_refresh_flow.png)
+
+![Phase 3 star schema](docs/diagrams/p3_star_schema.png)
+
+Audit of Phases 1–2 against the plan (re-run on the committed data): [`docs/PHASE_AUDIT.md`](docs/PHASE_AUDIT.md).
+
+**Phase 3 demo** (stack up, Phases 1–2 already loaded): `python scripts/run_demo_p3.py` — speed-layer backfill + mart
+(base), then `sdi_oversampling` with `{"refresh_id": 5}` and `{"refresh_id": 6}`; panel results, evidence and screenshots
+are captured after each stage. Then `python scripts/build_trc_report_numbers.py`, `python scripts/build_trc_report_figures.py`,
+`python scripts/build_trc_excel.py` and `python scripts/video/build_video_m2.py --phase3`.
+`python scripts/run_panel_queries.py --dir grafana/<folder>` runs every Grafana panel's SQL without Grafana (smoke test).
 
 ## 📦 Phase 2 deliverables — Inventory, Expiry & Replenishment (due 5 Dec 2026)
 
@@ -132,7 +169,7 @@ pytest -q tests
 ## 📁 Repository layout
 
 ```
-dags/                      Airflow DAGs (declarative; logic lives in pipeline/) - 4 DAGs incl. sdi_bi_refresh
+dags/                      Airflow DAGs (declarative; logic lives in pipeline/) - 9 DAGs (sdi_*, ier_*, trc_*)
 pipeline/
   config.py, schemas.py    sources, refresh plan, frozen data contract
   oversampling/            data generator
@@ -142,8 +179,11 @@ pipeline/
   query/                   OLAP catalog + timed runner
   monitoring/storage.py    storage & coverage metrics
   bi/publish.py            mart -> Postgres bi.* serving layer, reconciliation, BI query stats (M2)
+  inventory/               Phase 2 IER mart: transform, query catalog, bi_inv publish
+  traceability/            Phase 3: stream.py (2-min micro-batches, speed layer), transform.py (trc mart),
+                           catalog.py (query layer), publish.py (bi_trc)
 sql/                       Postgres bootstrap, DuckDB mart DDL, BI serving-layer DDL
-grafana/                   provisioning + 4 DE dashboards (dashboards/) + 4 BI dashboards (bi_dashboards/)
+grafana/                   provisioning + 4 DE dashboards (dashboards/) + BI dashboards (bi_ / ier_ / trc_dashboards/)
 data/oversampled/          generated refreshes + data dictionary (committed)
 docs/                      diagrams, dashboard screenshots (m2/base|r1|r2), run evidence, report LaTeX source
 deliverables/              M1 + M2 reports (PDF), Excel workbooks, demo videos

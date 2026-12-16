@@ -28,6 +28,13 @@ Method: SEASONAL TEMPORAL BOOTSTRAP with growth scaling, lineage re-keying and r
    which exercises the Type-2 dimension in the mart; new sales use the new price.
 9. Fault injection  = MALFORMED_RATE of rows are deliberately corrupted (null SKU, negative
    price, impossible date, duplicate key) so the validation layer has something to catch.
+10. IoT v2 (Phase 3, refresh >= 5) = telemetry is resampled as whole DEVICE TRAJECTORIES instead of
+   independent readings: every warehouse-zone logger replays its own series from the same quarter of
+   the last instructor year (2025, shifted by whole 52-week multiples) and every new shipment gets the
+   complete trace of a base shipment with the same transport mode / cold-chain flag and the closest
+   transit time, re-timed to the new dispatch date, on a new logger. Then cold-chain SCENARIOS are
+   injected (reefer failures on ~4% of shipments, 3 HVAC faults + 1 humidity fault in warehouse zones)
+   and written to generation_stats.json as ground truth for excursion-detection recall.
 """
 from __future__ import annotations
 
@@ -278,7 +285,8 @@ class OversamplingEngine:
         out["ReceivedQuantityPacks"] = shipped - dmg - short
         out["FreightCostUSD"] = (self._num(out.FreightCostUSD) * self.rng.normal(1.04, 0.03, len(out))).round(1)
         out["FreightCostPerPackUSD"] = (out.FreightCostUSD / shipped).round(4)
-        self.ship_map = dict(zip(pick, new_ship_ids))  # template shipment -> new shipment (used by IoT)
+        self.ship_map = dict(zip(pick, new_ship_ids))  # template shipment -> new shipment (used by IoT, refresh 1-4)
+        self.ship_pairs = list(zip(pick, new_ship_ids))  # every (template, new) pair - repeats kept (IoT v2)
         self.stats.append(GenStats(key, f, str(self.start.date()), str(self.end.date()), len(tmpl), g, len(out),
                                    notes=f"{n_ship} shipments resampled as whole units (multi-line shipments preserved)"))
         return out
@@ -291,7 +299,12 @@ class OversamplingEngine:
         # Lot trajectories must be continuous. The 52-week shift makes a Q4 template end on 1 Jan, one day past the
         # instructor data, where the "next" day belongs to an earlier refresh's (different) lot population. Clip the
         # template to the base data and carry the last day forward instead (see _carry_forward below).
-        t_end = min(self.t_end, self.raw_max["warehouse"])
+        # Generalised for Phase 3 (templates from earlier refreshes): clip to the end of the data segment (base file or
+        # refresh quarter) that contains the template start.
+        seg_ends = [self.raw_max["warehouse"]] + [pd.Timestamp(config.REFRESHES[r]["end"]) for r in config.REFRESHES
+                                                  if r < self.refresh_id]
+        seg_end = min((e for e in seg_ends if e >= self.t_start), default=self.raw_max["warehouse"])
+        t_end = min(self.t_end, seg_end)
         win = _in_window(hist.SnapshotDate, self.t_start, t_end)
         tmpl = hist[win]
         target = int(round(len(tmpl) * g))
@@ -495,6 +508,143 @@ class OversamplingEngine:
                                    notes="routed to stream_queue (replayed by the streaming DAG); breach flags recomputed"))
         return out
 
+
+    # -------------------------------------------------- 07 IoT v2 (Phase 3): device trajectories + scenarios
+    def gen_iot_v2(self, deliv_new: pd.DataFrame) -> pd.DataFrame:
+        key, f = "iot", config.SOURCES["iot"].file
+        hist = self._load_history(key)
+        base = pd.read_csv(self.raw_dir / f, dtype=str, keep_default_na=False, na_values=[""])
+        base_ts = pd.to_datetime(base.EventTimestampUTC, utc=True)
+        last_year = base_ts.max().year
+        # (a) warehouse-zone loggers: same calendar quarter of the last base year, shifted by k x 52 weeks
+        k = 1
+        while (self.start - k * SHIFT).year > last_year:
+            k += 1
+        off = k * SHIFT
+        t0, t1 = self.start - off, self.end - off + pd.Timedelta(hours=23, minutes=59)
+        wz = base[(base.AssetType == "WarehouseZone") & (base_ts >= pd.Timestamp(t0, tz="UTC"))
+                  & (base_ts <= pd.Timestamp(t1, tz="UTC"))].copy()
+        wz = _shift_dates(wz, f, off)
+        # (b) in-transit loggers: one complete base trace per NEW shipment (matched on mode / cold chain / transit)
+        bdel = pd.read_csv(self.raw_dir / config.SOURCES["delivery"].file, dtype=str)
+        bship = bdel.groupby("ShipmentID").agg(mode=("TransportMode", "first"), cold=("ColdChainRequiredFlag", "max"),
+                                               hours=("TransitHours", "first"), disp=("DispatchDate", "first"))
+        traced = base[base.AssetType == "Shipment"].groupby("ShipmentID").size()
+        bship = bship[bship.index.isin(traced.index)]
+        bship["hours"] = pd.to_numeric(bship.hours, errors="coerce")
+        trn = base[base.AssetType == "Shipment"]
+        new = deliv_new.groupby("ShipmentID").agg(mode=("TransportMode", "first"), cold=("ColdChainRequiredFlag", "max"),
+                                                  hours=("TransitHours", "first"), disp=("DispatchDate", "first"),
+                                                  sscc=("SSCC18", "first"))
+        new["hours"] = pd.to_numeric(new.hours, errors="coerce")
+        dev_ids = _next_ids(hist.DeviceID[hist.DeviceID.str.startswith("IOT-TRN-")], len(new))
+        parts = []
+        for i, (sid, r) in enumerate(new.iterrows()):
+            cand = bship[(bship["mode"] == r["mode"]) & (bship.cold == r.cold)]
+            if cand.empty:
+                cand = bship[bship["mode"] == r["mode"]] if (bship["mode"] == r["mode"]).any() else bship
+            gap = (cand.hours - r.hours).abs()
+            tmpl_id = self.rng.choice(gap[gap <= gap.min() + 12].index)
+            tr = trn[trn.ShipmentID == tmpl_id].copy()
+            ts = pd.to_datetime(tr.EventTimestampUTC, utc=True)
+            new_ts = pd.Timestamp(r.disp, tz="UTC") + (ts - ts.min())
+            keep = (new_ts - new_ts.min()) <= pd.Timedelta(hours=float(r.hours if pd.notna(r.hours) else 72))
+            tr, new_ts = tr[keep.values], new_ts[keep.values]
+            tr["EventTimestampUTC"] = new_ts.dt.strftime("%Y-%m-%dT%H:%M:%SZ").values
+            tr["ShipmentID"], tr["SSCC18"], tr["DeviceID"] = sid, r.sscc, dev_ids[i]
+            parts.append(tr)
+        out = pd.concat([wz] + parts, ignore_index=True)
+        n = len(out)
+        # limits: warehouse zones keep their payload limits, shipments get the strictest line of the NEW shipment
+        mst = self._load_history("master").sort_values("EffectiveFromDate").groupby("MedicineID").last()
+        lim = deliv_new[["ShipmentID", "MedicineID"]].join(mst[["StorageMinTempC", "StorageMaxTempC", "MaxHumidityPct"]],
+                                                          on="MedicineID")
+        for c in ("StorageMinTempC", "StorageMaxTempC", "MaxHumidityPct"):
+            lim[c] = pd.to_numeric(lim[c], errors="coerce")
+        lim = lim.groupby("ShipmentID").agg(mn=("StorageMinTempC", "max"), mx=("StorageMaxTempC", "min"),
+                                            hm=("MaxHumidityPct", "min"))
+        ship = out.ShipmentID.notna()
+        for c, lc in (("StorageMinTempC", "mn"), ("StorageMaxTempC", "mx"), ("MaxHumidityPct", "hm")):
+            v = out.loc[ship, "ShipmentID"].map(lim[lc])
+            out.loc[ship & v.notna().reindex(out.index, fill_value=False), c] = v.dropna().map(lambda x: f"{x:g}")
+        t = (self._num(out.TemperatureC) + self.rng.normal(0, 0.3, n)).round(2)
+        h = (self._num(out.RelativeHumidityPct) + self.rng.normal(0, 0.8, n)).round(2)
+        tmin, tmax, hmax = self._num(out.StorageMinTempC), self._num(out.StorageMaxTempC), self._num(out.MaxHumidityPct)
+        # transit traces were borrowed from another shipment (possibly with a different binding medicine): clip them
+        # into the new band so in-transit excursions come only from the scenarios below. Zone loggers keep their own
+        # natural behaviour (the base data's occasional HVAC drifts stay in).
+        ship_rows = out.ShipmentID.notna()
+        t = t.where(~ship_rows, np.clip(t, tmin + 0.3, tmax - 0.3))
+        h = h.where(~ship_rows, np.minimum(h, hmax - 1.0))
+        out = out.assign(_t=t.values, _h=h.values)
+        out["_ts"] = pd.to_datetime(out.EventTimestampUTC, utc=True)
+        out = out.sort_values(["DeviceID", "_ts"]).reset_index(drop=True)
+        scen = []
+        # reefer / trailer failures on ~4% of new shipments: 2-5 consecutive readings ramp above the max limit
+        ships = out.loc[out.ShipmentID.notna(), "ShipmentID"].unique()
+        live_from = pd.Timestamp(self.end, tz="UTC") - pd.Timedelta(days=6)   # the "live" heatmap window
+        first = out[out.ShipmentID.notna()].groupby("ShipmentID")._ts.min()
+        recent = first[first >= live_from].index.to_numpy()
+        n_scen = max(2, int(round(len(ships) * 0.04)))
+        pick = list(self.rng.choice(recent, min(2, len(recent)), replace=False)) if len(recent) else []
+        rest = [x for x in ships if x not in pick]
+        pick += list(self.rng.choice(rest, max(0, n_scen - len(pick)), replace=False))
+        for sid in pick:
+            idx = out.index[out.ShipmentID == sid]
+            if len(idx) < 8:
+                continue
+            L = int(self.rng.integers(2, 6))
+            s0 = int(self.rng.integers(2, len(idx) - L - 1))
+            peak = float(self.rng.uniform(1.0, 6.0))
+            ramp = np.concatenate([np.linspace(peak / L, peak, L)])
+            sel = idx[s0:s0 + L]
+            out.loc[sel, "_t"] = out.loc[sel, "StorageMaxTempC"].astype(float).values + ramp
+            out.loc[sel, "DoorOpenFlag"] = np.where(self.rng.random(L) < 0.5, "Y", "N")
+            scen.append({"scenario": "Reefer failure (in transit)", "shipment_id": sid,
+                         "device_id": out.at[sel[0], "DeviceID"], "start": out.at[sel[0], "EventTimestampUTC"],
+                         "readings": L, "peak_above_max_c": round(peak, 2)})
+        deliv_new.loc[deliv_new.ShipmentID.isin([x["shipment_id"] for x in scen]), "TemperatureExcursionFlag"] = "Y"
+        # warehouse-zone HVAC faults (3) and one humidity fault: 2-4 consecutive 3-hourly readings
+        zdev = out.loc[out.AssetType == "WarehouseZone", "DeviceID"].unique()
+        for j, dev in enumerate(self.rng.choice(zdev, 4, replace=False)):
+            idx = out.index[out.DeviceID == dev]
+            L = int(self.rng.integers(2, 5))
+            if j == 0:   # one HVAC fault inside the final days of the quarter -> visible on the live heatmap
+                late = np.flatnonzero((out.loc[idx, "_ts"] >= live_from + pd.Timedelta(days=2)).to_numpy())
+                s0 = int(late[0] + self.rng.integers(0, max(1, len(late) - L - 6))) if len(late) > L + 6 else len(idx) - L - 6
+            else:
+                s0 = int(self.rng.integers(10, len(idx) - L - 10))
+            sel = idx[s0:s0 + L]
+            if j < 3:
+                peak = float(self.rng.uniform(1.5, 5.0))
+                out.loc[sel, "_t"] = out.loc[sel, "StorageMaxTempC"].astype(float).values + np.linspace(peak / 2, peak, L)
+                kind = "HVAC fault (warehouse zone)"
+            else:
+                peak = float(self.rng.uniform(4.0, 10.0))
+                out.loc[sel, "_h"] = out.loc[sel, "MaxHumidityPct"].astype(float).values + peak
+                kind = "Humidity fault (warehouse zone)"
+            scen.append({"scenario": kind, "device_id": dev, "zone_id": out.at[sel[0], "StorageZoneID"],
+                         "start": out.at[sel[0], "EventTimestampUTC"], "readings": L, "peak_above_limit": round(peak, 2)})
+        self.iot_scenarios = scen
+        t, h = out._t.round(2), out._h.round(2)
+        tmin, tmax, hmax = self._num(out.StorageMinTempC), self._num(out.StorageMaxTempC), self._num(out.MaxHumidityPct)
+        tb, hb = (t < tmin) | (t > tmax), h > hmax
+        dev = np.maximum(tmin - t, t - tmax)
+        out["TemperatureC"], out["RelativeHumidityPct"] = t, h
+        out["TemperatureBreachFlag"], out["HumidityBreachFlag"] = np.where(tb, "Y", "N"), np.where(hb, "Y", "N")
+        out["ThresholdBreachFlag"] = np.where(tb | hb, "Y", "N")
+        out["AlertSeverity"] = np.where(dev > 2, "Critical", np.where(tb | hb, "Warning", "Normal"))
+        out["EventSequenceNumber"] = (out.groupby("DeviceID").cumcount() + 1).astype(str)
+        lat = self._num(out.DataLatencySeconds)
+        out["IngestionTimestampUTC"] = (out._ts + pd.to_timedelta(lat, "s")).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        out = out.sort_values(["_ts", "DeviceID"]).drop(columns=["_t", "_h", "_ts"]).reset_index(drop=True)
+        out["SensorReadingID"] = _next_ids(hist.SensorReadingID, len(out))
+        self.stats.append(GenStats(key, f, str(self.start.date()), str(self.end.date()), len(wz) + sum(map(len, parts)), 1.0,
+                                   len(out), notes=f"IoT v2: {len(zdev)} zone trajectories (base {last_year} quarter "
+                                   f"+{k}x52w) + {len(parts)} shipment traces on new loggers; {len(scen)} cold-chain "
+                                   f"scenarios injected (ground truth in iot_scenarios)"))
+        return out
+
     # -------------------------------------------------- fault injection
     def inject_malformed(self, key: str, df: pd.DataFrame) -> pd.DataFrame:
         if key == "master" or self.rate <= 0 or len(df) < 50:
@@ -536,7 +686,7 @@ class OversamplingEngine:
         wh = self.gen_warehouse(deliv)
         sales = self.gen_sales()
         hosp = self.gen_hospital_demand()
-        iot = self.gen_iot()
+        iot = self.gen_iot_v2(deliv) if self.refresh_id >= config.IOT_TRAJECTORY_FROM_REFRESH else self.gen_iot()
         frames = {"master": master, "manufacturing": mfg, "delivery": deliv, "warehouse": wh,
                   "sales": sales, "hospital_demand": hosp, "iot": iot}
         for key, df in frames.items():
@@ -570,6 +720,7 @@ class OversamplingEngine:
         payload = {"refresh": self.label, "window": [str(self.start.date()), str(self.end.date())],
                    "template_window": [str(self.t_start.date()), str(self.t_end.date())],
                    "malformed_rate": self.rate, "price_changes": getattr(self, "price_changes", []),
+                   "iot_scenarios": getattr(self, "iot_scenarios", []),
                    "files": [s.__dict__ for s in self.stats]}
         (self.out_dir / "generation_stats.json").write_text(json.dumps(payload, indent=2, default=str))
 

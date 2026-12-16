@@ -1,0 +1,43 @@
+query_log_id,executed_at,batch_label,query_name,widget,dashboard,variant,duration_ms,rows_returned,status,error_message,triggered_by
+490,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,baseline,5.947,775,SUCCESS,,airflow
+491,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,baseline,4.98,775,SUCCESS,,airflow
+492,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,baseline,4.905,775,SUCCESS,,airflow
+493,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,optimized,2.225,768,SUCCESS,,airflow
+494,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,optimized,2.116,768,SUCCESS,,airflow
+495,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA1_zone_exposure_heatmap,"Warehouse-zone exposure heatmap (zone x day, max deviation)",TRC A Excursion Heatmaps,optimized,2.252,768,SUCCESS,,airflow
+496,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,baseline,9.563,40,SUCCESS,,airflow
+497,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,baseline,9.603,40,SUCCESS,,airflow
+498,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,baseline,10.38,40,SUCCESS,,airflow
+499,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,optimized,8.986,40,SUCCESS,,airflow
+500,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,optimized,8.864,40,SUCCESS,,airflow
+501,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA2_zone_hour_of_day,Zone x hour-of-day thermal profile (mean / max temperature),TRC A Excursion Heatmaps,optimized,9.035,40,SUCCESS,,airflow
+502,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,baseline,5.107,940,SUCCESS,,airflow
+503,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,baseline,4.962,940,SUCCESS,,airflow
+504,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,baseline,5.375,940,SUCCESS,,airflow
+505,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,optimized,3.806,421,SUCCESS,,airflow
+506,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,optimized,3.852,421,SUCCESS,,airflow
+507,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA3_vehicle_trip_exposure,In-transit vehicle exposure (vehicle x trip hour),TRC A Excursion Heatmaps,optimized,4.009,421,SUCCESS,,airflow
+508,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA4_excursion_log,Excursion episodes with exposed packs / value (accumulating snapshot),TRC A Excursion Heatmaps,baseline,3.106,200,SUCCESS,,airflow
+509,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA4_excursion_log,Excursion episodes with exposed packs / value (accumulating snapshot),TRC A Excursion Heatmaps,baseline,3.323,200,SUCCESS,,airflow
+510,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TA4_excursion_log,Excursion episodes with exposed packs / value (accumulating snapshot),TRC A Excursion Heatmaps,baseline,3.247,200,SUCCESS,,airflow
+511,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,baseline,2.507,5,SUCCESS,,airflow
+512,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,baseline,2.247,5,SUCCESS,,airflow
+513,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,baseline,2.117,5,SUCCESS,,airflow
+514,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,optimized,1.742,5,SUCCESS,,airflow
+515,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,optimized,1.607,5,SUCCESS,,airflow
+516,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB1_carrier_otif,Carrier OTIF / on-time / in-full scorecard,TRC B Carrier OTIF & Freight,optimized,1.435,5,SUCCESS,,airflow
+517,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,baseline,3.89,228,SUCCESS,,airflow
+518,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,baseline,3.434,228,SUCCESS,,airflow
+519,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,baseline,3.116,228,SUCCESS,,airflow
+520,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,optimized,0.953,228,SUCCESS,,airflow
+521,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,optimized,0.988,228,SUCCESS,,airflow
+522,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB2_freight_efficiency,"Freight cost per pack / per 1,000 pack-miles by carrier x mode (monthly)",TRC B Carrier OTIF & Freight,optimized,1.082,228,SUCCESS,,airflow
+523,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB3_otif_failure_reasons,OTIF failures by exception reason x carrier,TRC B Carrier OTIF & Freight,baseline,1.914,30,SUCCESS,,airflow
+524,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB3_otif_failure_reasons,OTIF failures by exception reason x carrier,TRC B Carrier OTIF & Freight,baseline,1.598,30,SUCCESS,,airflow
+525,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TB3_otif_failure_reasons,OTIF failures by exception reason x carrier,TRC B Carrier OTIF & Freight,baseline,2.047,30,SUCCESS,,airflow
+526,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC1_batch_cold_chain_trace,Batch -> shipment -> vehicle -> warehouse with cold-chain verdict,TRC C Traceability,baseline,3.935,31,SUCCESS,,airflow
+527,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC1_batch_cold_chain_trace,Batch -> shipment -> vehicle -> warehouse with cold-chain verdict,TRC C Traceability,baseline,3.83,31,SUCCESS,,airflow
+528,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC1_batch_cold_chain_trace,Batch -> shipment -> vehicle -> warehouse with cold-chain verdict,TRC C Traceability,baseline,3.871,31,SUCCESS,,airflow
+529,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC2_validation_outcomes,Dynamic range validation outcomes by logger type (DWH vs device),TRC C Traceability,baseline,10.053,4,SUCCESS,,airflow
+530,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC2_validation_outcomes,Dynamic range validation outcomes by logger type (DWH vs device),TRC C Traceability,baseline,9.918,4,SUCCESS,,airflow
+531,2026-12-09 07:42:37.321714+00:00,refresh_04_2026Q4,TC2_validation_outcomes,Dynamic range validation outcomes by logger type (DWH vs device),TRC C Traceability,baseline,9.823,4,SUCCESS,,airflow

@@ -1,0 +1,1005 @@
+{
+  "uid": "trc-bi-heatmaps",
+  "title": "TRC BI \u00b7 A \u00b7 Live Temperature & Humidity Excursion Heatmaps",
+  "description": "Warehouse zones and in-transit vehicles - % of each medicine's tolerance band used, updated every 2 minutes",
+  "tags": [
+    "trc",
+    "phase-3",
+    "business-intelligence-traceability"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "1m",
+  "liveNow": false,
+  "time": {
+    "from": "2023-01-01T00:00:00.000Z",
+    "to": "2027-06-30T23:59:59.000Z"
+  },
+  "links": [
+    {
+      "title": "TRC BI dashboards",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence-traceability"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true
+    },
+    {
+      "title": "IER BI dashboards (Phase 2)",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence-inventory"
+      ],
+      "asDropdown": true
+    },
+    {
+      "title": "SDI BI dashboards (Phase 1)",
+      "type": "dashboards",
+      "tags": [
+        "business-intelligence"
+      ],
+      "asDropdown": true
+    },
+    {
+      "title": "DE dashboards",
+      "type": "dashboards",
+      "tags": [
+        "data-engineering"
+      ],
+      "asDropdown": true
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Refreshes",
+        "enable": true,
+        "iconColor": "#e34948",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "target": {
+          "refId": "Anno",
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT data_from::timestamptz AS time, 'Phase-3 refresh ' || refresh_no || ' loaded: ' || latest_label AS text, 'refresh' AS tags FROM bi_trc.refresh_log WHERE refresh_no > 0 AND data_from IS NOT NULL"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "warehouse",
+        "label": "Warehouse",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT coalesce(warehouse_name, warehouse_id, 'Unknown') FROM bi_trc.device_directory WHERE asset_type = 'WarehouseZone'",
+        "definition": "SELECT DISTINCT coalesce(warehouse_name, warehouse_id, 'Unknown') FROM bi_trc.device_directory WHERE asset_type = 'WarehouseZone'"
+      },
+      {
+        "name": "ztype",
+        "label": "Zone type",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "sdi-postgres"
+        },
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "query": "SELECT DISTINCT coalesce(zone_type, 'Unknown') FROM bi_trc.device_directory WHERE asset_type = 'WarehouseZone'",
+        "definition": "SELECT DISTINCT coalesce(zone_type, 'Unknown') FROM bi_trc.device_directory WHERE asset_type = 'WarehouseZone'"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Zones in excursion (last 24 h)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(DISTINCT h.device_id) AS \"Zones\" FROM trc_live.hourly_exposure h LEFT JOIN bi_trc.device_directory d USING (device_id) WHERE h.asset_type = 'WarehouseZone' AND h.hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'WarehouseZone') - interval '24 hours' AND h.temp_breach_readings + h.hum_breach_readings > 0 AND coalesce(d.warehouse_name, d.warehouse_id, 'Unknown') IN (${warehouse:sqlstring}) AND coalesce(d.zone_type, 'Unknown') IN (${ztype:sqlstring})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0ca30c",
+                "value": null
+              },
+              {
+                "color": "#d03b3b",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Vehicles in excursion (last 24 h)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(DISTINCT device_id) AS \"Vehicles\" FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment' AND hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment') - interval '24 hours' AND temp_breach_readings + hum_breach_readings > 0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0ca30c",
+                "value": null
+              },
+              {
+                "color": "#d03b3b",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Vehicles on the road (last 24 h)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(DISTINCT device_id) AS \"Vehicles\" FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment' AND hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment') - interval '24 hours'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#8ab4f8"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Excursion minutes (last 7 days)",
+      "description": "Each breach reading counts for the interval since the logger's previous reading (conservative).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT round(sum(excursion_minutes)) AS \"Minutes\" FROM trc_live.hourly_exposure WHERE hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'WarehouseZone') - interval '7 days'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#eb6834"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Heatmap legend",
+      "description": "0 = centre of the medicine's band (e.g. 5 C for 2-8 C), 100 = on the limit, 125 = a quarter of the band beyond it.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT '0-80 in band \u00b7 80-100 near limit \u00b7 >100 EXCURSION' AS \"Cell value = % of tolerance band used\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#9a9890"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": "/.*/"
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "wideLayout": true,
+        "text": {
+          "valueSize": 13
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Warehouse zones - temperature, 6-hour buckets, last 7 days of the live stream",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Zone temperature heatmap (% of tolerance band used, max per 6 h)",
+      "description": "Rows = zone loggers (validation range in brackets = strictest medicine stocked there). Red cells are excursions.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(d.device_label, h.device_id) || ' [' || coalesce(d.limit_min_c::int::text, '?') || '-' || coalesce(d.limit_max_c::int::text, '?') || ' C]' AS \"Zone\", to_char(date_bin('6 hours', h.hour_start, TIMESTAMPTZ '2000-01-01'), 'Dy DD Mon HH24\"h\"') AS \"bucket\", round(max(greatest(abs(h.temp_max_c - (h.limit_min_c + h.limit_max_c) / 2), abs(h.temp_min_c - (h.limit_min_c + h.limit_max_c) / 2)) / nullif((h.limit_max_c - h.limit_min_c) / 2, 0) * 100)) AS \"idx\", min(date_bin('6 hours', h.hour_start, TIMESTAMPTZ '2000-01-01')) AS b FROM trc_live.hourly_exposure h LEFT JOIN bi_trc.device_directory d USING (device_id) WHERE h.asset_type = 'WarehouseZone' AND h.hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'WarehouseZone') - interval '7 days' AND coalesce(d.warehouse_name, d.warehouse_id, 'Unknown') IN (${warehouse:sqlstring}) AND coalesce(d.zone_type, 'Unknown') IN (${ztype:sqlstring}) GROUP BY 1, 2 ORDER BY b, 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "",
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "width": 46
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#cfe9cf",
+                "value": 0
+              },
+              {
+                "color": "#7cc47c",
+                "value": 50
+              },
+              {
+                "color": "#fab219",
+                "value": 80
+              },
+              {
+                "color": "#eb6834",
+                "value": 100.0001
+              },
+              {
+                "color": "#d03b3b",
+                "value": 125
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Zone|Vehicle).*"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "b": true
+            }
+          }
+        },
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "rowField": "Zone",
+            "columnField": "bucket",
+            "valueField": "idx",
+            "emptyValue": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Zone humidity heatmap (% of the max-humidity limit, max per 6 h)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(d.device_label, h.device_id) || ' [<= ' || coalesce(d.max_humidity_pct::int::text, '?') || ' %RH]' AS \"Zone\", to_char(date_bin('6 hours', h.hour_start, TIMESTAMPTZ '2000-01-01'), 'Dy DD Mon HH24\"h\"') AS \"bucket\", round(max(h.hum_max_pct / nullif(d.max_humidity_pct, 0) * 100)) AS \"idx\", min(date_bin('6 hours', h.hour_start, TIMESTAMPTZ '2000-01-01')) AS b FROM trc_live.hourly_exposure h LEFT JOIN bi_trc.device_directory d USING (device_id) WHERE h.asset_type = 'WarehouseZone' AND h.hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'WarehouseZone') - interval '7 days' AND coalesce(d.warehouse_name, d.warehouse_id, 'Unknown') IN (${warehouse:sqlstring}) AND coalesce(d.zone_type, 'Unknown') IN (${ztype:sqlstring}) GROUP BY 1, 2 ORDER BY b, 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "",
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "width": 46
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#cfe9cf",
+                "value": 0
+              },
+              {
+                "color": "#7cc47c",
+                "value": 50
+              },
+              {
+                "color": "#fab219",
+                "value": 80
+              },
+              {
+                "color": "#eb6834",
+                "value": 100.0001
+              },
+              {
+                "color": "#d03b3b",
+                "value": 125
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Zone|Vehicle).*"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "b": true
+            }
+          }
+        },
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "rowField": "Zone",
+            "columnField": "bucket",
+            "valueField": "idx",
+            "emptyValue": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "row",
+      "title": "In-transit vehicles - temperature by hour on the road (vehicles reporting in the last 7 days of the live stream)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Vehicle temperature heatmap (% of tolerance band used, per trip hour)",
+      "description": "One row per transport logger (= vehicle) with the strictest range of the medicines on its shipment. Worst trips first.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH trips AS (SELECT device_id, min(hour_start) t0, max(hour_start) t1, max(temp_breach_readings + hum_breach_readings) worst FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment' AND hour_start > (SELECT max(hour_start) FROM trc_live.hourly_exposure WHERE asset_type = 'Shipment') - interval '7 days' GROUP BY 1), pick AS (SELECT * FROM trips ORDER BY worst DESC, t0 DESC LIMIT 30) SELECT coalesce(d.device_label, h.device_id) || ' \u00b7 ' || coalesce(d.shipment_id, '') || ' [' || coalesce(d.limit_min_c::int::text, '?') || '-' || coalesce(d.limit_max_c::int::text, '?') || ' C]' AS \"Vehicle\", '+' || lpad(floor(extract(epoch FROM h.hour_start - p.t0) / 3600)::int::text, 3, '0') || 'h' AS \"trip_hour\", round(max(greatest(abs(h.temp_max_c - (h.limit_min_c + h.limit_max_c) / 2), abs(h.temp_min_c - (h.limit_min_c + h.limit_max_c) / 2)) / nullif((h.limit_max_c - h.limit_min_c) / 2, 0) * 100)) AS \"idx\" FROM trc_live.hourly_exposure h JOIN pick p USING (device_id) LEFT JOIN bi_trc.device_directory d USING (device_id) WHERE h.hour_start >= p.t0 GROUP BY 1, 2 ORDER BY 2, 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "",
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "width": 46
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#cfe9cf",
+                "value": 0
+              },
+              {
+                "color": "#7cc47c",
+                "value": 50
+              },
+              {
+                "color": "#fab219",
+                "value": 80
+              },
+              {
+                "color": "#eb6834",
+                "value": 100.0001
+              },
+              {
+                "color": "#d03b3b",
+                "value": 125
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Zone|Vehicle).*"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "rowField": "Vehicle",
+            "columnField": "trip_hour",
+            "valueField": "idx",
+            "emptyValue": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Excursion episodes and trend",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 50
+      }
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "Latest excursion episodes (speed layer, open ones first)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 14,
+        "x": 0,
+        "y": 51
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT e.status AS \"Status\", e.severity AS \"Severity\", e.excursion_type AS \"Type\", coalesce(d.device_label, e.device_id) AS \"Where\", e.shipment_id AS \"Shipment\", e.start_ts AS \"Start\", round(e.duration_min::numeric) AS \"Minutes\", e.readings AS \"Readings\", round(e.peak_value::numeric, 1) AS \"Peak\", round(e.limit_value::numeric, 1) AS \"Limit\", round(e.detection_latency_s::numeric, 1) AS \"Alert latency s\" FROM trc_live.excursion_event e LEFT JOIN bi_trc.device_directory d USING (device_id) ORDER BY (e.status = 'Open') DESC, e.start_ts DESC LIMIT 40"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "transparent"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Critical": {
+                        "color": "#d03b3b",
+                        "index": 0
+                      },
+                      "Major": {
+                        "color": "#eb6834",
+                        "index": 1
+                      },
+                      "Minor": {
+                        "color": "#fab219",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "transparent"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Open": {
+                        "color": "#d03b3b",
+                        "index": 0
+                      },
+                      "Closed": {
+                        "color": "#5b5b5b",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Daily max deviation outside the band per zone (batch layer, dashboard time range)",
+      "description": "Only days with an excursion are drawn. Use the time picker to compare refresh quarters.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "sdi-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 10,
+        "x": 14,
+        "y": 51
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "sdi-postgres"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT day::timestamptz AS time, storage_zone_id AS metric, max_dev_c AS value FROM bi_trc.zone_daily WHERE $__timeFilter(day) AND max_dev_c > 0 AND coalesce(warehouse_name, warehouse_id) IN (${warehouse:sqlstring}) ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "drawStyle": "points",
+            "pointSize": 5,
+            "showPoints": "auto",
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}

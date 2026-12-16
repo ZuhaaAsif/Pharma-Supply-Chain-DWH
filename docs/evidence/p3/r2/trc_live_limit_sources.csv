@@ -1,0 +1,5 @@
+limit_source,asset_type,loggers
+Medicine master (strictest shipment line),Shipment,1046
+Medicine master (strictest stocked SKU),WarehouseZone,14
+Device payload (fallback),WarehouseZone,10
+Device payload (fallback),Shipment,3

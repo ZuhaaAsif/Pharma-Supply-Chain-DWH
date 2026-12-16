@@ -79,14 +79,24 @@ REFRESHES = {
     2: {"label": "refresh_02_2026Q2", "start": "2026-04-01", "end": "2026-06-30"},
     3: {"label": "refresh_03_2026Q3", "start": "2026-07-01", "end": "2026-09-30"},
     4: {"label": "refresh_04_2026Q4", "start": "2026-10-01", "end": "2026-12-31"},
+    # Phase 3 (Traceability & Cold-Chain): the two refreshes of the traceability mart
+    5: {"label": "refresh_05_2027Q1", "start": "2027-01-01", "end": "2027-03-31"},
+    6: {"label": "refresh_06_2027Q2", "start": "2027-04-01", "end": "2027-06-30"},
 }
 PHASE2_FIRST_REFRESH = 3   # Phase-2 refresh number = refresh id - 2  (refresh 3 -> Phase-2 refresh 1)
+PHASE3_FIRST_REFRESH = 5   # Phase-3 refresh number = refresh id - 4  (refresh 5 -> Phase-3 refresh 1)
+IOT_TRAJECTORY_FROM_REFRESH = 5  # from this refresh on, IoT is resampled as whole device trajectories (see generator)
 MALFORMED_RATE = float(os.getenv("SDI_MALFORMED_RATE", "0.003"))  # injected bad rows to exercise validation
 RANDOM_SEED = int(os.getenv("SDI_SEED", "42"))
 
 # streaming simulation
 STREAM_MICROBATCH_SIZE = int(os.getenv("SDI_STREAM_MICROBATCH", "500"))
 STREAM_MAX_EVENTS = int(os.getenv("SDI_STREAM_MAX_EVENTS", "0"))  # 0 = replay whole queue file
+
+# Phase 3 - cold-chain telemetry micro-batches (trc_telemetry_microbatch, every 2 minutes)
+TRC_MICROBATCH_ROWS = int(os.getenv("TRC_MICROBATCH_ROWS", "20000"))   # readings per micro-batch
+TRC_MAX_MICROBATCHES = int(os.getenv("TRC_MAX_MICROBATCHES", "5"))     # per DAG run (bounded run time < 2 min)
+TRC_LIVE_WINDOW_HOURS = 48     # "live" heatmaps: the last 48 h before the newest processed reading
 
 
 def ensure_dirs() -> None:

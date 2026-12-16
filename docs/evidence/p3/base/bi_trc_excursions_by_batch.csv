@@ -1,0 +1,12 @@
+batch_label,asset_type,severity,episodes,minutes,value_exposed_usd
+base,WarehouseZone,Critical,379,69480.0,14281108.0
+base,WarehouseZone,Major,395,71100.0,10819563.0
+refresh_01_2026Q1,WarehouseZone,Critical,30,11520.0,1621408.0
+refresh_01_2026Q1,WarehouseZone,Major,15,2700.0,1551351.0
+refresh_02_2026Q2,WarehouseZone,Critical,18,6300.0,2072310.0
+refresh_02_2026Q2,WarehouseZone,Major,14,2520.0,434399.0
+refresh_03_2026Q3,WarehouseZone,Critical,25,8820.0,1289447.0
+refresh_03_2026Q3,WarehouseZone,Major,17,3060.0,230280.0
+refresh_03_2026Q3,WarehouseZone,Minor,1,0.0,
+refresh_04_2026Q4,WarehouseZone,Critical,23,7200.0,1152183.0
+refresh_04_2026Q4,WarehouseZone,Major,10,1800.0,147405.0

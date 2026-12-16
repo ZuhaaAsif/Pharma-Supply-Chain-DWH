@@ -21,6 +21,10 @@ BI_ASSET = Asset("sdi://bi_serving_layer")         # emitted after the BI servin
 # Phase 2 - Inventory, Expiry & Replenishment
 INV_MART_ASSET = Asset("ier://inventory_mart")     # emitted after the inv mart + its query layer are refreshed
 INV_BI_ASSET = Asset("ier://bi_inv_serving_layer") # emitted after Postgres bi_inv.* is republished
+# Phase 3 - End-to-End Traceability & Cold-Chain Performance
+TRC_LIVE_ASSET = Asset("trc://telemetry_speed_layer")  # emitted when the micro-batches have caught up with staging
+TRC_MART_ASSET = Asset("trc://traceability_mart")      # emitted after the trc mart + its query layer are refreshed
+TRC_BI_ASSET = Asset("trc://bi_trc_serving_layer")     # emitted after Postgres bi_trc.* is republished
 DUCKDB_POOL = "duckdb_mart"   # size-1 pool: DuckDB allows one writer process, so mart tasks are serialised
 
 DEFAULT_ARGS = {

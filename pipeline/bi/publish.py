@@ -180,7 +180,7 @@ def reconcile() -> dict:
     return res
 
 
-def capture_bi_queries(refresh_no: int | None = None) -> int:
+def capture_bi_queries(refresh_no: int | None = None, patterns: tuple[str, ...] = ("%bi.%",)) -> int:
     """Grafana widget queries hit bi.* in Postgres -> pg_stat_statements gives their real call counts and
     latencies (Daily Active Query Count / Query Execution Time for the BI layer). Best effort: if the
     extension is not available the task logs and returns 0."""
@@ -191,9 +191,9 @@ def capture_bi_queries(refresh_no: int | None = None) -> int:
                 INSERT INTO ops.bi_query_stats (refresh_no, queryid, query_text, calls, total_ms, mean_ms, max_ms, rows_returned)
                 SELECT %s, queryid, left(query, 500), calls, total_exec_time, mean_exec_time, max_exec_time, rows
                 FROM pg_stat_statements
-                WHERE query ILIKE '%%bi.%%' AND query NOT ILIKE '%%pg_stat_statements%%'
+                WHERE query ILIKE ANY(%s) AND query NOT ILIKE '%%pg_stat_statements%%'
                   AND query NOT ILIKE 'TRUNCATE%%' AND query NOT ILIKE 'COPY%%' AND query NOT ILIKE '%%INSERT%%'
-                  AND query NOT ILIKE '%%DELETE%%' AND query NOT ILIKE 'CREATE%%'""", (refresh_no,))
+                  AND query NOT ILIKE '%%DELETE%%' AND query NOT ILIKE 'CREATE%%'""", (refresh_no, list(patterns)))
             return cur.rowcount
     except Exception as e:  # pragma: no cover - extension missing / no privilege
         log.warning("pg_stat_statements unavailable: %s", e)

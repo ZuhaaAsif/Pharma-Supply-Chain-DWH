@@ -30,3 +30,7 @@ docs/report_latex_ier/*.aux
 docs/report_latex_ier/*.log
 docs/report_latex_ier/*.out
 docs/report_latex_ier/main.pdf
+docs/report_latex_trc/*.aux
+docs/report_latex_trc/*.log
+docs/report_latex_trc/*.out
+docs/report_latex_trc/main.pdf

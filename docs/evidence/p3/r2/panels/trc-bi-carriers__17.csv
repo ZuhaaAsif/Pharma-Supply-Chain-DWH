@@ -1,0 +1,61 @@
+Dispatched,Shipment,Carrier,Mode,To,Medicine,Days late,Packs short/damaged,Reason
+2026-12-01,MFG-SHP-0001106,NorthStar Medical Logistics,Road,WH001,Pregabalin,4,0,Severe weather
+2026-12-01,MFG-SHP-0001162,NorthStar Medical Logistics,Road,WH001,Pregabalin,4,0,Severe weather
+2026-09-11,MFG-SHP-0001054,Continental Pharma Transport,Road,WH006,Ondansetron,4,0,Severe weather
+2026-07-15,MFG-SHP-0001094,BlueLine Healthcare Freight,Road,WH002,Amoxicillin,4,0,Delivery appointment missed
+2025-12-02,MFG-SHP-0000874,NorthStar Medical Logistics,Road,WH001,Pregabalin,4,0,Severe weather
+2025-09-12,MFG-SHP-0000609,Continental Pharma Transport,Road,WH006,Ondansetron,4,0,Severe weather
+2025-07-16,MFG-SHP-0000403,BlueLine Healthcare Freight,Road,WH002,Amoxicillin,4,0,Delivery appointment missed
+2025-01-31,MFG-SHP-0000817,Continental Pharma Transport,Road,WH006,Diclofenac Sodium,4,0,Traffic disruption
+2024-12-11,MFG-SHP-0000827,Continental Pharma Transport,Road,WH003,Naproxen,4,0,Delivery appointment missed
+2024-11-23,MFG-SHP-0000683,MedExpress Air Cargo,Air,WH002,Fluoxetine,4,0,Severe weather
+2024-11-07,MFG-SHP-0000569,Continental Pharma Transport,Road,WH005,Pantoprazole,4,0,Severe weather
+2024-09-04,MFG-SHP-0000010,BlueLine Healthcare Freight,Road,WH001,Metformin,4,0,Traffic disruption
+2024-06-05,MFG-SHP-0000463,SecureCold Transport,Refrigerated road,WH002,Cefixime,4,0,Delivery appointment missed
+2024-03-07,MFG-SHP-0000824,BlueLine Healthcare Freight,Road,WH001,Naproxen,4,0,Delivery appointment missed
+2024-02-21,MFG-SHP-0000302,Continental Pharma Transport,Road,WH004,Fluoxetine,4,0,Delivery appointment missed
+2024-02-21,MFG-SHP-0000302,Continental Pharma Transport,Road,WH004,Budesonide/Formoterol,4,0,Severe weather
+2024-01-09,MFG-SHP-0000488,NorthStar Medical Logistics,Road,WH002,Levofloxacin,4,0,Delivery appointment missed
+2023-11-27,MFG-SHP-0000526,BlueLine Healthcare Freight,Road,WH002,Omeprazole,4,11,Quantity shortage
+2023-08-17,MFG-SHP-0000445,BlueLine Healthcare Freight,Road,WH006,Doxycycline,4,0,Carrier capacity delay
+2023-03-24,MFG-SHP-0000810,Continental Pharma Transport,Road,WH006,Diclofenac Sodium,4,0,Delivery appointment missed
+2023-02-08,MFG-SHP-0000001,BlueLine Healthcare Freight,Road,WH003,Metformin,4,0,Traffic disruption
+2023-01-22,MFG-SHP-0000700,Continental Pharma Transport,Road,WH002,Duloxetine,4,0,Delivery appointment missed
+2027-02-12,MFG-SHP-0001190,BlueLine Healthcare Freight,Road,WH002,Colchicine,3,0,None
+2027-02-12,MFG-SHP-0001202,BlueLine Healthcare Freight,Road,WH002,Metronidazole,3,0,Severe weather
+2027-02-12,MFG-SHP-0001190,BlueLine Healthcare Freight,Road,WH002,Metronidazole,3,0,Severe weather
+2027-02-12,MFG-SHP-0001202,BlueLine Healthcare Freight,Road,WH002,Colchicine,3,0,None
+2026-10-26,MFG-SHP-0001161,MedExpress Air Cargo,Air,WH001,Loperamide,3,0,None
+2026-10-26,MFG-SHP-0001175,MedExpress Air Cargo,Air,WH001,Loperamide,3,0,None
+2026-10-26,MFG-SHP-0001174,MedExpress Air Cargo,Air,WH001,Loperamide,3,0,None
+2026-10-26,MFG-SHP-0001175,MedExpress Air Cargo,Air,WH001,Metformin,3,0,Traffic disruption
+2026-10-26,MFG-SHP-0001161,MedExpress Air Cargo,Air,WH001,Metformin,3,0,Traffic disruption
+2026-02-13,MFG-SHP-0000912,BlueLine Healthcare Freight,Road,WH002,Colchicine,3,0,None
+2026-02-13,MFG-SHP-0000912,BlueLine Healthcare Freight,Road,WH002,Metronidazole,3,0,Severe weather
+2025-10-27,MFG-SHP-0000018,MedExpress Air Cargo,Air,WH001,Metformin,3,0,Traffic disruption
+2025-10-27,MFG-SHP-0000018,MedExpress Air Cargo,Air,WH001,Loperamide,3,0,None
+2025-10-02,MFG-SHP-0000716,BlueLine Healthcare Freight,Road,WH006,Duloxetine,3,0,Traffic disruption
+2025-02-14,MFG-SHP-0000480,BlueLine Healthcare Freight,Road,WH002,Colchicine,3,0,None
+2025-02-14,MFG-SHP-0000480,BlueLine Healthcare Freight,Road,WH002,Metronidazole,3,0,Severe weather
+2025-01-20,MFG-SHP-0000382,SecureCold Transport,Refrigerated road,WH005,Acetylcysteine,3,0,Delivery appointment missed
+2024-09-06,MFG-SHP-0000710,BlueLine Healthcare Freight,Road,WH003,Duloxetine,3,0,Delivery appointment missed
+2024-04-12,MFG-SHP-0000137,BlueLine Healthcare Freight,Road,WH004,Losartan,3,0,Severe weather
+2024-02-04,MFG-SHP-0000339,BlueLine Healthcare Freight,Road,WH002,Montelukast,3,0,Traffic disruption
+2023-12-13,MFG-SHP-0000056,SecureCold Transport,Refrigerated road,WH002,Empagliflozin,3,80,Handling damage
+2023-04-07,MFG-SHP-0000076,Continental Pharma Transport,Road,WH004,Dapagliflozin,3,0,Delivery appointment missed
+2023-02-10,MFG-SHP-0000075,NorthStar Medical Logistics,Road,WH005,Dapagliflozin,3,0,Traffic disruption
+2026-11-09,MFG-SHP-0001129,SecureCold Transport,Refrigerated road,WH006,Donepezil,2,0,Traffic disruption
+2026-10-07,MFG-SHP-0001144,SecureCold Transport,Refrigerated road,WH005,Dapagliflozin,2,0,Severe weather
+2026-10-07,MFG-SHP-0001122,SecureCold Transport,Refrigerated road,WH005,Dapagliflozin,2,0,Severe weather
+2026-09-09,MFG-SHP-0001069,MedExpress Air Cargo,Air,WH003,Ondansetron,2,0,Severe weather
+2026-03-26,MFG-SHP-0000956,SecureCold Transport,Refrigerated road,WH006,Atorvastatin,2,0,None
+2026-03-26,MFG-SHP-0000956,SecureCold Transport,Refrigerated road,WH006,Empagliflozin,2,0,Delivery appointment missed
+2025-11-10,MFG-SHP-0000781,SecureCold Transport,Refrigerated road,WH006,Donepezil,2,0,Traffic disruption
+2025-10-08,MFG-SHP-0000082,SecureCold Transport,Refrigerated road,WH005,Dapagliflozin,2,0,Severe weather
+2025-09-10,MFG-SHP-0000610,MedExpress Air Cargo,Air,WH003,Ondansetron,2,0,Severe weather
+2025-09-05,MFG-SHP-0000428,Continental Pharma Transport,Road,WH003,Azithromycin,2,0,Traffic disruption
+2025-04-07,MFG-SHP-0000847,SecureCold Transport,Refrigerated road,WH004,Celecoxib,2,0,Severe weather
+2025-03-27,MFG-SHP-0000067,SecureCold Transport,Refrigerated road,WH006,Atorvastatin,2,0,None
+2025-03-27,MFG-SHP-0000067,SecureCold Transport,Refrigerated road,WH006,Empagliflozin,2,0,Delivery appointment missed
+2023-12-16,MFG-SHP-0000651,Continental Pharma Transport,Road,WH006,Loperamide,2,0,Delivery appointment missed
+2023-10-20,MFG-SHP-0000729,BlueLine Healthcare Freight,Road,WH002,Risperidone,2,0,Delivery appointment missed

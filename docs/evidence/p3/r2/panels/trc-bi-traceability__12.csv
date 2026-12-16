@@ -1,0 +1,8 @@
+Dispatched,Shipment,From plant,Vehicle,Carrier,Mode,To,Medicines,Max C,Excursion min,MKT C,Worst,Verdict,Goods USD
+2027-06-29,MFG-SHP-0001361,Clarity Pharma Central Plant,VEH-0001075,NorthStar Medical Logistics,Road,WH005,Omeprazole,31.0,120.0,21.38,Critical,Excursion - reject candidate,25952.0
+2027-06-27,MFG-SHP-0001350,Clarity Pharma Northeast Plant,VEH-0001064,SecureCold Transport,Refrigerated road,WH003,Famotidine,26.7,90.0,21.12,Major,Excursion - QA review,45692.0
+2027-03-26,MFG-SHP-0001262,Clarity Pharma Northeast Plant,VEH-0000976,SecureCold Transport,Refrigerated road,WH005,"Mesalazine, Losartan",30.1,90.0,21.2,Critical,Excursion - reject candidate,265370.0
+2027-03-26,MFG-SHP-0001242,Clarity Pharma Northeast Plant,VEH-0000956,SecureCold Transport,Refrigerated road,WH005,"Losartan, Mesalazine",29.2,90.0,21.19,Critical,Excursion - reject candidate,264309.0
+2027-02-18,MFG-SHP-0001249,Clarity Pharma Central Plant,VEH-0000963,MedExpress Air Cargo,Air,WH006,"Acetylcysteine, Allopurinol",29.2,90.0,21.61,Critical,Excursion - reject candidate,101393.0
+2027-01-08,MFG-SHP-0001227,Clarity Pharma West Plant,VEH-0000941,Continental Pharma Transport,Road,WH001,Bisoprolol,28.5,300.0,21.36,Critical,Excursion - reject candidate,32683.0
+2027-01-01,MFG-SHP-0001286,Clarity Pharma West Plant,VEH-0001000,MedExpress Air Cargo,Air,WH003,Cefixime,28.8,150.0,21.9,Critical,Excursion - reject candidate,86603.0

@@ -1,0 +1,880 @@
+Vehicle,trip_hour,idx
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+000h,16.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+000h,20.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+000h,37.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+000h,60.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+000h,63.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+000h,9.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+000h,20.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+000h,57.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+000h,8.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+000h,46.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+000h,32.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+000h,51.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+000h,31.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+000h,38.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+000h,49.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+000h,36.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+000h,40.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+000h,36.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+000h,28.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+000h,28.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+000h,56.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+001h,42.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+001h,57.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+001h,70.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+001h,18.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+001h,14.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+001h,48.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+001h,18.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+001h,44.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+001h,52.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+001h,60.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+001h,34.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+001h,52.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+001h,64.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+001h,48.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+001h,32.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+001h,8.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+001h,22.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+001h,68.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+001h,28.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+001h,50.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+001h,22.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+002h,8.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+002h,14.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+002h,33.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+002h,29.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+002h,14.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+002h,8.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+002h,41.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+002h,18.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+002h,36.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+002h,27.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+002h,58.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+002h,50.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+002h,39.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+002h,17.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+002h,54.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+002h,32.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+002h,44.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+002h,37.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+002h,37.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+002h,41.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+002h,70.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+003h,59.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+003h,63.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+003h,37.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+003h,35.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+003h,67.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+003h,12.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+003h,45.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+003h,47.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+003h,18.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+003h,35.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+003h,41.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+003h,28.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+003h,33.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+003h,68.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+003h,53.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+003h,36.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+003h,5.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+003h,12.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+003h,50.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+003h,22.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+003h,25.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+004h,15.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+004h,22.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+004h,22.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+004h,34.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+004h,50.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+004h,25.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+004h,17.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+004h,44.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+004h,29.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+004h,28.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+004h,25.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+004h,23.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+004h,19.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+004h,39.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+004h,20.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+004h,25.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+004h,36.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+004h,48.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+004h,64.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+004h,29.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+004h,20.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+005h,57.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+005h,23.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+005h,20.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+005h,57.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+005h,37.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+005h,9.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+005h,43.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+005h,44.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+005h,23.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+005h,12.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+005h,31.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+005h,15.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+005h,4.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+005h,45.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+005h,70.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+005h,56.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+005h,35.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+005h,13.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+005h,6.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+005h,69.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+005h,58.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+006h,52.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+006h,27.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+006h,25.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+006h,42.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+006h,45.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+006h,60.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+006h,34.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+006h,52.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+006h,41.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+006h,32.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+006h,43.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+006h,71.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+006h,32.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+006h,9.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+006h,55.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+006h,37.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+006h,52.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+006h,31.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+006h,16.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+006h,45.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+006h,23.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+007h,17.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+007h,23.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+007h,24.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+007h,49.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+007h,49.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+007h,2.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+007h,55.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+007h,25.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+007h,5.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+007h,32.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+007h,30.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+007h,44.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+007h,28.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+007h,45.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+007h,57.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+007h,56.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+007h,23.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+007h,25.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+007h,60.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+007h,45.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+007h,30.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+008h,74.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+008h,36.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+008h,6.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+008h,48.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+008h,14.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+008h,3.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+008h,56.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+008h,20.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+008h,39.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+008h,14.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+008h,30.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+008h,69.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+008h,0.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+008h,9.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+008h,8.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+008h,37.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+008h,25.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+008h,15.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+008h,
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+008h,53.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+008h,47.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+009h,27.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+009h,31.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+009h,35.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+009h,31.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+009h,25.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+009h,22.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+009h,49.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+009h,40.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+009h,22.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+009h,39.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+009h,55.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+009h,39.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+009h,29.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+009h,13.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+009h,13.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+009h,16.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+009h,56.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+009h,49.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+009h,5.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+009h,34.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+009h,23.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+010h,53.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+010h,76.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+010h,15.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+010h,11.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+010h,19.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+010h,16.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+010h,54.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+010h,60.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+010h,39.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+010h,6.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+010h,65.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+010h,36.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+010h,6.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+010h,37.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+010h,71.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+010h,16.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+010h,79.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+010h,5.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+010h,58.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+010h,32.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+010h,29.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+011h,39.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+011h,37.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+011h,48.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+011h,68.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+011h,36.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+011h,36.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+011h,48.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+011h,6.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+011h,10.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+011h,52.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+011h,42.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+011h,52.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+011h,43.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+011h,24.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+011h,76.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+011h,69.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+011h,44.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+011h,2.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+011h,26.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+011h,8.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+011h,27.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+012h,37.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+012h,5.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+012h,3.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+012h,16.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+012h,12.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+012h,27.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+012h,57.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+012h,18.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+012h,156.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+012h,7.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+012h,54.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+012h,36.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+012h,4.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+012h,28.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+012h,27.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+012h,51.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+012h,28.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+012h,15.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+012h,2.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+012h,33.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+012h,17.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+013h,24.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+013h,42.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+013h,46.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+013h,29.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+013h,30.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+013h,11.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+013h,51.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+013h,60.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+013h,185.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+013h,54.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+013h,23.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+013h,26.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+013h,50.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+013h,42.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+013h,62.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+013h,22.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+013h,64.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+013h,13.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+013h,61.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+013h,49.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+013h,48.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+014h,58.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+014h,4.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+014h,28.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+014h,50.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+014h,11.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+014h,3.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+014h,44.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+014h,51.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+014h,30.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+014h,37.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+014h,58.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+014h,39.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+014h,21.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+014h,21.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+014h,59.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+014h,14.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+014h,58.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+014h,61.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+014h,30.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+014h,25.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+014h,27.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+015h,53.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+015h,35.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+015h,29.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+015h,55.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+015h,41.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+015h,33.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+015h,55.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+015h,9.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+015h,38.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+015h,18.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+015h,45.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+015h,23.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+015h,25.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+015h,33.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+015h,41.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+015h,27.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+015h,47.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+015h,35.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+015h,20.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+015h,60.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+015h,56.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+016h,41.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+016h,63.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+016h,23.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+016h,41.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+016h,70.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+016h,41.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+016h,39.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+016h,73.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+016h,48.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+016h,14.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+016h,16.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+016h,39.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+016h,22.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+016h,27.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+016h,54.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+016h,17.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+016h,48.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+016h,10.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+016h,70.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+016h,42.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+016h,12.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+017h,57.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+017h,6.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+017h,31.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+017h,27.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+017h,49.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+017h,26.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+017h,22.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+017h,40.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+017h,40.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+017h,48.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+017h,31.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+017h,28.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+017h,47.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+017h,27.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+017h,39.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+017h,11.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+017h,49.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+017h,4.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+017h,51.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+017h,65.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+017h,36.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+018h,37.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+018h,61.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+018h,41.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+018h,55.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+018h,71.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+018h,4.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+018h,61.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+018h,60.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+018h,21.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+018h,31.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+018h,61.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+018h,50.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+018h,36.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+018h,40.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+018h,29.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+018h,12.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+018h,49.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+018h,28.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+018h,2.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+018h,74.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+018h,31.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+019h,36.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+019h,28.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+019h,3.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+019h,40.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+019h,63.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+019h,30.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+019h,58.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+019h,69.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+019h,73.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+019h,6.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+019h,25.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+019h,41.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+019h,15.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+019h,17.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+019h,31.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+019h,60.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+019h,54.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+019h,57.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+019h,45.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+019h,63.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+019h,32.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+020h,37.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+020h,22.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+020h,35.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+020h,24.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+020h,10.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+020h,4.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+020h,24.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+020h,46.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+020h,29.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+020h,43.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+020h,6.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+020h,49.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+020h,38.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+020h,20.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+020h,24.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+020h,72.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+020h,47.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+020h,42.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+020h,68.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+020h,58.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+020h,27.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+021h,48.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+021h,64.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+021h,31.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+021h,50.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+021h,32.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+021h,29.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+021h,24.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+021h,52.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+021h,36.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+021h,30.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+021h,15.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+021h,56.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+021h,16.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+021h,7.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+021h,39.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+021h,58.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+021h,59.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+021h,19.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+021h,18.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+021h,48.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+021h,23.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+022h,56.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+022h,41.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+022h,40.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+022h,43.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+022h,23.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+022h,31.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+022h,22.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+022h,58.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+022h,37.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+022h,38.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+022h,26.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+022h,43.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+022h,35.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+022h,6.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+022h,134.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+022h,19.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+022h,40.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+022h,59.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+022h,45.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+022h,29.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+022h,55.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+023h,39.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+023h,26.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+023h,21.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+023h,64.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+023h,62.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+023h,4.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+023h,63.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+023h,39.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+023h,61.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+023h,7.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+023h,17.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+023h,15.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+023h,14.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+023h,66.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+023h,203.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+023h,63.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+023h,25.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+023h,5.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+023h,42.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+023h,48.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+023h,33.0
+VEH-0000908 · MedExpress Air Cargo · MFG-SHP-0001194 [15-25 C],+024h,45.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+024h,65.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+024h,21.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+024h,58.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+024h,40.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+024h,25.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+024h,46.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+024h,13.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+024h,48.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+024h,22.0
+VEH-0000967 · SecureCold Transport · MFG-SHP-0001253 [15-25 C],+024h,6.0
+VEH-0000969 · MedExpress Air Cargo · MFG-SHP-0001255 [15-25 C],+024h,2.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+024h,28.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+024h,29.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+024h,64.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+024h,17.0
+VEH-0000988 · SecureCold Transport · MFG-SHP-0001274 [15-25 C],+024h,26.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+024h,28.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+024h,2.0
+VEH-0001016 · MedExpress Air Cargo · MFG-SHP-0001302 [15-25 C],+024h,11.0
+VEH-0001022 · MedExpress Air Cargo · MFG-SHP-0001308 [15-25 C],+024h,22.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+025h,39.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+025h,47.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+025h,26.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+025h,35.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+025h,0.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+025h,35.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+025h,29.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+025h,25.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+025h,36.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+025h,56.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+025h,64.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+025h,45.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+025h,46.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+025h,21.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+025h,32.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+026h,48.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+026h,26.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+026h,36.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+026h,30.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+026h,60.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+026h,28.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+026h,39.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+026h,63.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+026h,26.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+026h,39.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+026h,25.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+026h,16.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+026h,14.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+026h,73.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+026h,12.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+027h,25.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+027h,25.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+027h,24.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+027h,30.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+027h,26.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+027h,66.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+027h,20.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+027h,54.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+027h,30.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+027h,37.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+027h,37.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+027h,67.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+027h,62.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+027h,35.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+027h,49.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+028h,33.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+028h,11.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+028h,46.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+028h,54.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+028h,39.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+028h,36.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+028h,70.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+028h,75.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+028h,19.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+028h,6.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+028h,59.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+028h,28.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+028h,29.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+028h,13.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+028h,23.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+029h,51.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+029h,6.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+029h,31.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+029h,12.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+029h,10.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+029h,43.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+029h,25.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+029h,23.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+029h,8.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+029h,12.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+029h,12.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+029h,47.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+029h,50.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+029h,8.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+029h,22.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+030h,58.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+030h,33.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+030h,26.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+030h,18.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+030h,41.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+030h,45.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+030h,28.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+030h,65.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+030h,35.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+030h,37.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+030h,38.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+030h,61.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+030h,29.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+030h,14.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+030h,64.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+031h,64.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+031h,44.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+031h,35.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+031h,19.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+031h,7.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+031h,15.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+031h,18.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+031h,50.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+031h,41.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+031h,37.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+031h,51.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+031h,58.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+031h,73.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+031h,11.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+031h,43.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+032h,3.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+032h,72.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+032h,23.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+032h,33.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+032h,10.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+032h,59.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+032h,23.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+032h,36.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+032h,62.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+032h,67.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+032h,62.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+032h,39.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+032h,42.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+032h,1.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+032h,12.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+033h,52.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+033h,49.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+033h,27.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+033h,30.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+033h,31.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+033h,56.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+033h,24.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+033h,23.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+033h,50.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+033h,45.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+033h,18.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+033h,58.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+033h,60.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+033h,25.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+033h,28.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+034h,2.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+034h,20.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+034h,28.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+034h,30.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+034h,12.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+034h,64.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+034h,66.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+034h,60.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+034h,20.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+034h,13.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+034h,27.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+034h,13.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+034h,48.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+034h,16.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+034h,24.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+035h,67.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+035h,37.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+035h,42.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+035h,44.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+035h,29.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+035h,32.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+035h,26.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+035h,36.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+035h,24.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+035h,18.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+035h,29.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+035h,33.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+035h,64.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+035h,87.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+035h,55.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+036h,57.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+036h,35.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+036h,23.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+036h,17.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+036h,43.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+036h,50.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+036h,20.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+036h,34.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+036h,32.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+036h,37.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+036h,47.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+036h,13.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+036h,28.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+036h,1.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+036h,42.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+037h,70.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+037h,13.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+037h,58.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+037h,62.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+037h,11.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+037h,10.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+037h,48.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+037h,67.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+037h,18.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+037h,25.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+037h,59.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+037h,17.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+037h,64.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+037h,26.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+037h,16.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+038h,15.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+038h,43.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+038h,51.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+038h,74.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+038h,24.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+038h,36.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+038h,51.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+038h,26.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+038h,45.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+038h,50.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+038h,53.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+038h,28.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+038h,39.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+038h,19.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+038h,17.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+039h,7.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+039h,27.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+039h,70.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+039h,40.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+039h,39.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+039h,15.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+039h,24.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+039h,34.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+039h,15.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+039h,15.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+039h,67.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+039h,46.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+039h,46.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+039h,40.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+039h,20.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+040h,26.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+040h,51.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+040h,44.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+040h,49.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+040h,55.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+040h,21.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+040h,17.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+040h,75.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+040h,57.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+040h,52.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+040h,22.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+040h,28.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+040h,4.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+040h,19.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+040h,14.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+041h,50.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+041h,36.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+041h,28.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+041h,15.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+041h,38.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+041h,14.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+041h,70.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+041h,23.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+041h,37.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+041h,34.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+041h,20.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+041h,37.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+041h,34.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+041h,58.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+041h,35.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+042h,24.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+042h,36.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+042h,64.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+042h,13.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+042h,17.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+042h,7.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+042h,25.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+042h,72.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+042h,45.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+042h,39.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+042h,44.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+042h,23.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+042h,46.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+042h,10.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+042h,50.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+043h,60.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+043h,37.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+043h,17.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+043h,40.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+043h,33.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+043h,41.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+043h,6.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+043h,21.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+043h,33.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+043h,28.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+043h,62.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+043h,28.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+043h,56.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+043h,9.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+043h,19.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+044h,33.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+044h,23.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+044h,22.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+044h,18.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+044h,22.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+044h,55.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+044h,61.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+044h,13.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+044h,14.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+044h,23.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+044h,52.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+044h,64.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+044h,44.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+044h,64.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+044h,33.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+045h,27.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+045h,30.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+045h,63.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+045h,4.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+045h,55.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+045h,62.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+045h,36.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+045h,30.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+045h,27.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+045h,36.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+045h,9.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+045h,59.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+045h,20.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+045h,31.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+045h,32.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+046h,51.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+046h,7.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+046h,36.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+046h,38.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+046h,56.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+046h,56.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+046h,54.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+046h,73.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+046h,1.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+046h,15.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+046h,30.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+046h,63.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+046h,52.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+046h,18.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+046h,14.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+047h,41.0
+VEH-0000936 · SecureCold Transport · MFG-SHP-0001222 [15-25 C],+047h,51.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+047h,35.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+047h,22.0
+VEH-0000945 · SecureCold Transport · MFG-SHP-0001231 [15-25 C],+047h,52.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+047h,72.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+047h,34.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+047h,35.0
+VEH-0000962 · SecureCold Transport · MFG-SHP-0001248 [15-25 C],+047h,60.0
+VEH-0000973 · SecureCold Transport · MFG-SHP-0001259 [15-25 C],+047h,64.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+047h,63.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+047h,7.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+047h,50.0
+VEH-0000998 · SecureCold Transport · MFG-SHP-0001284 [15-25 C],+047h,43.0
+VEH-0001014 · SecureCold Transport · MFG-SHP-0001300 [15-25 C],+047h,9.0
+VEH-0000935 · SecureCold Transport · MFG-SHP-0001221 [15-25 C],+048h,17.0
+VEH-0000938 · SecureCold Transport · MFG-SHP-0001224 [15-25 C],+048h,63.0
+VEH-0000939 · SecureCold Transport · MFG-SHP-0001225 [15-25 C],+048h,31.0
+VEH-0000953 · SecureCold Transport · MFG-SHP-0001239 [15-25 C],+048h,60.0
+VEH-0000955 · SecureCold Transport · MFG-SHP-0001241 [15-25 C],+048h,31.0
+VEH-0000956 · SecureCold Transport · MFG-SHP-0001242 [15-25 C],+048h,67.0
+VEH-0000975 · SecureCold Transport · MFG-SHP-0001261 [15-25 C],+048h,4.0
+VEH-0000976 · SecureCold Transport · MFG-SHP-0001262 [15-25 C],+048h,4.0
+VEH-0000984 · Continental Pharma Transport · MFG-SHP-0001270 [15-25 C],+048h,1.0

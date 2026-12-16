@@ -136,6 +136,34 @@ s.add("table", "Stream runs", """SELECT stream_run_id AS "Run", batch_label AS "
       round(avg(latency_avg_s)::numeric,3) AS "Avg latency s" FROM ops.stream_batch_log GROUP BY 1,2 ORDER BY min(received_at)""",
       w=24, h=6)
 
+# Phase 3: the second streaming hop - 2-minute micro-batches of the cold-chain speed layer (trc_telemetry_microbatch)
+MB = "ops.trc_microbatch_log WHERE $__timeFilter(finished_at)"
+s.add("stat", "Phase 3 · micro-batch throughput (readings/s)", f"""SELECT round(sum(readings)/nullif(sum(processing_s),0))
+      AS "Readings/s" FROM {MB}""", w=6, h=5, field_cfg=stat("short", color="#6250d6"), options=STAT_OPTS,
+      desc="Range validation + hourly exposure + excursion state per second of micro-batch processing.")
+s.add("stat", "Phase 3 · staging -> alert freshness p95 (s)", f"""SELECT round(percentile_cont(0.95) WITHIN GROUP
+      (ORDER BY staging_lag_s)::numeric, 1) AS "p95 s" FROM {MB}""", w=6, h=5, field_cfg=stat("s", 1, color="#6250d6"),
+      options=STAT_OPTS, desc="processed_at - staging arrival of the newest reading in the micro-batch (bounded by the 2-min schedule).")
+s.add("stat", "Phase 3 · backlog (readings waiting)", """SELECT backlog_rows AS "Backlog" FROM ops.trc_microbatch_log
+      ORDER BY microbatch_id DESC LIMIT 1""", w=6, h=5, field_cfg=stat("short", thresholds=[
+      {"color": "#0ca30c", "value": None}, {"color": "#fab219", "value": 1}, {"color": "#d03b3b", "value": 100000}]),
+      options=STAT_OPTS)
+s.add("stat", "Phase 3 · excursions opened", f"""SELECT sum(excursions_opened) AS "Opened" FROM {MB}""", w=6, h=5,
+      field_cfg=stat("short", color="#e34948"), options=STAT_OPTS)
+s.add("timeseries", "Phase 3 · readings per 2-minute micro-batch and backlog", f"""SELECT finished_at AS time,
+      readings AS "Readings in micro-batch", backlog_rows AS "Backlog after" FROM {MB} ORDER BY 1""", w=12, h=8,
+      fmt="time_series", field_cfg=series_cfg("short", draw="bars", fill=60), options=TS_OPTS,
+      desc="Backfills drain in bounded steps (TRC_MAX_MICROBATCHES x TRC_MICROBATCH_ROWS per run), steady state is a few readings.")
+s.add("timeseries", "Phase 3 · breaches & validation disagreements per micro-batch", f"""SELECT finished_at AS time,
+      temp_breaches AS "Temperature breaches", hum_breaches AS "Humidity breaches", missed_by_device AS "Missed by device",
+      device_false_alarms AS "Device false alarms", suspect_readings AS "Suspect readings" FROM {MB} ORDER BY 1""",
+      w=12, h=8, fmt="time_series", field_cfg=series_cfg("short"), options=TS_OPTS)
+s.add("table", "Phase 3 · micro-batch log (ops.trc_microbatch_log)", """SELECT microbatch_id AS "#", batch_labels AS "Batch",
+      readings AS "Readings", devices AS "Loggers", to_char(min_event_ts, 'YYYY-MM-DD') || ' .. ' || to_char(max_event_ts, 'YYYY-MM-DD')
+      AS "Event window", temp_breaches + hum_breaches AS "Breaches", excursions_opened AS "Opened", excursions_closed AS "Closed",
+      hours_upserted AS "Hours upserted", round(processing_s::numeric, 2) AS "Seconds", round(rows_per_s::numeric) AS "Rows/s",
+      backlog_rows AS "Backlog" FROM ops.trc_microbatch_log ORDER BY microbatch_id DESC LIMIT 30""", w=24, h=8)
+
 # ------------------------------------------------------------------ 3 storage
 st = Board("sdi-storage", "SDI · 3 · Storage & Staging", "Postgres ODS/staging + DuckDB mart footprint and coverage")
 LATEST = "captured_at = (SELECT max(captured_at) FROM ops.storage_snapshot)"
@@ -162,9 +190,15 @@ st.add("barchart", "Storage footprint (MB) by domain and layer", f"""SELECT doma
 st.add("barchart", "Fact-table growth per refresh (history is appended, never truncated)", """SELECT batch_label AS "Batch",
        max(row_count) FILTER (WHERE table_name='mart.fact_sales') AS "fact_sales",
        max(row_count) FILTER (WHERE table_name='staging.stg_iot') AS "stg_iot",
-       max(row_count) FILTER (WHERE table_name='staging.stg_warehouse') AS "stg_warehouse"
+       max(row_count) FILTER (WHERE table_name='staging.stg_warehouse') AS "stg_warehouse",
+       max(row_count) FILTER (WHERE table_name='trc.fact_sensor_reading') AS "trc.fact_sensor_reading"
        FROM ops.storage_snapshot GROUP BY 1 ORDER BY 1""", w=12, h=9,
        field_cfg={"defaults": {"unit": "short", "color": {"mode": "palette-classic"}}, "overrides": []}, options=BAR_V)
+st.add("barchart", "Phase 3 · speed layer (Postgres trc_live) vs batch layer (DuckDB trc) rows", f"""SELECT table_name AS "Table",
+       row_count AS "Rows" FROM ops.storage_snapshot WHERE (layer = 'speed' OR table_name LIKE 'trc.%') AND {LATEST}
+       ORDER BY 2 DESC""", w=12, h=9,
+       field_cfg={"defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "#6250d6"}}, "overrides": []},
+       options=BAR_H, desc="Every validated reading exists once in each layer; trc_traceability_pipeline reconciles them.")
 st.add("table", "Date coverage span (validation of 2023 -> 2026 range)", f"""SELECT layer AS "Layer", table_name AS "Table",
        row_count AS "Rows", min_date AS "Min date", max_date AS "Max date", (max_date-min_date) AS "Span (days)",
        distinct_months AS "Months" FROM ops.storage_snapshot WHERE min_date IS NOT NULL AND layer IN ('staging','mart') AND {LATEST}
