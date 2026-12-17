@@ -9,6 +9,7 @@ Replace the computer voice in the Milestone 2 video with your own recordings, on
          python scripts/video/replace_vo.py                 # uses recordings/m2/
          python scripts/video/replace_vo.py D:/my/vo_folder # or any folder
          python scripts/video/replace_vo.py --phase2        # Phase 2 video: recordings/p2/, docs/VIDEO_SCRIPT_P2.md
+         python scripts/video/replace_vo.py --phase3        # Phase 3 video: recordings/p3/, docs/VIDEO_SCRIPT_P3.md
 
 What happens
   * each scene is rebuilt around YOUR recording: the scene lasts as long as you speak, so the screenshot scroll and
@@ -30,13 +31,17 @@ BUILD = ROOT / "scripts" / "video" / "build_video_m2.py"
 
 
 def main() -> None:
-    if len([a for a in sys.argv[1:] if a != "--phase2"]) > 1 or "-h" in sys.argv or "--help" in sys.argv:
+    flags = {"--phase2": "2", "--phase3": "3"}
+    if len([a for a in sys.argv[1:] if a not in flags]) > 1 or "-h" in sys.argv or "--help" in sys.argv:
         raise SystemExit(__doc__)
-    phase2 = "--phase2" in sys.argv
-    if phase2:
-        sys.argv.remove("--phase2")
-        os.environ["SDI_VIDEO_PHASE"] = "2"
-    folder = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / "recordings" / ("p2" if phase2 else "m2")
+    phase = next((flags[a] for a in sys.argv[1:] if a in flags), None)
+    for a in flags:
+        if a in sys.argv:
+            sys.argv.remove(a)
+    if phase:
+        os.environ["SDI_VIDEO_PHASE"] = phase
+    folder = (Path(sys.argv[1]).resolve() if len(sys.argv) == 2
+              else ROOT / "recordings" / {"2": "p2", "3": "p3"}.get(phase, "m2"))
     if not folder.is_dir():
         folder.mkdir(parents=True, exist_ok=True)
         raise SystemExit(f"Created {folder}\nPut your recordings 1 ... 14 there and run this again.")
