@@ -1,4 +1,4 @@
-"""Builds deliverables/Milestone.1.SDI.DWH.Excel.xlsx from the live mart + ops metrics (formulas for every summary)."""
+"""Builds deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Excel.xlsx from the live mart + ops metrics (formulas for every summary)."""
 from __future__ import annotations
 
 import json
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import config  # noqa: E402
 
-OUT = ROOT / "deliverables" / "Milestone.1.SDI.DWH.Excel.xlsx"
+OUT = ROOT / "deliverables" / "01_Phase1_SDI_Sales_Demand/Milestone1_DWH" / "Milestone.1.SDI.DWH.Excel.xlsx"
 PG = psycopg2.connect(config.PG_DSN, options="-c timezone=UTC")
 DK = duckdb.connect(str(config.DUCKDB_PATH), read_only=True)
 F = "Arial"

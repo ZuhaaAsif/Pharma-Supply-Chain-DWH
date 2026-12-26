@@ -1,5 +1,5 @@
 """
-Builds the Phase-2 workbook (deliverables/Milestone.3.IER.Excel.xlsx) from the live BI serving layer (Postgres
+Builds the Phase-2 workbook (deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Excel.xlsx) from the live BI serving layer (Postgres
 bi_inv.*), ops.query_log and the DuckDB inventory mart, after the base load + 2 refreshes. Scores, shares, deltas
 and suggested order quantities are Excel FORMULAS over the exported rows, so every number can be audited.
 
@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from pipeline import config  # noqa: E402
 from pipeline.db import duck  # noqa: E402
 
-OUT = ROOT / "deliverables" / "Milestone.3.IER.Excel.xlsx"
+OUT = ROOT / "deliverables" / "02_Phase2_IER_Inventory_Expiry_Replenishment" / "Milestone.3.IER.Excel.xlsx"
 PG = psycopg2.connect(config.PG_DSN, options="-c timezone=UTC")
 F = "Arial"
 HDR, KPI_FILL = PatternFill("solid", fgColor="1F3A5F"), PatternFill("solid", fgColor="F3F2EE")

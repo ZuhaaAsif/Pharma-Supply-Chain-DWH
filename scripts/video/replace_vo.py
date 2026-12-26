@@ -17,7 +17,7 @@ What happens
   * leading/trailing silence is trimmed and loudness is evened out, so sections recorded on different days match
   * a section with no recording yet keeps the computer voice (handy for doing it a few sections at a time)
   * re-record one section? just replace that file and run again
-  * output: deliverables/Milestone.2.SDI.BI.Video.mp4 (warns if over 5 minutes)
+  * output: deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Video.mp4 (warns if over 5 minutes)
 """
 from __future__ import annotations
 

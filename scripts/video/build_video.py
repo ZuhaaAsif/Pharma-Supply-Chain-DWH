@@ -1,4 +1,4 @@
-"""Renders deliverables/Milestone.1.SDI.DWH.Video.mp4 (1920x1080, 30 fps): slides + burnt-in captions + narration."""
+"""Renders deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Video.mp4 (1920x1080, 30 fps): slides + burnt-in captions + narration."""
 from __future__ import annotations
 
 import json
@@ -255,7 +255,7 @@ def render():
                     str(WORK / "video_only.mp4")], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(WORK / "audio.txt"),
                     str(WORK / "narration.wav")], check=True)
-    out = ROOT / "deliverables" / "Milestone.1.SDI.DWH.Video.mp4"
+    out = ROOT / "deliverables" / "01_Phase1_SDI_Sales_Demand/Milestone1_DWH" / "Milestone.1.SDI.DWH.Video.mp4"
     tmp = out.with_name("video.tmp.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(WORK / "video_only.mp4"), "-i", str(WORK / "narration.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", str(tmp)], check=True)

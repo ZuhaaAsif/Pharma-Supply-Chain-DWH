@@ -32,9 +32,22 @@ directly. `trc_traceability_pipeline` (started when both the inventory mart and 
 in-transit vehicles), carrier OTIF & freight cost efficiency, end-to-end traceability. Refreshed twice
 (base = history through Dec 2026 → refresh 1 = 2027Q1 → refresh 2 = 2027Q2) with one manual trigger per refresh.
 
+## 🗂️ Where to find everything
+
+All reports, Excel workbooks and demo videos are in [`deliverables/`](deliverables/), one numbered folder per
+phase/milestone. **Index with direct links: [`deliverables/README.md`](deliverables/README.md).**
+
+| Folder | Contents |
+|---|---|
+| [`deliverables/00_Oversampling_Report/`](deliverables/00_Oversampling_Report/) | Oversampling report (data generation method + statistics) |
+| [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/) | Milestone.1.SDI.DWH: Report, Excel, Video |
+| [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/) | Milestone.2.SDI.BI: Report, Excel, Video |
+| [`deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/`](deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/) | Milestone.3.IER: Report, Excel, Video |
+| [`deliverables/03_Phase3_TRC_Traceability_ColdChain/`](deliverables/03_Phase3_TRC_Traceability_ColdChain/) | Milestone.4.TRC: Report, Excel, Video |
+
 ## 📄 Oversampling report (data generation methodology + statistics)
 
-[`deliverables/Oversampling.Data.Generation.Report.pdf`](deliverables/Oversampling.Data.Generation.Report.pdf) (2 pages) ·
+[`deliverables/00_Oversampling_Report/Oversampling.Data.Generation.Report.pdf`](deliverables/00_Oversampling_Report/Oversampling.Data.Generation.Report.pdf) (2 pages) ·
 source: [`docs/report_latex_oversampling/`](docs/report_latex_oversampling/) · tables regenerated from every
 `data/oversampled/refresh_*/generation_stats.json` by `python scripts/build_oversampling_report_numbers.py`.
 
@@ -42,9 +55,9 @@ source: [`docs/report_latex_oversampling/`](docs/report_latex_oversampling/) · 
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, 5 pages, LaTeX) | [`deliverables/Milestone.4.TRC.Report.pdf`](deliverables/Milestone.4.TRC.Report.pdf) · source: [`docs/report_latex_trc/`](docs/report_latex_trc/) (numbers: `scripts/build_trc_report_numbers.py`, figures: `scripts/build_trc_report_figures.py`) |
-| Excel workbook | [`deliverables/Milestone.4.TRC.Excel.xlsx`](deliverables/Milestone.4.TRC.Excel.xlsx) · generator: [`scripts/build_trc_excel.py`](scripts/build_trc_excel.py) |
-| Demo video (≤5 min) | [`deliverables/Milestone.4.TRC.Video.mp4`](deliverables/Milestone.4.TRC.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P3.md`](docs/VIDEO_SCRIPT_P3.md) · `python scripts/video/build_video_m2.py --phase3` (own voice: `recordings/p3/1.m4a … 14.m4a`) |
+| Project report (PDF, 5 pages, LaTeX) | [`deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Report.pdf`](deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Report.pdf) · source: [`docs/report_latex_trc/`](docs/report_latex_trc/) (numbers: `scripts/build_trc_report_numbers.py`, figures: `scripts/build_trc_report_figures.py`) |
+| Excel workbook | [`deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Excel.xlsx`](deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Excel.xlsx) · generator: [`scripts/build_trc_excel.py`](scripts/build_trc_excel.py) |
+| Demo video (≤5 min) | [`deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Video.mp4`](deliverables/03_Phase3_TRC_Traceability_ColdChain/Milestone.4.TRC.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P3.md`](docs/VIDEO_SCRIPT_P3.md) · `python scripts/video/build_video_m2.py --phase3` (own voice: `recordings/p3/1.m4a … 14.m4a`) |
 | Speed layer + mart code | `pipeline/traceability/` (`stream.py`, `transform.py`, `catalog.py`, `publish.py`), `sql/06_trc_live_postgres.sql`, `sql/07_traceability_mart_ddl.sql`, `sql/08_bi_traceability_postgres.sql` |
 | DAGs | `dags/trc_telemetry_microbatch_dag.py` (every 2 min), `dags/trc_traceability_pipeline_dag.py`, `dags/trc_bi_refresh_dag.py` (+ refresh ids 5/6 and IoT generator v2 in `sdi_oversampling`) |
 | Dashboards | `grafana/trc_dashboards/` (generator `scripts/build_grafana_trc_dashboards.py`) — Grafana folder *TRC Business Intelligence*; Phase-3 panels added to the DE streaming / storage / query dashboards |
@@ -68,9 +81,9 @@ are captured after each stage. Then `python scripts/build_trc_report_numbers.py`
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, LaTeX) | [`deliverables/Milestone.3.IER.Report.pdf`](deliverables/Milestone.3.IER.Report.pdf) · source: [`docs/report_latex_ier/`](docs/report_latex_ier/) |
-| Excel workbook | [`deliverables/Milestone.3.IER.Excel.xlsx`](deliverables/Milestone.3.IER.Excel.xlsx) · generator: [`scripts/build_ier_excel.py`](scripts/build_ier_excel.py) |
-| Demo video (≤5 min, mart + dashboards refreshed twice) | [`deliverables/Milestone.3.IER.Video.mp4`](deliverables/Milestone.3.IER.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P2.md`](docs/VIDEO_SCRIPT_P2.md) |
+| Project report (PDF, LaTeX) | [`deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Report.pdf`](deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Report.pdf) · source: [`docs/report_latex_ier/`](docs/report_latex_ier/) |
+| Excel workbook | [`deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Excel.xlsx`](deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Excel.xlsx) · generator: [`scripts/build_ier_excel.py`](scripts/build_ier_excel.py) |
+| Demo video (≤5 min, mart + dashboards refreshed twice) | [`deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Video.mp4`](deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/Milestone.3.IER.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P2.md`](docs/VIDEO_SCRIPT_P2.md) |
 | Mart code | `pipeline/inventory/` (`transform.py`, `catalog.py`, `publish.py`), `sql/04_inventory_mart_ddl.sql`, `sql/05_bi_inventory_postgres.sql` |
 | DAGs | `dags/ier_inventory_pipeline_dag.py`, `dags/ier_bi_refresh_dag.py` (+ refresh ids 3/4 in `sdi_oversampling`) |
 | Dashboards | `grafana/ier_dashboards/` (generator `scripts/build_grafana_ier_dashboards.py`) — Grafana folder *IER Business Intelligence* |
@@ -97,9 +110,9 @@ Repository: https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, ≤5 pages, LaTeX) | [`deliverables/Milestone.2.SDI.BI.Report.pdf`](deliverables/Milestone.2.SDI.BI.Report.pdf) · source: [`docs/report_latex_bi/`](docs/report_latex_bi/) |
-| Excel workbook | [`deliverables/Milestone.2.SDI.BI.Excel.xlsx`](deliverables/Milestone.2.SDI.BI.Excel.xlsx) |
-| Demo video (≤5 min, DWH + dashboards refreshed twice) | [`deliverables/Milestone.2.SDI.BI.Video.mp4`](deliverables/Milestone.2.SDI.BI.Video.mp4) · script: [`docs/VIDEO_SCRIPT_M2.md`](docs/VIDEO_SCRIPT_M2.md) |
+| Project report (PDF, ≤5 pages, LaTeX) | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Report.pdf`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Report.pdf) · source: [`docs/report_latex_bi/`](docs/report_latex_bi/) |
+| Excel workbook | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Excel.xlsx`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Excel.xlsx) |
+| Demo video (≤5 min, DWH + dashboards refreshed twice) | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Video.mp4`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Video.mp4) · script: [`docs/VIDEO_SCRIPT_M2.md`](docs/VIDEO_SCRIPT_M2.md) |
 | BI code | `dags/sdi_bi_refresh_dag.py`, `pipeline/bi/publish.py`, `sql/03_bi_postgres.sql`, `grafana/bi_dashboards/`, `scripts/build_grafana_bi_dashboards.py` |
 | Refresh evidence | dashboard screenshots after each refresh: [`docs/dashboards/m2/`](docs/dashboards/m2/) (`base/`, `r1/`, `r2/`) · run logs: [`docs/evidence/m2/`](docs/evidence/m2/) |
 
@@ -107,9 +120,9 @@ Repository: https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, ≤5 pages) | [`deliverables/Milestone.1.SDI.DWH.Report.pdf`](deliverables/Milestone.1.SDI.DWH.Report.pdf) · generator: [`scripts/build_report.py`](scripts/build_report.py) |
-| Excel workbook | [`deliverables/Milestone.1.SDI.DWH.Excel.xlsx`](deliverables/Milestone.1.SDI.DWH.Excel.xlsx) |
-| Demo video (≤5 min) | [`deliverables/Milestone.1.SDI.DWH.Video.mp4`](deliverables/Milestone.1.SDI.DWH.Video.mp4) |
+| Project report (PDF, ≤5 pages) | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Report.pdf`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Report.pdf) · generator: [`scripts/build_report.py`](scripts/build_report.py) |
+| Excel workbook | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Excel.xlsx`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Excel.xlsx) |
+| Demo video (≤5 min) | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Video.mp4`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Video.mp4) |
 | All code (Airflow DAGs, pipeline package, SQL, Grafana) | `dags/`, `pipeline/`, `sql/`, `grafana/`, `scripts/` |
 | Oversampled data + data dictionary | [`data/oversampled/`](data/oversampled/) · [`DATA_DICTIONARY.md`](data/oversampled/DATA_DICTIONARY.md) |
 
@@ -147,7 +160,7 @@ docker compose up -d --build              # first build takes a few minutes
 ```bash
 pip install -r requirements.txt playwright openpyxl   # host side: screenshots use your installed Chrome
 python scripts/run_demo_m2.py
-python scripts/build_bi_excel.py                      # -> deliverables/Milestone.2.SDI.BI.Excel.xlsx
+python scripts/build_bi_excel.py                      # -> deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Excel.xlsx
 ```
 
 Then, in this order (the demo in the video):

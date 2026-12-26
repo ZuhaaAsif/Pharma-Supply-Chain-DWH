@@ -8,12 +8,12 @@ Group members:
 1. Zuhaa Asif     - 29169
 2. Kashaf Saleem  - 29175
 
-Deliverables (deliverables/):
-- Oversampling.Data.Generation.Report.pdf          data generation methodology + statistics (all refreshes)
-- Milestone.1.SDI.DWH.{Report.pdf,Excel.xlsx,Video.mp4}   Phase 1 M1 - SDI mart up to the query layer
-- Milestone.2.SDI.BI.{Report.pdf,Excel.xlsx,Video.mp4}    Phase 1 M2 - SDI BI layer, refreshed twice
-- Milestone.3.IER.{Report.pdf,Excel.xlsx,Video.mp4}       Phase 2 - Inventory, Expiry & Replenishment mart
-- Milestone.4.TRC.{Report.pdf,Excel.xlsx,Video.mp4}       Phase 3 - Traceability & Cold-Chain mart
+Deliverables (deliverables/ - index with links: deliverables/README.md):
+- 00_Oversampling_Report/                         Oversampling.Data.Generation.Report.pdf
+- 01_Phase1_SDI_Sales_Demand/Milestone1_DWH/      Milestone.1.SDI.DWH.{Report.pdf,Excel.xlsx,Video.mp4}
+- 01_Phase1_SDI_Sales_Demand/Milestone2_BI/       Milestone.2.SDI.BI.{Report.pdf,Excel.xlsx,Video.mp4}
+- 02_Phase2_IER_Inventory_Expiry_Replenishment/   Milestone.3.IER.{Report.pdf,Excel.xlsx,Video.mp4}
+- 03_Phase3_TRC_Traceability_ColdChain/           Milestone.4.TRC.{Report.pdf,Excel.xlsx,Video.mp4}
 
 Code: dags/, pipeline/, sql/, grafana/, scripts/   (Airflow DAGs, ingestion API, DWH, dashboards)
 Data: data/oversampled/ (generated refreshes) + DATA_DICTIONARY.md / DATA_DICTIONARY_REFRESHES_3-6.md

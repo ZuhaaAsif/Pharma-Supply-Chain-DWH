@@ -1,4 +1,4 @@
-"""Builds deliverables/Milestone.1.SDI.DWH.Report.pdf (A4, max 5 pages) with reportlab."""
+"""Builds deliverables/01_Phase1_SDI_Sales_Demand/Milestone1_DWH/Milestone.1.SDI.DWH.Report.pdf (A4, max 5 pages) with reportlab."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,7 +11,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import (Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "deliverables" / "Milestone.1.SDI.DWH.Report.pdf"
+OUT = ROOT / "deliverables" / "01_Phase1_SDI_Sales_Demand/Milestone1_DWH" / "Milestone.1.SDI.DWH.Report.pdf"
 NAVY, INK2, GRID, SOFT = colors.HexColor("#1F3A5F"), colors.HexColor("#52514e"), colors.HexColor("#d9d7cf"), colors.HexColor("#f3f2ee")
 
 body = ParagraphStyle("b", fontName="Helvetica", fontSize=11, leading=13.6, spaceAfter=4, alignment=TA_LEFT)
