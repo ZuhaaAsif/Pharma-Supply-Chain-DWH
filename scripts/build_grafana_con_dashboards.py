@@ -67,12 +67,15 @@ table, [role="table"] {{ font-family:'Pixelify Sans', monospace !important; }}
   image-rendering:pixelated; }}
 .px-hero::after {{ content:''; position:absolute; inset:0;
   background:repeating-linear-gradient(0deg, #0000 0 3px, #0b1f2633 3px 4px); pointer-events:none; }}
-.px-copy {{ position:absolute; left:3.5%; top:12%; z-index:2; }}
-.px-kicker {{ font-family:'Silkscreen', monospace; color:{CORAL}; font-size:14px; letter-spacing:.25em;
-  text-shadow:2px 2px 0 {ABYSS}; }}
-.px-title {{ font-family:'Silkscreen', monospace; color:{CREAM}; font-size:62px; line-height:.95; margin:10px 0 12px;
-  text-shadow:4px 4px 0 {ABYSS}, 8px 8px 0 #0b1f2680; letter-spacing:.02em; }}
-.px-sub {{ font-family:'VT323', monospace; color:{AQUA_T}; font-size:26px; text-shadow:2px 2px 0 {ABYSS}; }}
+.px-shade {{ position:absolute; inset:0; z-index:1; pointer-events:none;   /* hard pixel steps, no smooth fade */
+  background:linear-gradient(90deg, {ABYSS}d9 0 40%, {ABYSS}a6 40% 46%, {ABYSS}73 46% 51%, {ABYSS}40 51% 55%, #0000 55%); }}
+.px-copy {{ position:absolute; left:2.5%; top:50%; transform:translateY(-50%); z-index:2; padding:18px 26px 20px;
+  background:{ABYSS}f2; border:3px solid {AQUA}; box-shadow:6px 6px 0 0 #000000b0, inset 0 0 0 3px {DEEP}; }}
+.px-copy.watch, .px-copy.alert {{ border-color:{CORAL}; }}
+.px-kicker {{ font-family:'Silkscreen', monospace; color:{CORAL}; font-size:13px; letter-spacing:.22em; }}
+.px-title {{ font-family:'Silkscreen', monospace; color:{CREAM}; font-size:54px; line-height:1; margin:10px 0 12px;
+  text-shadow:4px 4px 0 {TEAL}; letter-spacing:.02em; }}
+.px-sub {{ font-family:'VT323', monospace; color:{AQUA_T}; font-size:26px; line-height:1.1; }}
 .px-chip {{ display:inline-block; margin-top:14px; padding:4px 10px; font-family:'Silkscreen', monospace;
   font-size:12px; color:{ABYSS}; background:{AQUA}; box-shadow:3px 3px 0 {ABYSS}; letter-spacing:.12em; }}
 .px-chip.watch {{ background:{CORAL_T}; }} .px-chip.alert {{ background:{CORAL}; }}
@@ -81,10 +84,11 @@ table, [role="table"] {{ font-family:'Pixelify Sans', monospace !important; }}
 """
 
 
-def hero(kicker: str, title: str, sub: str, banner: str, chip: str) -> str:
+def hero(kicker: str, title: str, sub: str, banner: str, chip: str, mood: str = "") -> str:
     return (f"<style>{' '.join(CSS.split())}</style>"
             f"<div class='px-wrap'><div class='px-hero' style=\"background-image:url('{IMG}/{banner}.png')\"></div>"
-            f"<div class='px-copy'><div class='px-kicker'>{kicker}</div><div class='px-title'>{title}</div>"
+            f"<div class='px-shade'></div>"
+            f"<div class='px-copy {mood}'><div class='px-kicker'>{kicker}</div><div class='px-title'>{title}</div>"
             f"<div class='px-sub'>{sub}</div>{chip}</div></div>")
 
 
@@ -208,7 +212,7 @@ b = ConBoard("con-360-inventory", "CON · 1 · 360° Inventory Intelligence",
              tags=("con", "phase-4", "business-intelligence-constellation"))
 b.text(hero("PHASE 4 · ENTERPRISE FACT CONSTELLATION", "INVENTORY<br>INTELLIGENCE 360°",
             "sales × hospital demand × stock × expiry × cold chain  →  one plan",
-            "hero_${mood}", "<div class='px-chip ${mood}'>NETWORK MOOD · ${mood}</div>"), h=11)
+            "hero_${mood}", "<div class='px-chip ${mood}'>NETWORK MOOD · ${mood}</div>", mood="${mood}"), h=11)
 b.add("stat", "Plan", f"""SELECT CASE WHEN plan_no = 0 THEN 'BASE' ELSE 'REFRESH ' || plan_no END AS "Plan"
       FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(CORAL), options=STAT_TXT,
       desc="Constellation plan currently published (0 = base through 2027Q2, 1 = 2027Q3, 2 = 2027Q4).")
