@@ -53,7 +53,7 @@ section[class*="panel-container"]:has(.px-wrap) {{ border:2px solid {TEAL} !impo
   box-shadow:5px 5px 0 0 #000000a0 !important; }}
 .react-grid-item h2, .react-grid-item [class*="title"] h2 {{
   font-family:'Pixelify Sans', monospace !important; font-weight:600 !important; letter-spacing:.04em;
-  text-transform:uppercase; color:{AQUA} !important; font-size:28px !important; line-height:1.2 !important; }}
+  text-transform:uppercase; color:{AQUA} !important; font-size:24px !important; line-height:1.2 !important; }}
 [data-testid="header-container"] {{ min-height:46px !important; height:auto !important; }}
 [class*="dashboard-row"] , [data-testid*="dashboard-row-title"], [class*="row-title"] {{
   font-family:'Silkscreen', monospace !important; color:{CORAL} !important; text-transform:uppercase;
@@ -73,7 +73,8 @@ table, [role="table"] {{ font-family:'Pixelify Sans', monospace !important; }}
   background:repeating-linear-gradient(0deg, #0000 0 3px, #0b1f2633 3px 4px); pointer-events:none; }}
 .px-shade {{ position:absolute; inset:0; z-index:1; pointer-events:none;   /* hard pixel steps, no smooth fade */
   background:linear-gradient(90deg, {ABYSS}d9 0 40%, {ABYSS}a6 40% 46%, {ABYSS}73 46% 51%, {ABYSS}40 51% 55%, #0000 55%); }}
-.px-copy {{ position:absolute; left:2.5%; top:50%; transform:translateY(-50%); z-index:2; padding:18px 26px 20px;
+.px-copy, .px-copy > div {{ display:block !important; }} .px-copy > .px-chip {{ display:inline-block !important; }}
+.px-copy {{ width:max-content; max-width:60%; position:absolute; left:2.5%; top:50%; transform:translateY(-50%); z-index:2; padding:18px 26px 20px;
   background:{ABYSS}f2; border:3px solid {AQUA}; box-shadow:6px 6px 0 0 #000000b0, inset 0 0 0 3px {DEEP}; }}
 .px-copy.watch, .px-copy.alert {{ border-color:{CORAL}; }}
 .px-kicker {{ font-family:'Silkscreen', monospace; color:{CORAL}; font-size:16px; letter-spacing:.2em; }}
@@ -219,10 +220,10 @@ b.text(hero("PHASE 4 · ENTERPRISE FACT CONSTELLATION", "INVENTORY<br>INTELLIGEN
             "sales × hospital demand × stock × expiry × cold chain  →  one plan",
             "hero_${mood}", "<div class='px-chip ${mood}'>NETWORK MOOD · ${mood}</div>", mood="${mood}"), h=11)
 b.add("stat", "Plan", f"""SELECT CASE WHEN plan_no = 0 THEN 'BASE' ELSE 'REFRESH ' || plan_no END AS "Plan"
-      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(CORAL), options=STAT_TXT,
+      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=6, h=4, field_cfg=fixed(CORAL), options=STAT_TXT,
       desc="Constellation plan currently published (0 = base through 2027Q2, 1 = 2027Q3, 2 = 2027Q4).")
 b.add("stat", "Stock as of", """SELECT to_char(plan_date, 'DD Mon YYYY') AS "As of" FROM bi_con.refresh_log
-      ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(AQUA), options=STAT_TXT)
+      ORDER BY plan_no DESC LIMIT 1""", w=6, h=4, field_cfg=fixed(AQUA), options=STAT_TXT)
 for title, expr, unit, col, d in [
         ("Order value", "sum(order_value_usd)", "currencyUSD", AQUA, "Expedite + Order now lines, at unit cost."),
         ("Expedite lines", "count(*) FILTER (WHERE action = 'Expedite')", "short", CORAL,
@@ -234,10 +235,10 @@ for title, expr, unit, col, d in [
         ("Healthy lines", "100.0 * count(*) FILTER (WHERE action = 'OK') / nullif(count(*), 0)", "percent", AQUA_T,
          "Share of warehouse x medicine lines inside policy.")]:
     b.add("stat", title, f"""SELECT {expr} AS "{title}" FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH}""",
-          w=3, h=4, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
+          w=6, h=4, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
 
 b.row("▚ Enterprise pulse · monthly constellation KPIs (bi_con.kpi_monthly)")
-b.add("timeseries", "Inventory turns & days of inventory", """SELECT month_start::timestamptz AS time,
+b.add("timeseries", "Turns & days of inventory", """SELECT month_start::timestamptz AS time,
       inventory_turns_annualised AS "Turns (annualised)", days_of_inventory AS "Days of inventory"
       FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1""", w=8, h=9, fmt="time_series",
       field_cfg={**ts(colors={"Turns (annualised)": CORAL, "Days of inventory": AQUA}, decimals=1),
@@ -245,22 +246,22 @@ b.add("timeseries", "Inventory turns & days of inventory", """SELECT month_start
                      {"matcher": {"id": "byName", "options": "Days of inventory"},
                       "properties": [{"id": "custom.axisPlacement", "value": "right"}]}]}, options=TSO,
       desc="Turns = 12 x outbound value / average stock value. The two move in opposite directions.")
-b.add("timeseries", "Service: hospital fill rate vs stock-out rate", """SELECT month_start::timestamptz AS time,
+b.add("timeseries", "Fill rate vs stock-outs", """SELECT month_start::timestamptz AS time,
       hospital_fill_rate_pct AS "Hospital fill rate %", stockout_rate_pct AS "Stock-out rate %",
       inbound_otif_pct AS "Inbound OTIF %" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1""",
       w=8, h=9, fmt="time_series", field_cfg=ts("percent", fill=0, decimals=1, colors={
           "Hospital fill rate %": AQUA, "Stock-out rate %": CORAL, "Inbound OTIF %": AQUA_T}), options=TSO)
-b.add("timeseries", "Value at risk: waste, expiring-90d, cold-chain exposure", """SELECT month_start::timestamptz AS time,
+b.add("timeseries", "Value at risk", """SELECT month_start::timestamptz AS time,
       waste_value_usd AS "Expired + damaged", exp_90_value_usd AS "Expiring within 90 d",
       cold_chain_value_exposed_usd AS "Cold-chain exposed" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start)
       ORDER BY 1""", w=8, h=9, fmt="time_series", field_cfg=ts("currencyUSD", fill=25, colors={
           "Expired + damaged": CORAL, "Expiring within 90 d": CORAL_T, "Cold-chain exposed": AQUA}), options=TSO)
-b.add("timeseries", "Sales & gross margin (SDI) against average stock value (IER)", """SELECT month_start::timestamptz AS time,
+b.add("timeseries", "Sales & margin vs stock value", """SELECT month_start::timestamptz AS time,
       net_sales_usd AS "Net sales", gross_margin_usd AS "Gross margin", avg_stock_value_usd AS "Avg stock value"
       FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1""", w=16, h=8, fmt="time_series",
       field_cfg=ts("currencyUSD", fill=12, interp="smooth", colors={"Net sales": AQUA, "Gross margin": AQUA_T,
                                                                      "Avg stock value": CORAL}), options=TSO)
-b.add("timeseries", "Cold-chain excursions & reject-candidate shipments (TRC)", """SELECT month_start::timestamptz AS time,
+b.add("timeseries", "Excursions & rejects (TRC)", """SELECT month_start::timestamptz AS time,
       excursions AS "Excursions", shipments_reject_candidate AS "Reject-candidate shipments" FROM bi_con.kpi_monthly
       WHERE $__timeFilter(month_start) ORDER BY 1""", w=8, h=8, fmt="time_series",
       field_cfg=ts("short", draw="bars", fill=80, colors={"Excursions": CORAL, "Reject-candidate shipments": AQUA}),
@@ -270,7 +271,7 @@ b.row("▚ Action board · newest replenishment plan (ROP / safety stock / FEFO 
 b.add("barchart", "Lines by action", f"""SELECT action AS "Action", count(*) AS "Lines" FROM bi_con.replenishment_plan
       WHERE plan_no = {LATEST} AND {WH} GROUP BY action, priority ORDER BY priority, action""", w=6, h=10,
       field_cfg=bar("short", color=CORAL), options={**BARH, "legend": {"showLegend": False}})
-b.add("table", "Priority queue (priority 1-3)", f"""SELECT priority AS "P", action AS "Action", warehouse_id AS "WH",
+b.add("table", "Priority queue (P1-P3)", f"""SELECT priority AS "P", action AS "Action", warehouse_id AS "WH",
       generic_name AS "Medicine", abc_class AS "ABC", round(days_of_cover::numeric, 1) AS "Cover d",
       round(reorder_point_packs) AS "ROP", inventory_position_packs AS "Position", order_packs AS "Order",
       transfer_packs AS "Transfer", transfer_from_warehouse AS "From", round(margin_at_risk_usd) AS "Margin at risk",
@@ -285,7 +286,7 @@ b.add("barchart", "Action mix per warehouse", f"""SELECT warehouse_id AS "Wareho
       {', '.join(f'''count(*) FILTER (WHERE action = '{a}') AS "{a}"''' for a in ACTION_COLORS)}
       FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH} GROUP BY 1 ORDER BY 1""", w=12, h=9,
       field_cfg=bar("short", colors=ACTION_COLORS), options={**BARV, "stacking": "normal"})
-b.add("barchart", "ABC class: safety stock vs inventory position (packs)", f"""SELECT abc_class || ' · ' ||
+b.add("barchart", "ABC: safety stock vs position", f"""SELECT abc_class || ' · ' ||
       round(avg(service_level_pct)) || '%' AS "Class", round(sum(safety_stock_packs)) AS "Safety stock",
       round(sum(reorder_point_packs)) AS "Reorder point", sum(inventory_position_packs) AS "Inventory position"
       FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH} GROUP BY abc_class ORDER BY abc_class""",
@@ -294,12 +295,12 @@ b.add("barchart", "ABC class: safety stock vs inventory position (packs)", f"""S
       desc="SS = z * sqrt(LT * sd_d^2 + d^2 * sd_LT^2), z from the ABC service level (A 98%, B 95%, C 90%).")
 
 b.row("▚ Supply vs demand · weekly position snapshot (bi_con.position_weekly)")
-b.add("timeseries", "Weekly outbound vs receipts vs demand (packs)", f"""SELECT week_start::timestamptz AS time,
+b.add("timeseries", "Outbound vs receipts vs demand", f"""SELECT week_start::timestamptz AS time,
       sum(outbound_packs) AS "Outbound", sum(receipts_packs) AS "Receipts", sum(demand_packs) AS "Retail + hospital demand"
       FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND {WH} GROUP BY 1 ORDER BY 1""", w=16, h=9,
       fmt="time_series", field_cfg=ts("short", fill=10, colors={"Outbound": CORAL, "Receipts": AQUA,
                                                                  "Retail + hospital demand": CREAM}), options=TSO)
-b.add("barchart", "Days of cover by warehouse (newest week)", f"""SELECT warehouse_id || ' ' || max(warehouse_name) AS "Warehouse",
+b.add("barchart", "Days of cover by warehouse", f"""SELECT warehouse_id || ' ' || max(warehouse_name) AS "Warehouse",
       round((sum(eow_available_packs)::numeric / nullif(sum(outbound_packs), 0)) * 7, 1) AS "Days of cover"
       FROM bi_con.position_weekly WHERE week_start = (SELECT max(week_start) FROM bi_con.position_weekly) AND {WH}
       GROUP BY warehouse_id ORDER BY 1""", w=8, h=9, options={**BARH, "legend": {"showLegend": False}},
@@ -308,7 +309,7 @@ b.add("barchart", "Days of cover by warehouse (newest week)", f"""SELECT warehou
                                                                            {"color": CORAL_T, "value": 21},
                                                                            {"color": AQUA, "value": 45}]},
                               "custom": {"fillOpacity": 85, "lineWidth": 0}}, "overrides": []})
-b.add("timeseries", "Availability % and stock-out days", f"""SELECT week_start::timestamptz AS time,
+b.add("timeseries", "Availability & stock-out days", f"""SELECT week_start::timestamptz AS time,
       avg(availability_pct) AS "Availability %", sum(stockout_days) AS "Stock-out days"
       FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND {WH} GROUP BY 1 ORDER BY 1""", w=12, h=8,
       fmt="time_series", field_cfg={**ts(fill=0, colors={"Availability %": AQUA, "Stock-out days": CORAL}),
@@ -318,7 +319,7 @@ b.add("timeseries", "Availability % and stock-out days", f"""SELECT week_start::
                           {"id": "custom.fillOpacity", "value": 70}]},
           {"matcher": {"id": "byName", "options": "Availability %"}, "properties": [{"id": "unit", "value": "percent"}]}]},
       options=TSO)
-b.add("barchart", "Demand signal: SDI trend indices behind the plan", f"""SELECT warehouse_id AS "Warehouse",
+b.add("barchart", "Demand signal (SDI trends)", f"""SELECT warehouse_id AS "Warehouse",
       round(avg(sales_trend_index)::numeric, 3) AS "Retail sales trend", round(avg(hospital_trend_index)::numeric, 3)
       AS "Hospital trend", round(avg(demand_signal_index)::numeric, 3) AS "Blended signal"
       FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH} GROUP BY 1 ORDER BY 1""", w=12, h=8,
@@ -326,11 +327,11 @@ b.add("barchart", "Demand signal: SDI trend indices behind the plan", f"""SELECT
       options=BARV, desc="Demand per day = IER outbound (8 weeks) x blended SDI signal, clipped to 0.8-1.3.")
 
 b.row("▚ Expiry & cold chain · FEFO waste forecast and excursion exposure")
-b.add("barchart", "Forecast expiry waste by warehouse (USD)", f"""SELECT warehouse_id AS "Warehouse",
+b.add("barchart", "Forecast expiry waste", f"""SELECT warehouse_id AS "Warehouse",
       round(sum(forecast_waste_value_usd)) AS "Forecast waste", round(sum(margin_at_risk_usd)) AS "Margin at risk"
       FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH} GROUP BY 1 ORDER BY 1""", w=8, h=9,
       field_cfg=bar("currencyUSD", colors={"Forecast waste": CORAL, "Margin at risk": AQUA}), options=BARV)
-b.add("table", "Lots that will expire before they sell (FEFO sell-down)", f"""SELECT warehouse_id AS "WH",
+b.add("table", "Lots expiring before they sell", f"""SELECT warehouse_id AS "WH",
       generic_name AS "Medicine", warehouse_lot_id AS "Lot", expiry_date AS "Expires", days_to_expiry AS "Days",
       available_packs AS "On hand", sellable_before_expiry AS "Sellable", forecast_waste_packs AS "Waste packs",
       round(forecast_waste_value_usd) AS "Waste USD" FROM bi_con.lot_expiry_forecast
@@ -341,7 +342,7 @@ b.add("table", "Lots that will expire before they sell (FEFO sell-down)", f"""SE
               {"id": "unit", "value": "currencyUSD"}, {"id": "custom.cellOptions",
                                                       "value": {"type": "gauge", "mode": "basic", "valueDisplayMode": "text"}},
               {"id": "color", "value": {"mode": "fixed", "fixedColor": CORAL}}]}]})
-b.add("barchart", "Cold-chain value exposed by warehouse (last 13 weeks)", f"""SELECT warehouse_id AS "Warehouse",
+b.add("barchart", "Cold-chain exposure, 13 weeks", f"""SELECT warehouse_id AS "Warehouse",
       round(sum(value_exposed_usd)) AS "Value exposed", sum(excursions) AS "Excursions"
       FROM bi_con.position_weekly WHERE week_start > (SELECT max(week_start) FROM bi_con.position_weekly) - 91 AND {WH}
       GROUP BY 1 ORDER BY 1""", w=12, h=8, field_cfg={**bar("currencyUSD", colors={"Value exposed": CORAL, "Excursions": AQUA}),
@@ -349,7 +350,7 @@ b.add("barchart", "Cold-chain value exposed by warehouse (last 13 weeks)", f"""S
           {"matcher": {"id": "byName", "options": "Excursions"},
            "properties": [{"id": "unit", "value": "short"}, {"id": "custom.axisPlacement", "value": "right"}]}]},
       options=BARV, desc="In-transit excursions are attributed to the shipment's destination warehouse.")
-b.add("timeseries", "QA hold & rejected inbound (packs)", f"""SELECT week_start::timestamptz AS time,
+b.add("timeseries", "QA hold & rejected inbound", f"""SELECT week_start::timestamptz AS time,
       sum(packs_exposed) AS "Packs exposed", sum(rejected_inbound_packs) AS "Rejected inbound"
       FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND {WH} GROUP BY 1 ORDER BY 1""", w=12, h=8,
       fmt="time_series", field_cfg=ts("short", draw="bars", fill=75, colors={"Packs exposed": CORAL,
@@ -400,25 +401,25 @@ for title, sql, unit, col, desc in [
          AND $__timeFilter(recorded_at)""", "short", CORAL_S, ""),
         ("Retries", """SELECT count(*) AS "Retries" FROM ops.sla_event WHERE kind = 'TASK_RETRY'
          AND $__timeFilter(recorded_at)""", "short", CORAL_T, "3 retries, 20 s exponential back-off, capped at 5 min."),
-        ("Simulator events / s", """SELECT round(avg(events_per_s)::numeric, 1) AS "events/s" FROM ops.simulator_event
+        ("Sim events / s", """SELECT round(avg(events_per_s)::numeric, 1) AS "events/s" FROM ops.simulator_event
          WHERE $__timeFilter(recorded_at) AND upper(status) = 'OK'""", "short", AQUA, ""),
         ("Simulated rows", """SELECT sum(rows_committed) AS "Rows" FROM ops.simulator_event
          WHERE $__timeFilter(recorded_at)""", "short", AQUA_T, ""),
-        ("Constellation speed-up", """WITH m AS (SELECT query_name, variant, percentile_cont(0.5) WITHIN GROUP
+        ("Query speed-up", """WITH m AS (SELECT query_name, variant, percentile_cont(0.5) WITHIN GROUP
          (ORDER BY duration_ms) ms FROM ops.query_log WHERE query_name LIKE 'CA%' AND status = 'SUCCESS' GROUP BY 1, 2)
          SELECT round((sum(ms) FILTER (WHERE variant = 'baseline') / nullif(sum(ms) FILTER (WHERE variant = 'optimized'
          AND query_name IN (SELECT query_name FROM m WHERE variant = 'baseline')), 0))::numeric, 1) AS "x" FROM m""",
          "x", CORAL, "Median drill-across baseline time / median constellation-table time.")]:
-    d.add("stat", title, sql, w=3, h=4, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
+    d.add("stat", title, sql, w=6, h=4, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
           options=STAT, desc=desc)
 
 d.row("▚ Workflow · every DAG of the enterprise pipeline (ops.pipeline_run)")
-d.add("barchart", "Task runtime by DAG (median seconds)", """SELECT dag_id AS "DAG",
+d.add("barchart", "Task runtime by DAG", """SELECT dag_id AS "DAG",
       round(percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM finished_at - started_at))::numeric, 1)
       AS "Median s", round(max(extract(epoch FROM finished_at - started_at))::numeric, 1) AS "Max s"
       FROM ops.pipeline_run WHERE finished_at IS NOT NULL AND $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC""",
       w=10, h=10, field_cfg=bar("s", colors={"Median s": AQUA, "Max s": CORAL}), options=BARH)
-d.add("timeseries", "Tasks finished per hour, by status", """SELECT date_trunc('hour', started_at) AS time,
+d.add("timeseries", "Tasks per hour", """SELECT date_trunc('hour', started_at) AS time,
       count(*) FILTER (WHERE lower(status) IN ('success','ok')) AS "Succeeded",
       count(*) FILTER (WHERE lower(status) NOT IN ('success','ok')) AS "Other / failed"
       FROM ops.pipeline_run WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 1""", w=14, h=10, fmt="time_series",
@@ -443,7 +444,7 @@ d.add("table", "SLA event log", """SELECT recorded_at AS "When", kind AS "Kind",
       left(details::text, 140) AS "Details" FROM ops.sla_event WHERE $__timeFilter(recorded_at)
       ORDER BY recorded_at DESC LIMIT 80""", w=14, h=10, options=TABLE,
       field_cfg={"defaults": {}, "overrides": [cells_by_value("Kind", KIND_COLORS)]})
-d.add("bargauge", "Run time vs deadline (latest run of each DAG)", """SELECT dag_id AS "DAG",
+d.add("bargauge", "Run time vs deadline budget", """SELECT dag_id AS "DAG",
       round(100 * actual_seconds / nullif(target_seconds, 0))::int AS "% of budget" FROM (
         SELECT DISTINCT ON (dag_id) dag_id, actual_seconds, target_seconds FROM ops.sla_event
         WHERE kind IN ('RUN_OK', 'DEADLINE_MISSED') AND target_seconds > 0 ORDER BY dag_id, recorded_at DESC) s
@@ -459,7 +460,7 @@ d.add("bargauge", "Run time vs deadline (latest run of each DAG)", """SELECT dag
       desc="Each DAG's elapsed time against its Deadline Alert budget (pipeline/orchestration/sla.py).")
 
 d.row("▚ Real-time simulator · 5 producer threads + clock (ops.simulator_event)")
-d.add("timeseries", "Throughput by domain (events / s)", """SELECT recorded_at AS time, domain, events_per_s
+d.add("timeseries", "Simulator throughput", """SELECT recorded_at AS time, domain, events_per_s
       FROM ops.simulator_event WHERE $__timeFilter(recorded_at) ORDER BY 1""", w=12, h=9, fmt="time_series",
       field_cfg=ts("short", fill=0, interp="linear", colors={"manufacturing": CORAL_T, "shipments": AQUA, "warehouse": CORAL,
                                                              "sales": AQUA_T, "iot": CREAM}), options=TSO,
@@ -477,13 +478,13 @@ d.add("barchart", "Rows committed per simulated week", """SELECT 'W' || lpad(tic
       desc="Latest simulator run: each tick is one week of the quarter, all producers released together by a barrier.")
 
 d.row("▚ Query layer & storage · multi-fact baseline vs constellation (ops.query_log, ops.storage_snapshot)")
-d.add("barchart", "Constellation catalog: median ms, drill-across vs constellation table", """SELECT query_name AS "Query",
+d.add("barchart", "Query speed: drill-across vs constellation", """SELECT query_name AS "Query",
       round(percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms) FILTER (WHERE variant = 'baseline')::numeric, 1)
       AS "Baseline (drill-across)", round(percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms)
       FILTER (WHERE variant = 'optimized')::numeric, 1) AS "Optimized (con.*)"
       FROM ops.query_log WHERE query_name LIKE 'CA%' AND status = 'SUCCESS' GROUP BY 1 ORDER BY 1""", w=12, h=9,
       field_cfg=bar("ms", colors={"Baseline (drill-across)": CORAL, "Optimized (con.*)": AQUA}), options=BARV)
-d.add("barchart", "Storage by store / layer (latest snapshot, MB)", """SELECT store || ' · ' || layer AS "Layer",
+d.add("barchart", "Storage by layer (MB)", """SELECT store || ' · ' || layer AS "Layer",
       round(sum(size_mb)::numeric, 1) AS "MB" FROM ops.storage_snapshot
       WHERE captured_at = (SELECT max(captured_at) FROM ops.storage_snapshot) GROUP BY 1 ORDER BY 2 DESC""", w=12, h=9,
       field_cfg=bar("decmbytes", color=AQUA, decimals=1), options={**BARH, "legend": {"showLegend": False}})
