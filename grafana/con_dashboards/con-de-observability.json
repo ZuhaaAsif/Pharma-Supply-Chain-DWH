@@ -431,7 +431,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT round(avg(events_per_s)::numeric, 1) AS \"events/s\" FROM ops.simulator_event WHERE $__timeFilter(recorded_at) AND status = 'ok'"
+     "rawSql": "SELECT round(avg(events_per_s)::numeric, 1) AS \"events/s\" FROM ops.simulator_event WHERE $__timeFilter(recorded_at) AND upper(status) = 'OK'"
     }
    ],
    "fieldConfig": {

@@ -401,7 +401,7 @@ for title, sql, unit, col, desc in [
         ("Retries", """SELECT count(*) AS "Retries" FROM ops.sla_event WHERE kind = 'TASK_RETRY'
          AND $__timeFilter(recorded_at)""", "short", CORAL_T, "3 retries, 20 s exponential back-off, capped at 5 min."),
         ("Simulator events / s", """SELECT round(avg(events_per_s)::numeric, 1) AS "events/s" FROM ops.simulator_event
-         WHERE $__timeFilter(recorded_at) AND status = 'ok'""", "short", AQUA, ""),
+         WHERE $__timeFilter(recorded_at) AND upper(status) = 'OK'""", "short", AQUA, ""),
         ("Simulated rows", """SELECT sum(rows_committed) AS "Rows" FROM ops.simulator_event
          WHERE $__timeFilter(recorded_at)""", "short", AQUA_T, ""),
         ("Constellation speed-up", """WITH m AS (SELECT query_name, variant, percentile_cont(0.5) WITHIN GROUP
