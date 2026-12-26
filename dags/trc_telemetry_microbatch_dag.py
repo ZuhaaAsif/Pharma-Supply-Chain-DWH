@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 from airflow.sdk import Param, dag, task, get_current_context
 from airflow.timetables.trigger import CronTriggerTimetable
 
-from sdi_common import DEFAULT_ARGS, TRC_LIVE_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, TRC_LIVE_ASSET, on_failure, record_task
 
 
 @dag(
@@ -32,6 +32,7 @@ from sdi_common import DEFAULT_ARGS, TRC_LIVE_ASSET, on_failure, record_task
     schedule=CronTriggerTimetable("*/2 * * * *", timezone="UTC"),
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    deadline=deadline_for("trc_telemetry_microbatch"),
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=15),
     default_args={**DEFAULT_ARGS, "retries": 1, "retry_delay": timedelta(seconds=15),

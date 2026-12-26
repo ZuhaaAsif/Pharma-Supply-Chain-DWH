@@ -21,7 +21,7 @@ from airflow.sdk import PokeReturnValue, dag, task, task_group, get_current_cont
 from airflow.timetables.assets import AssetOrTimeSchedule
 from airflow.timetables.trigger import CronTriggerTimetable
 
-from sdi_common import DEFAULT_ARGS, LANDING_ASSET, MART_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, LANDING_ASSET, MART_ASSET, on_failure, record_task
 
 
 def _latest_label(files: list[dict] | None) -> str:
@@ -35,6 +35,7 @@ def _latest_label(files: list[dict] | None) -> str:
     schedule=AssetOrTimeSchedule(timetable=CronTriggerTimetable("*/30 * * * *", timezone="UTC"), assets=[LANDING_ASSET]),
     start_date=datetime(2026, 11, 1),
     catchup=False,
+    deadline=deadline_for("sdi_batch_pipeline"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["sdi", "ingestion", "dwh", "milestone-1"],

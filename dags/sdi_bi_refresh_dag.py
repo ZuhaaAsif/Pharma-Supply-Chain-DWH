@@ -16,7 +16,7 @@ from datetime import datetime
 
 from airflow.sdk import dag, task, get_current_context
 
-from sdi_common import BI_ASSET, DEFAULT_ARGS, MART_ASSET, on_failure, record_task
+from sdi_common import deadline_for, BI_ASSET, DEFAULT_ARGS, MART_ASSET, on_failure, record_task
 
 
 @dag(
@@ -25,6 +25,7 @@ from sdi_common import BI_ASSET, DEFAULT_ARGS, MART_ASSET, on_failure, record_ta
     schedule=[MART_ASSET],
     start_date=datetime(2026, 11, 1),
     catchup=False,
+    deadline=deadline_for("sdi_bi_refresh"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["sdi", "bi", "milestone-2"],

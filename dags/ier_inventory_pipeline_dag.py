@@ -23,7 +23,7 @@ from airflow.sdk import dag, task, get_current_context
 from airflow.timetables.assets import AssetOrTimeSchedule
 from airflow.timetables.trigger import CronTriggerTimetable
 
-from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, MART_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, MART_ASSET, on_failure, record_task
 
 
 @dag(
@@ -32,6 +32,7 @@ from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, MART_ASSET, on
     schedule=AssetOrTimeSchedule(timetable=CronTriggerTimetable("0 2 * * *", timezone="UTC"), assets=[MART_ASSET]),
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    deadline=deadline_for("ier_inventory_pipeline"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["ier", "phase-2", "dwh", "inventory"],

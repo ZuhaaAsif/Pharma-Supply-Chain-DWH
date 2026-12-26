@@ -25,7 +25,7 @@ from airflow.sdk import PokeReturnValue, dag, task, get_current_context
 from airflow.timetables.assets import AssetOrTimeSchedule
 from airflow.timetables.trigger import CronTriggerTimetable
 
-from sdi_common import (DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, TRC_LIVE_ASSET, TRC_MART_ASSET, on_failure,
+from sdi_common import (deadline_for, DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, TRC_LIVE_ASSET, TRC_MART_ASSET, on_failure,
                         record_task)
 
 
@@ -36,6 +36,7 @@ from sdi_common import (DEFAULT_ARGS, DUCKDB_POOL, INV_MART_ASSET, TRC_LIVE_ASSE
                                  assets=(INV_MART_ASSET & TRC_LIVE_ASSET)),
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    deadline=deadline_for("trc_traceability_pipeline"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["trc", "phase-3", "dwh", "traceability", "cold-chain"],

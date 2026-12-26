@@ -25,13 +25,19 @@ INV_BI_ASSET = Asset("ier://bi_inv_serving_layer") # emitted after Postgres bi_i
 TRC_LIVE_ASSET = Asset("trc://telemetry_speed_layer")  # emitted when the micro-batches have caught up with staging
 TRC_MART_ASSET = Asset("trc://traceability_mart")      # emitted after the trc mart + its query layer are refreshed
 TRC_BI_ASSET = Asset("trc://bi_trc_serving_layer")     # emitted after Postgres bi_trc.* is republished
+# Phase 4 - Enterprise Fact Constellation
+CON_ASSET = Asset("con://fact_constellation")          # emitted after con.* is rebuilt + reconciled
+CON_BI_ASSET = Asset("con://bi_con_serving_layer")     # emitted after Postgres bi_con.* (360-degree dashboard) is published
 DUCKDB_POOL = "duckdb_mart"   # size-1 pool: DuckDB allows one writer process, so mart tasks are serialised
 
+from pipeline.orchestration.sla import RETRY_POLICY, deadline_for, on_retry  # noqa: E402,F401
+
+# Phase 4: one retry policy for every DAG (3 retries, exponential back-off 20 s -> 5 min cap) and every retry
+# logged to ops.sla_event; each DAG also declares an Airflow 3 deadline alert via deadline_for(dag_id)
 DEFAULT_ARGS = {
     "owner": "sdi-team",
-    "retries": 2,
-    "retry_delay": timedelta(seconds=30),
-    "retry_exponential_backoff": True,
+    **RETRY_POLICY,
+    "on_retry_callback": on_retry,
     "execution_timeout": timedelta(minutes=90),   # slow laptops: the 218 MB sales load alone took ~26 min
 }
 
