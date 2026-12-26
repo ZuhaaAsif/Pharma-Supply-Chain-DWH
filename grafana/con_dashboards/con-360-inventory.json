@@ -288,7 +288,7 @@
       "fixedColor": "#85CED1"
      },
      "unit": "currencyUSD",
-     "decimals": 0
+     "decimals": 1
     },
     "overrides": []
    },
@@ -462,7 +462,7 @@
       "fixedColor": "#C2493F"
      },
      "unit": "currencyUSD",
-     "decimals": 0
+     "decimals": 1
     },
     "overrides": []
    },

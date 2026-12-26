@@ -12,6 +12,8 @@ Renders deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI
     python scripts/video/build_video_m2.py --phase2   (Phase 2 video: narration_p2.py, recordings/p2/, Milestone.3.IER.Video.mp4)
     python scripts/video/build_video_m2.py --phase3   (Phase 3 video: narration_p3.py, recordings/p3/, Milestone.4.TRC.Video.mp4;
                                                        on Linux/macOS the fallback voice is espeak-ng)
+    python scripts/video/build_video_m2.py --phase4   (Phase 4 video: narration_p4.py, recordings/p4/, Milestone.5.CON.Video.mp4;
+                                                       coral / deep-teal title bar to match the pixel-art dashboards)
 """
 from __future__ import annotations
 
@@ -30,7 +32,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "video"))
 PHASE2 = "--phase2" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "2"
 PHASE3 = "--phase3" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "3"
-if PHASE3:   # Phase 3 (TRC traceability & cold-chain mart)
+PHASE4 = "--phase4" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "4"
+if PHASE4:   # Phase 4 (CON enterprise fact constellation, bonus)
+    from narration_p4 import SCENES  # noqa: E402
+    OUT = ROOT / "deliverables" / "04_Phase4_CON_Enterprise_Constellation" / "Milestone.5.CON.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P4.md", "Milestone.5.CON.Video"
+    WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/con_video_p4" if os.name == "nt" else "/tmp/con_video_p4"))
+    VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p4"))
+elif PHASE3:   # Phase 3 (TRC traceability & cold-chain mart)
     from narration_p3 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "03_Phase3_TRC_Traceability_ColdChain" / "Milestone.4.TRC.Video.mp4"
     SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P3.md", "Milestone.4.TRC.Video"
@@ -55,6 +64,8 @@ W, H, FPS = 1920, 1080, 30
 TOP, CAP = 96, 150                        # title bar / caption band heights
 VIEW_W, VIEW_H = 1800, H - TOP - CAP - 24  # screenshot viewport
 NAVY, INK, SURF = (31, 58, 95), (20, 20, 20), (250, 250, 248)
+if PHASE4:   # Living Coral / Aqua Splash palette (deep teal shade for the bar, cream surface)
+    NAVY, SURF = (18, 58, 68), (247, 235, 221)
 FONT = "C:/Windows/Fonts/segoeui.ttf" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "C:/Windows/Fonts/segoeuib.ttf" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 f = lambda s, b=False: ImageFont.truetype(FONTB if b else FONT, s)

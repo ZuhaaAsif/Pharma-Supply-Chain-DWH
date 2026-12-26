@@ -1,5 +1,5 @@
 Intelligent Data Architectures - Fall 2026
-Project: Pharma Cold-Chain DWH + BI (Phases 1-3 complete; Phase 4 fact constellation in progress)
+Project: Pharma Cold-Chain DWH + BI (Phases 1-3 complete; Phase 4 bonus - enterprise fact constellation - complete on branch phase4-constellation)
 
 GitHub repository:
 https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH

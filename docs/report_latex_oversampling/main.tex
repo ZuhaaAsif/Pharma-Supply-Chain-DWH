@@ -45,7 +45,7 @@ refresh, \emph{appended} to the history already in the DWH (nothing is deleted o
 \texttt{plan\_refresh} $\rightarrow$ \texttt{generate} $\rightarrow$ \texttt{quality\_check} $\rightarrow$ \texttt{publish}.
 \texttt{publish} copies the six batch files into the landing zone watched by the file-watcher and replays the IoT file through
 the streaming ingestion API; its Airflow Assets then start the ingestion, mart and BI-refresh DAGs automatically.
-So far \NRefresh{} refreshes have been generated: two per mart (Phase 1 SDI, Phase 2 IER, Phase 3 TRC).
+So far \NRefresh{} refreshes have been generated: two per mart (Phase 1 SDI, Phase 2 IER, Phase 3 TRC) and two for the Phase 4 constellation (R7 = 2027Q3 replayed by the multi-threaded real-time simulator, R8 = 2027Q4 as a batch).
 
 \begin{center}\small\WindowTable\end{center}
 
@@ -65,7 +65,7 @@ So far \NRefresh{} refreshes have been generated: two per mart (Phase 1 SDI, Pha
       wholesale price, Tax = 6\% of Net, Closing = Opening + Received $-$ Dispensed $-$ Wastage, DaysToExpiry recomputed,
       breach flags re-derived from each medicine's temperature limits.
 \item \textbf{SCD-2 exercise:} 6 SKUs (10\%) are re-priced by +3--8\% in every refresh, creating new \texttt{dim\_medicine} versions.
-\item \textbf{IoT generator v2 (refreshes 5--6, Phase 3):} each warehouse logger replays its own series from the same quarter
+\item \textbf{IoT generator v2 (refreshes 5--8, Phases 3--4):} each warehouse logger replays its own series from the same quarter
       with $\pm$0.3\,\textdegree C / $\pm$0.8\,\%RH jitter; every new shipment gets the full trace of a similar base shipment
       (same transport mode, cold-chain flag, closest transit time) on a new logger. Known reefer, HVAC and humidity faults
       are injected as ground truth to measure excursion-detection recall.
@@ -83,7 +83,7 @@ all marts within minutes on a 4\,GB laptop Docker VM, which keeps the live demo 
 
 \section{Statistics of the generated data}
 \begin{center}\small\RowsTable\end{center}
-\captionof{table}{Rows generated per file and refresh (R1--R2 Phase 1, R3--R4 Phase 2, R5--R6 Phase 3). In total
+\captionof{table}{Rows generated per file and refresh (R1--R2 Phase 1, R3--R4 Phase 2, R5--R6 Phase 3, R7--R8 Phase 4). In total
 \NewRows{} new rows were added to the \BaseRows{} base rows (+\NewPct\%), of which \BadRows{} (\BadPct\%) were deliberately malformed.}
 
 \begin{center}\small\GrowthTable\end{center}

@@ -235,7 +235,7 @@ for title, expr, unit, col, d in [
         ("Healthy lines", "100.0 * count(*) FILTER (WHERE action = 'OK') / nullif(count(*), 0)", "percent", AQUA_T,
          "Share of warehouse x medicine lines inside policy.")]:
     b.add("stat", title, f"""SELECT {expr} AS "{title}" FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH}""",
-          w=6, h=4, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
+          w=6, h=4, field_cfg=fixed(col, unit, 1 if unit in ("percent", "currencyUSD") else 0), options=STAT, desc=d)
 
 b.row("▚ Enterprise pulse · monthly constellation KPIs (bi_con.kpi_monthly)")
 b.add("timeseries", "Turns & days of inventory", """SELECT month_start::timestamptz AS time,

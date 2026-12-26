@@ -34,6 +34,10 @@ docs/report_latex_trc/*.aux
 docs/report_latex_trc/*.log
 docs/report_latex_trc/*.out
 docs/report_latex_trc/main.pdf
+docs/report_latex_con/*.aux
+docs/report_latex_con/*.log
+docs/report_latex_con/*.out
+docs/report_latex_con/main.pdf
 docs/report_latex_oversampling/*.aux
 docs/report_latex_oversampling/*.log
 docs/report_latex_oversampling/*.out
