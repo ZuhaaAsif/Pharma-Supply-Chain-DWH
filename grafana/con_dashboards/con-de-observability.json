@@ -594,8 +594,8 @@
   {
    "id": 11,
    "type": "barchart",
-   "title": "Task runtime by DAG",
-   "description": "",
+   "title": "Pipeline runs by DAG",
+   "description": "One summary row per completed DAG run (ops.pipeline_run).",
    "datasource": {
     "type": "grafana-postgresql-datasource",
     "uid": "sdi-postgres"
@@ -616,12 +616,12 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT dag_id AS \"DAG\", round(percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM finished_at - started_at))::numeric, 1) AS \"Median s\", round(max(extract(epoch FROM finished_at - started_at))::numeric, 1) AS \"Max s\" FROM ops.pipeline_run WHERE finished_at IS NOT NULL AND $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC"
+     "rawSql": "SELECT dag_id AS \"DAG\", count(*) FILTER (WHERE lower(status) IN ('success','ok')) AS \"Succeeded\", count(*) FILTER (WHERE lower(status) NOT IN ('success','ok')) AS \"Other / failed\" FROM ops.pipeline_run WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC"
     }
    ],
    "fieldConfig": {
     "defaults": {
-     "unit": "s",
+     "unit": "short",
      "color": {
       "mode": "palette-classic"
      },
@@ -635,7 +635,7 @@
      {
       "matcher": {
        "id": "byName",
-       "options": "Median s"
+       "options": "Succeeded"
       },
       "properties": [
        {
@@ -650,7 +650,7 @@
      {
       "matcher": {
        "id": "byName",
-       "options": "Max s"
+       "options": "Other / failed"
       },
       "properties": [
        {
@@ -679,7 +679,7 @@
     },
     "barRadius": 0,
     "xTickLabelMaxLength": 30,
-    "stacking": "none",
+    "stacking": "normal",
     "text": {
      "valueSize": 20
     }
@@ -1097,8 +1097,8 @@
   {
    "id": 17,
    "type": "bargauge",
-   "title": "Run time vs deadline budget",
-   "description": "Each DAG's elapsed time against its Deadline Alert budget (pipeline/orchestration/sla.py).",
+   "title": "Task time vs SLA target",
+   "description": "Latest duration of each master_constellation task against its SLA target (TASK_SLA_SECONDS in pipeline/orchestration/sla.py); over 100% = TASK_SLA_BREACH. DAG-level deadlines are Airflow Deadline Alerts.",
    "datasource": {
     "type": "grafana-postgresql-datasource",
     "uid": "sdi-postgres"
@@ -1119,7 +1119,7 @@
      "editorMode": "code",
      "format": "table",
      "rawQuery": true,
-     "rawSql": "SELECT dag_id AS \"DAG\", round(100 * actual_seconds / nullif(target_seconds, 0))::int AS \"% of budget\" FROM ( SELECT DISTINCT ON (dag_id) dag_id, actual_seconds, target_seconds FROM ops.sla_event WHERE kind IN ('RUN_OK', 'DEADLINE_MISSED') AND target_seconds > 0 ORDER BY dag_id, recorded_at DESC) s ORDER BY 2 DESC"
+     "rawSql": "SELECT task_id AS \"Task\", round(100 * actual_seconds / nullif(target_seconds, 0))::int AS \"% of target\" FROM ( SELECT DISTINCT ON (task_id) task_id, actual_seconds, target_seconds FROM ops.sla_event WHERE kind IN ('RUN_OK', 'TASK_SLA_BREACH') AND target_seconds > 0 ORDER BY task_id, recorded_at DESC) s ORDER BY 2 DESC"
     }
    ],
    "fieldConfig": {
@@ -1189,7 +1189,7 @@
    "id": 19,
    "type": "timeseries",
    "title": "Simulator throughput",
-   "description": "",
+   "description": "Events per second each producer thread achieved per simulated week (one point per slice).",
    "datasource": {
     "type": "grafana-postgresql-datasource",
     "uid": "sdi-postgres"
@@ -1210,7 +1210,7 @@
      "editorMode": "code",
      "format": "time_series",
      "rawQuery": true,
-     "rawSql": "SELECT recorded_at AS time, domain, events_per_s FROM ops.simulator_event WHERE $__timeFilter(recorded_at) ORDER BY 1"
+     "rawSql": "SELECT recorded_at AS time, domain AS metric, events_per_s AS value FROM ops.simulator_event WHERE $__timeFilter(recorded_at) ORDER BY 1"
     }
    ],
    "fieldConfig": {
@@ -1224,8 +1224,8 @@
       "fillOpacity": 0,
       "drawStyle": "line",
       "lineInterpolation": "linear",
-      "pointSize": 4,
-      "showPoints": "never",
+      "pointSize": 6,
+      "showPoints": "always",
       "gradientMode": "none",
       "barAlignment": 0,
       "stacking": {
@@ -1324,14 +1324,6 @@
      "sort": "desc"
     }
    },
-   "transformations": [
-    {
-     "id": "prepareTimeSeries",
-     "options": {
-      "format": "multi"
-     }
-    }
-   ],
    "transparent": true
   },
   {

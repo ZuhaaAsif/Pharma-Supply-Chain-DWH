@@ -75,6 +75,7 @@ def _bi_has(table: str, label: str) -> tuple[bool, str | None]:
     start_date=datetime(2026, 12, 1),
     catchup=False,
     max_active_runs=1,
+    render_template_as_native_obj=True,     # conf passed on to sdi_oversampling keeps refresh_id an integer
     deadline=deadline_for("master_constellation"),
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     params={"refresh_id": None, "mode": "batch", "tick_seconds": 45, "force": False},

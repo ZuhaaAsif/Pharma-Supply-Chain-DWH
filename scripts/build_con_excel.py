@@ -328,14 +328,22 @@ fcol(ws, r + 1, d_last, 7, "Commit ratio (formula)", lambda rr: f'=IF(C{rr}=0,""
 ws = wb.create_sheet("SLA_Events")
 title(ws, "SLA monitoring — Airflow deadline alerts, task SLAs, retries, on-time runs",
       "ops.sla_event · deadlines per DAG in pipeline/orchestration/sla.py · retries 3, 20 s exponential back-off (max 5 min)")
-summ = q("""SELECT dag_id, count(*) FILTER (WHERE kind = 'RUN_OK') run_ok, count(*) FILTER (WHERE kind = 'DEADLINE_MISSED') deadline_missed,
-                   count(*) FILTER (WHERE kind = 'TASK_SLA_BREACH') task_sla_breach, count(*) FILTER (WHERE kind = 'TASK_RETRY') task_retry,
-                   round(max(target_seconds)::numeric) deadline_s, round(max(actual_seconds) FILTER (WHERE kind IN ('RUN_OK','DEADLINE_MISSED'))::numeric, 1)
-                   slowest_run_s
-            FROM ops.sla_event GROUP BY 1 ORDER BY 1""")
-last = table(ws, summ, 4, name="SlaSummary", freeze=False)
-fcol(ws, 4, last, 8, "On-time rate (formula)", lambda r: f'=IF(B{r}+C{r}=0,"",B{r}/(B{r}+C{r}))', "0.0%")
-fcol(ws, 4, last, 9, "Slowest run / deadline (formula)", lambda r: f'=IF(OR(F{r}="",F{r}=0,G{r}=""),"",G{r}/F{r})', "0.0%")
+from pipeline.orchestration.sla import DAG_DEADLINES  # noqa: E402
+runs = q("""SELECT dag_id, count(*) FILTER (WHERE state = 'success') successful_runs,
+                   count(*) FILTER (WHERE state = 'failed') failed_runs,
+                   round((max(extract(epoch FROM end_date - start_date)) FILTER (WHERE state = 'success') / 60)::numeric, 2)
+                   slowest_run_min
+            FROM dag_run WHERE start_date > now() - interval '30 days' GROUP BY 1""", AF).set_index("dag_id")
+evs = q("""SELECT dag_id, count(*) FILTER (WHERE kind = 'DEADLINE_MISSED') deadline_missed,
+                  count(*) FILTER (WHERE kind = 'TASK_RETRY') task_retries,
+                  count(*) FILTER (WHERE kind = 'RUN_OK') task_sla_ok, count(*) FILTER (WHERE kind = 'TASK_SLA_BREACH') task_sla_breach
+           FROM ops.sla_event GROUP BY 1""").set_index("dag_id")
+summ = pd.DataFrame([{"dag_id": dag, "deadline_min": dl, **runs.reindex([dag]).iloc[0].to_dict(),
+                      **evs.reindex([dag]).fillna(0).iloc[0].to_dict()} for dag, dl in DAG_DEADLINES.items()])
+last = table(ws, summ, 4, name="SlaSummary", fmt={"slowest_run_min": "0.00"}, freeze=False)
+# B deadline_min, C successful_runs, D failed_runs, E slowest_run_min, F deadline_missed, G retries, H task_sla_ok, I breach
+fcol(ws, 4, last, 10, "Slowest run / deadline (formula)", lambda r: f'=IF(OR(B{r}="",B{r}=0,E{r}=""),"",E{r}/B{r})', "0.0%")
+fcol(ws, 4, last, 11, "Task SLA pass rate (formula)", lambda r: f'=IF(H{r}+I{r}=0,"",H{r}/(H{r}+I{r}))', "0.0%")
 r = last + 3
 ev = q("""SELECT recorded_at, kind, dag_id, task_id, target_seconds, round(actual_seconds::numeric, 1) actual_seconds, details
           FROM ops.sla_event ORDER BY recorded_at DESC LIMIT 400""")

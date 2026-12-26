@@ -25,6 +25,7 @@ DAG_DEADLINES = {
     "master_constellation": 150, "sdi_oversampling": 15, "sdi_batch_pipeline": 60, "sdi_stream_ingest": 20,
     "sdi_bi_refresh": 10, "ier_inventory_pipeline": 30, "ier_bi_refresh": 10, "trc_telemetry_microbatch": 4,
     "trc_traceability_pipeline": 45, "trc_bi_refresh": 10, "con_realtime_simulator": 90,
+    "con_sla_fire_drill": 1,          # manual demo: proves the deadline alert path end to end
 }
 # per-task targets (seconds) checked by check_task_slas(); tasks not listed use DEFAULT_TASK_SLA_S
 TASK_SLA_SECONDS = {
@@ -58,6 +59,20 @@ def _insert(dag_id, run_id, task_id, kind, target, actual, details) -> None:
             (dag_id, run_id, task_id, kind, target, actual, json.dumps(details, default=str)))
 
 
+def _run_id_for_deadline(deadline_id: str) -> str | None:
+    """Airflow 3.1 passes only {id, deadline_time} to the callback: resolve the DAG run from the metadata DB."""
+    try:
+        import psycopg2
+        from pipeline import config
+        with psycopg2.connect(config.PG_DSN.rsplit("/", 1)[0] + "/airflow") as c, c.cursor() as cur:
+            cur.execute("SELECT r.run_id FROM deadline d JOIN dag_run r ON r.id = d.dagrun_id WHERE d.id = %s",
+                        (deadline_id,))
+            row = cur.fetchone()
+            return row[0] if row else None
+    except Exception:  # monitoring must never fail the alert
+        return None
+
+
 async def on_deadline_missed(context=None, **kwargs) -> None:
     """Awaited by the triggerer when a DAG run passes its deadline (Airflow 3 DeadlineAlert)."""
     import asyncio
@@ -66,6 +81,9 @@ async def on_deadline_missed(context=None, **kwargs) -> None:
     get = (lambda k: dag_run.get(k)) if isinstance(dag_run, dict) else (lambda k: getattr(dag_run, k, None))
     dag_id = kwargs.get("dag_id") or get("dag_id")
     run_id = get("run_id")
+    deadline = ctx.get("deadline") or kwargs.get("deadline") or {}
+    if not run_id and isinstance(deadline, dict) and deadline.get("id"):
+        run_id = await asyncio.to_thread(_run_id_for_deadline, str(deadline["id"]))
     target = 60.0 * float(kwargs.get("deadline_min") or DAG_DEADLINES.get(dag_id, 0))
     log.warning("DEADLINE MISSED: %s %s (target %.0f s)", dag_id, run_id, target)
     await asyncio.to_thread(_insert, dag_id, run_id, None, "DEADLINE_MISSED", target, None,

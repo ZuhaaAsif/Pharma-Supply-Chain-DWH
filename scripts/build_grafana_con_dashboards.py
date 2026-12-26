@@ -414,11 +414,12 @@ for title, sql, unit, col, desc in [
           options=STAT, desc=desc)
 
 d.row("▚ Workflow · every DAG of the enterprise pipeline (ops.pipeline_run)")
-d.add("barchart", "Task runtime by DAG", """SELECT dag_id AS "DAG",
-      round(percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM finished_at - started_at))::numeric, 1)
-      AS "Median s", round(max(extract(epoch FROM finished_at - started_at))::numeric, 1) AS "Max s"
-      FROM ops.pipeline_run WHERE finished_at IS NOT NULL AND $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC""",
-      w=10, h=10, field_cfg=bar("s", colors={"Median s": AQUA, "Max s": CORAL}), options=BARH)
+d.add("barchart", "Pipeline runs by DAG", """SELECT dag_id AS "DAG",
+      count(*) FILTER (WHERE lower(status) IN ('success','ok')) AS "Succeeded",
+      count(*) FILTER (WHERE lower(status) NOT IN ('success','ok')) AS "Other / failed"
+      FROM ops.pipeline_run WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC""",
+      w=10, h=10, field_cfg=bar("short", colors={"Succeeded": AQUA, "Other / failed": CORAL}),
+      options={**BARH, "stacking": "normal"}, desc="One summary row per completed DAG run (ops.pipeline_run).")
 d.add("timeseries", "Tasks per hour", """SELECT date_trunc('hour', started_at) AS time,
       count(*) FILTER (WHERE lower(status) IN ('success','ok')) AS "Succeeded",
       count(*) FILTER (WHERE lower(status) NOT IN ('success','ok')) AS "Other / failed"
@@ -444,10 +445,10 @@ d.add("table", "SLA event log", """SELECT recorded_at AS "When", kind AS "Kind",
       left(details::text, 140) AS "Details" FROM ops.sla_event WHERE $__timeFilter(recorded_at)
       ORDER BY recorded_at DESC LIMIT 80""", w=14, h=10, options=TABLE,
       field_cfg={"defaults": {}, "overrides": [cells_by_value("Kind", KIND_COLORS)]})
-d.add("bargauge", "Run time vs deadline budget", """SELECT dag_id AS "DAG",
-      round(100 * actual_seconds / nullif(target_seconds, 0))::int AS "% of budget" FROM (
-        SELECT DISTINCT ON (dag_id) dag_id, actual_seconds, target_seconds FROM ops.sla_event
-        WHERE kind IN ('RUN_OK', 'DEADLINE_MISSED') AND target_seconds > 0 ORDER BY dag_id, recorded_at DESC) s
+d.add("bargauge", "Task time vs SLA target", """SELECT task_id AS "Task",
+      round(100 * actual_seconds / nullif(target_seconds, 0))::int AS "% of target" FROM (
+        SELECT DISTINCT ON (task_id) task_id, actual_seconds, target_seconds FROM ops.sla_event
+        WHERE kind IN ('RUN_OK', 'TASK_SLA_BREACH') AND target_seconds > 0 ORDER BY task_id, recorded_at DESC) s
       ORDER BY 2 DESC""", w=24, h=7,
       field_cfg={"defaults": {"unit": "percent", "min": 0, "max": 120, "color": {"mode": "thresholds"},
                               "thresholds": {"mode": "absolute", "steps": [{"color": AQUA, "value": None},
@@ -457,14 +458,18 @@ d.add("bargauge", "Run time vs deadline budget", """SELECT dag_id AS "DAG",
       options={"orientation": "horizontal", "displayMode": "lcd", "showUnfilled": True, "valueMode": "color",
                "namePlacement": "left", "minVizHeight": 18, "maxVizHeight": 26, "text": {"titleSize": 18, "valueSize": 22},
                "reduceOptions": {"calcs": ["lastNotNull"], "values": True, "fields": ""}},
-      desc="Each DAG's elapsed time against its Deadline Alert budget (pipeline/orchestration/sla.py).")
+      desc="Latest duration of each master_constellation task against its SLA target (TASK_SLA_SECONDS in "
+           "pipeline/orchestration/sla.py); over 100% = TASK_SLA_BREACH. DAG-level deadlines are Airflow Deadline Alerts.")
 
 d.row("▚ Real-time simulator · 5 producer threads + clock (ops.simulator_event)")
-d.add("timeseries", "Simulator throughput", """SELECT recorded_at AS time, domain, events_per_s
+d.add("timeseries", "Simulator throughput", """SELECT recorded_at AS time, domain AS metric, events_per_s AS value
       FROM ops.simulator_event WHERE $__timeFilter(recorded_at) ORDER BY 1""", w=12, h=9, fmt="time_series",
-      field_cfg=ts("short", fill=0, interp="linear", colors={"manufacturing": CORAL_T, "shipments": AQUA, "warehouse": CORAL,
-                                                             "sales": AQUA_T, "iot": CREAM}), options=TSO,
-      transformations=[{"id": "prepareTimeSeries", "options": {"format": "multi"}}])
+      field_cfg={**ts("short", fill=0, interp="linear", colors={"manufacturing": CORAL_T, "shipments": AQUA,
+                                                                "warehouse": CORAL, "sales": AQUA_T, "iot": CREAM}),
+                 "defaults": {**ts("short", fill=0, interp="linear")["defaults"],
+                              "custom": {**ts("short", fill=0, interp="linear")["defaults"]["custom"], "showPoints": "always",
+                                         "pointSize": 6}}},
+      options=TSO, desc="Events per second each producer thread achieved per simulated week (one point per slice).")
 d.add("barchart", "Rows committed per simulated week", """SELECT 'W' || lpad(tick::text, 2, '0') AS "Week",
       sum(rows_committed) FILTER (WHERE domain = 'manufacturing') AS "manufacturing",
       sum(rows_committed) FILTER (WHERE domain = 'shipments') AS "shipments",

@@ -131,7 +131,8 @@ def build_position_weekly(con) -> int:
                    FROM v_sales GROUP BY ALL),
         i AS (SELECT date_trunc('week', delivery_day)::DATE wk, warehouse_id, medicine_id, sum(received_packs) rcv,
                      count(*) lines, count(*) FILTER (WHERE otif) otif
-              FROM v_inbound WHERE delivery_day IS NOT NULL GROUP BY ALL),
+              FROM v_inbound WHERE delivery_day IS NOT NULL   -- delivered after the stock date = still in transit
+                AND delivery_day <= (SELECT max(snapshot_date) FROM inv.agg_stock_daily) GROUP BY ALL),
         k AS (SELECT date_trunc('week', a.snapshot_date)::DATE wk, a.warehouse_id, a.medicine_id,
                      arg_max(a.available_packs, a.snapshot_date) eow_av, arg_max(a.closing_packs, a.snapshot_date) eow_cl,
                      arg_max(a.stock_value_usd, a.snapshot_date) eow_val, arg_max(a.exp_30_value_usd, a.snapshot_date) e30,
@@ -473,8 +474,10 @@ def reconcile() -> dict:
                    """SELECT sum(quantity_packs) FROM mart.fact_sales
                       WHERE source_warehouse_id IN (SELECT warehouse_id FROM inv.dim_warehouse WHERE warehouse_sk > 0)"""),
         "receipts": ("SELECT sum(receipts_packs) FROM con.fact_inventory_position_weekly",
-                     """SELECT sum(received_packs) FROM inv.fact_inbound_shipment
-                        WHERE delivery_date_key > 0 AND warehouse_sk > 0"""),
+                     """SELECT sum(f.received_packs) FROM inv.fact_inbound_shipment f
+                        JOIN mart.dim_date d ON d.date_key = f.delivery_date_key
+                        WHERE f.delivery_date_key > 0 AND f.warehouse_sk > 0
+                          AND d.full_date <= (SELECT max(snapshot_date) FROM inv.agg_stock_daily)"""),
         "outbound": ("SELECT sum(outbound_packs) FROM con.fact_inventory_position_weekly",
                      "SELECT sum(shipped_packs) FROM inv.agg_stock_daily WHERE warehouse_id <> 'UNKNOWN'"),
         "expired": ("SELECT sum(expired_packs) FROM con.fact_inventory_position_weekly",
