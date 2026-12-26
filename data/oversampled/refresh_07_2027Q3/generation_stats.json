@@ -1,0 +1,190 @@
+{
+  "refresh": "refresh_07_2027Q3",
+  "window": [
+    "2027-07-01",
+    "2027-09-30"
+  ],
+  "template_window": [
+    "2026-07-02",
+    "2026-10-01"
+  ],
+  "malformed_rate": 0.003,
+  "price_changes": [
+    "MED005",
+    "MED009",
+    "MED035",
+    "MED062",
+    "MED044",
+    "MED029"
+  ],
+  "iot_scenarios": [
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001437",
+      "device_id": "IOT-TRN-0001151",
+      "start": "2027-09-28T05:00:00Z",
+      "readings": 2,
+      "peak_above_max_c": 4.65
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001399",
+      "device_id": "IOT-TRN-0001113",
+      "start": "2027-09-30T10:00:00Z",
+      "readings": 4,
+      "peak_above_max_c": 1.07
+    },
+    {
+      "scenario": "Reefer failure (in transit)",
+      "shipment_id": "MFG-SHP-0001393",
+      "device_id": "IOT-TRN-0001107",
+      "start": "2027-08-11T12:00:00Z",
+      "readings": 3,
+      "peak_above_max_c": 5.05
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH002-COLD-02",
+      "zone_id": "WH002-COLD-02",
+      "start": "2027-09-28T03:00:00Z",
+      "readings": 4,
+      "peak_above_limit": 2.94
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH006-AMB-01",
+      "zone_id": "WH006-AMB-01",
+      "start": "2027-07-10T21:00:00Z",
+      "readings": 3,
+      "peak_above_limit": 4.49
+    },
+    {
+      "scenario": "HVAC fault (warehouse zone)",
+      "device_id": "IOT-WH003-AMB-01",
+      "zone_id": "WH003-AMB-01",
+      "start": "2027-07-14T06:00:00Z",
+      "readings": 4,
+      "peak_above_limit": 4.83
+    },
+    {
+      "scenario": "Humidity fault (warehouse zone)",
+      "device_id": "IOT-WH002-AMB-02",
+      "zone_id": "WH002-AMB-02",
+      "start": "2027-07-19T09:00:00Z",
+      "readings": 3,
+      "peak_above_limit": 9.46
+    }
+  ],
+  "files": [
+    {
+      "source_key": "master",
+      "file": "01_master_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 63,
+      "growth_factor": 1.0,
+      "rows_generated": 63,
+      "malformed_injected": 0,
+      "malformed_breakdown": {},
+      "notes": "full snapshot; 6 SKUs re-priced (+3..8%) -> SCD2 versions: MED005, MED009, MED035, MED062, MED044, MED029",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/01_master_data.csv"
+    },
+    {
+      "source_key": "manufacturing",
+      "file": "02_manufacturing_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 40,
+      "growth_factor": 1.0546448087431695,
+      "rows_generated": 42,
+      "malformed_injected": 0,
+      "malformed_breakdown": {},
+      "notes": "",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/02_manufacturing_data.csv"
+    },
+    {
+      "source_key": "delivery",
+      "file": "03_manufacturer_delivery_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 73,
+      "growth_factor": 1.093167701863354,
+      "rows_generated": 77,
+      "malformed_injected": 1,
+      "malformed_breakdown": {
+        "null_sku": 1
+      },
+      "notes": "72 shipments resampled as whole units (multi-line shipments preserved)",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/03_manufacturer_delivery_data.csv"
+    },
+    {
+      "source_key": "warehouse",
+      "file": "04_warehouse_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 13267,
+      "growth_factor": 1.2141915688943627,
+      "rows_generated": 16276,
+      "malformed_injected": 41,
+      "malformed_breakdown": {
+        "bad_date": 14,
+        "null_sku": 12,
+        "duplicate_pk": 15
+      },
+      "notes": "259 lot trajectories resampled; DaysToExpiry recomputed",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/04_warehouse_data.csv"
+    },
+    {
+      "source_key": "sales",
+      "file": "05_pharmacy_sales_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 16062,
+      "growth_factor": 0.9,
+      "rows_generated": 14456,
+      "malformed_injected": 43,
+      "malformed_breakdown": {
+        "null_sku": 9,
+        "bad_date": 15,
+        "duplicate_pk": 8,
+        "bad_number": 11
+      },
+      "notes": "price/COGS re-derived from current master; lineage re-pointed to new lots; anomalous spike days excluded from template: ['2024-01-01', '2025-01-01']",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/05_pharmacy_sales_data.csv"
+    },
+    {
+      "source_key": "hospital_demand",
+      "file": "06_hospital_demand_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 2262,
+      "growth_factor": 1.031717446452389,
+      "rows_generated": 2262,
+      "malformed_injected": 6,
+      "malformed_breakdown": {
+        "null_sku": 3,
+        "bad_number": 1,
+        "duplicate_pk": 1,
+        "bad_date": 1
+      },
+      "notes": "complete 12x63xmonth panel; quantities x growth; stock rolled forward from last closing",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/06_hospital_demand_data.csv"
+    },
+    {
+      "source_key": "iot",
+      "file": "07_iot_streaming_data.csv",
+      "window_start": "2027-07-01",
+      "window_end": "2027-09-30",
+      "template_rows": 25367,
+      "growth_factor": 1.0,
+      "rows_generated": 25367,
+      "malformed_injected": 33,
+      "malformed_breakdown": {
+        "duplicate_pk": 16,
+        "bad_date": 17
+      },
+      "notes": "IoT v2: 24 zone trajectories (base 2025 quarter +2x52w) + 72 shipment traces on new loggers; 7 cold-chain scenarios injected (ground truth in iot_scenarios)",
+      "output": "/opt/airflow/project/data/oversampled/refresh_07_2027Q3/07_iot_streaming_data.csv"
+    }
+  ]
+}

@@ -14,7 +14,7 @@ from airflow.sdk import PokeReturnValue, dag, task, get_current_context
 from airflow.timetables.assets import AssetOrTimeSchedule
 from airflow.timetables.trigger import CronTriggerTimetable
 
-from sdi_common import DEFAULT_ARGS, STREAM_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, STREAM_ASSET, on_failure, record_task
 
 
 @dag(
@@ -23,6 +23,7 @@ from sdi_common import DEFAULT_ARGS, STREAM_ASSET, on_failure, record_task
     schedule=AssetOrTimeSchedule(timetable=CronTriggerTimetable("*/5 * * * *", timezone="UTC"), assets=[STREAM_ASSET]),
     start_date=datetime(2026, 11, 1),
     catchup=False,
+    deadline=deadline_for("sdi_stream_ingest"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["sdi", "streaming", "milestone-1"],

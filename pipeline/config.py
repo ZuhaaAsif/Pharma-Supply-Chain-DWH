@@ -82,9 +82,13 @@ REFRESHES = {
     # Phase 3 (Traceability & Cold-Chain): the two refreshes of the traceability mart
     5: {"label": "refresh_05_2027Q1", "start": "2027-01-01", "end": "2027-03-31"},
     6: {"label": "refresh_06_2027Q2", "start": "2027-04-01", "end": "2027-06-30"},
+    # Phase 4 (fact constellation): the constellation + 360-degree dashboard are refreshed twice
+    7: {"label": "refresh_07_2027Q3", "start": "2027-07-01", "end": "2027-09-30"},
+    8: {"label": "refresh_08_2027Q4", "start": "2027-10-01", "end": "2027-12-31"},
 }
 PHASE2_FIRST_REFRESH = 3   # Phase-2 refresh number = refresh id - 2  (refresh 3 -> Phase-2 refresh 1)
 PHASE3_FIRST_REFRESH = 5   # Phase-3 refresh number = refresh id - 4  (refresh 5 -> Phase-3 refresh 1)
+PHASE4_FIRST_REFRESH = 7   # Phase-4 plan number = refresh id - 6  (refresh 7 = 2027Q3 -> plan 1, refresh 8 = 2027Q4 -> plan 2)
 IOT_TRAJECTORY_FROM_REFRESH = 5  # from this refresh on, IoT is resampled as whole device trajectories (see generator)
 MALFORMED_RATE = float(os.getenv("SDI_MALFORMED_RATE", "0.003"))  # injected bad rows to exercise validation
 RANDOM_SEED = int(os.getenv("SDI_SEED", "42"))

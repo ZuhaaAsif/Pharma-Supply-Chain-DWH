@@ -16,7 +16,7 @@ from datetime import datetime
 
 from airflow.sdk import dag, task, get_current_context
 
-from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, INV_BI_ASSET, INV_MART_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, DUCKDB_POOL, INV_BI_ASSET, INV_MART_ASSET, on_failure, record_task
 
 
 @dag(
@@ -25,6 +25,7 @@ from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, INV_BI_ASSET, INV_MART_ASSET, 
     schedule=[INV_MART_ASSET],
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    deadline=deadline_for("ier_bi_refresh"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["ier", "phase-2", "bi", "inventory"],

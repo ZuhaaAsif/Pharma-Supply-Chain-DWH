@@ -7,6 +7,7 @@ stage, for the report / video / refresh evidence:
     python scripts/capture_screens.py r2          # after refresh 2
     python scripts/capture_screens.py base --phase 2    # Phase 2 (IER inventory dashboards) -> docs/dashboards/p2/<stage>
     python scripts/capture_screens.py base --phase 3    # Phase 3 (TRC traceability dashboards) -> docs/dashboards/p3/<stage>
+    python scripts/capture_screens.py r1 --phase 4      # Phase 4 (CON 360 + unified DE dashboards) -> docs/dashboards/p4/<stage>
 
 -> docs/dashboards/m2/<stage>/*.png   (uses the locally installed Chrome through Playwright)
 """
@@ -33,6 +34,9 @@ IER = [("ier_0_overview", "ier-bi-overview"), ("ier_A_stock", "ier-bi-stock"),
 TRC = [("trc_0_overview", "trc-bi-overview"), ("trc_A_heatmaps", "trc-bi-heatmaps"),
        ("trc_B_carriers", "trc-bi-carriers"), ("trc_C_traceability", "trc-bi-traceability")]
 RANGE_P3 = "from=2023-01-01T00:00:00.000Z&to=2027-07-05T23:59:59.000Z"
+CON = [("con_1_360", "con-360-inventory")]
+CON_DE = [("con_2_de", "con-de-observability")]
+RANGE_P4 = "from=2023-01-01T00:00:00.000Z&to=2027-12-31T23:59:59.000Z"
 DE = [("de_1_batch", "sdi-batch-ingestion"), ("de_2_stream", "sdi-stream-ingestion"),
       ("de_3_storage", "sdi-storage"), ("de_4_query", "sdi-query-performance")]
 
@@ -76,7 +80,7 @@ def grafana(page, uid: str, out: Path, query: str = RANGE, height: int = 2200) -
 
 
 def main(stage: str, phase: int = 1) -> None:
-    out = ROOT / "docs" / "dashboards" / {1: "m2", 2: "p2", 3: "p3"}[phase] / stage
+    out = ROOT / "docs" / "dashboards" / {1: "m2", 2: "p2", 3: "p3", 4: "p4"}[phase] / stage
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
@@ -88,11 +92,11 @@ def main(stage: str, phase: int = 1) -> None:
         r = ctx.request.post(f"{GRAFANA}/login", data={"user": USER, "password": PWD})
         if not r.ok:
             raise SystemExit(f"Grafana login failed: {r.status} {r.text()[:200]}")
-        for name, uid in {1: BI, 2: IER, 3: TRC}[phase]:
-            grafana(page, uid, out / f"{name}.png", height={1: 2200, 2: 2600, 3: 3000}[phase],
-                    query=RANGE_P3 if phase == 3 else RANGE)
-        for name, uid in DE:
-            grafana(page, uid, out / f"{name}.png", query="from=now-6h&to=now", height=1500)
+        for name, uid in {1: BI, 2: IER, 3: TRC, 4: CON}[phase]:
+            grafana(page, uid, out / f"{name}.png", height={1: 2200, 2: 2600, 3: 3000, 4: 5600}[phase],
+                    query={3: RANGE_P3, 4: RANGE_P4}.get(phase, RANGE))
+        for name, uid in (CON_DE if phase == 4 else DE):
+            grafana(page, uid, out / f"{name}.png", query="from=now-24h&to=now", height=3800 if phase == 4 else 1500)
         # Airflow: DAG list + grid of each SDI DAG (simple auth manager, all-admins -> no login)
         page.set_viewport_size({"width": 1920, "height": 1080})
         pages = (("airflow_dags", "/dags?tags=sdi"), ("airflow_batch_grid", "/dags/sdi_batch_pipeline"),
@@ -106,6 +110,9 @@ def main(stage: str, phase: int = 1) -> None:
             pages = (("airflow_dags", "/dags?tags=trc"), ("airflow_trc_microbatch_grid", "/dags/trc_telemetry_microbatch"),
                      ("airflow_trc_grid", "/dags/trc_traceability_pipeline"), ("airflow_trc_bi_grid", "/dags/trc_bi_refresh"),
                      ("airflow_assets", "/assets"))
+        if phase == 4:
+            pages = (("airflow_dags", "/dags"), ("airflow_master_grid", "/dags/master_constellation"),
+                     ("airflow_simulator_grid", "/dags/con_realtime_simulator"), ("airflow_assets", "/assets"))
         for name, path in pages:
             try:
                 page.goto(AIRFLOW + path, wait_until="networkidle")

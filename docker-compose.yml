@@ -10,6 +10,9 @@ x-airflow-common: &airflow-common
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET}
+    # ONE Fernet key for every Airflow container: deadline-alert callbacks are encrypted by the scheduler and decrypted
+    # by the triggerer - without a shared key each container invents its own and the triggerer crashes (InvalidToken)
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
     AIRFLOW__CORE__LOAD_EXAMPLES: "False"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
     AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"      # local demo: no login
@@ -116,6 +119,8 @@ services:
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/bi-dashboards/sdi-bi-overview.json
+      # Phase 4: the hero Text panel injects the pixel-art <style> block (fonts, dithered tiles, coral/aqua chrome)
+      GF_PANELS_DISABLE_SANITIZE_HTML: "true"
     ports: ["3000:3000"]
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning
@@ -123,6 +128,8 @@ services:
       - ./grafana/bi_dashboards:/var/lib/grafana/bi-dashboards
       - ./grafana/ier_dashboards:/var/lib/grafana/ier-dashboards
       - ./grafana/trc_dashboards:/var/lib/grafana/trc-dashboards
+      - ./grafana/con_dashboards:/var/lib/grafana/con-dashboards
+      - ./grafana/assets:/usr/share/grafana/public/img/pharma:ro      # pixel art (scripts/build_pixel_art.py)
     depends_on:
       postgres: {condition: service_healthy}
 

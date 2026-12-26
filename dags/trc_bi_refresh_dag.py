@@ -15,7 +15,7 @@ from datetime import datetime
 
 from airflow.sdk import dag, task, get_current_context
 
-from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, TRC_BI_ASSET, TRC_MART_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, DUCKDB_POOL, TRC_BI_ASSET, TRC_MART_ASSET, on_failure, record_task
 
 
 @dag(
@@ -24,6 +24,7 @@ from sdi_common import DEFAULT_ARGS, DUCKDB_POOL, TRC_BI_ASSET, TRC_MART_ASSET, 
     schedule=[TRC_MART_ASSET],
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    deadline=deadline_for("trc_bi_refresh"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
     tags=["trc", "phase-3", "bi", "cold-chain"],

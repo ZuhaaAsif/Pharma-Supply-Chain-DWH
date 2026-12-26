@@ -1,0 +1,303 @@
+% Milestone.5.CON.Report  -  build:  pdflatex main.tex (x2)
+% numbers.tex / tables.tex: scripts/build_con_report_numbers.py ; figures (crops of the REAL Grafana screenshots in
+% docs/dashboards/p4/r2/, pixel-art banner, diagrams): scripts/build_con_report_figures.py r2
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.45cm,top=1.3cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\definecolor{coral}{HTML}{C2493F}
+\definecolor{coralL}{HTML}{FF6F61}
+\definecolor{teal}{HTML}{2F6E75}
+\definecolor{deep}{HTML}{123A44}
+\definecolor{muted}{HTML}{55534E}
+\titleformat{\section}{\large\bfseries\color{deep}}{\color{coralL}\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\setlist{itemsep=0.4pt,topsep=2pt,leftmargin=1.2em}
+\captionsetup{font={small,it},labelfont={bf,color=coral},skip=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2.6pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Milestone.5.CON.Report \,\textperiodcentered\, Pharma Cold-Chain DWH + BI \,\textperiodcentered\, Phase 4 Enterprise Fact Constellation}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\input{numbers.tex}
+\input{tables.tex}
+\providecommand{\PlanLabelTwo}{--}\providecommand{\PlanDateTwo}{--}\providecommand{\PlanRowsTwo}{--}
+\providecommand{\PoneShareTwo}{--}\providecommand{\MoodTwo}{--}
+
+\begin{document}
+\noindent\includegraphics[width=\linewidth,height=3.1cm,keepaspectratio=false]{art_banner.png}\\[4pt]
+{\LARGE\bfseries\color{deep} Phase 4 --- Enterprise Fact Constellation \& 360\textdegree{} Inventory Intelligence}\\[2pt]
+{\large\color{coral} One constellation over the three marts, a master workflow, a 24/7 multi-threaded simulator --- refreshed twice}\\[3pt]
+{\small\color{muted} Intelligent Data Architectures, Fall 2026 \;\textperiodcentered\; Zuhaa Asif (29169), Kashaf Saleem (29175)
+\;\textperiodcentered\; \url{https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH} \;\textperiodcentered\; branch \texttt{phase4-constellation}}
+
+\section{Goal and what was built}
+The bonus phase asks for one enterprise view that \textbf{solves the inventory problem}: \emph{how much of each medicine should be
+where, and what must happen today so that nothing runs out and nothing expires on the shelf}. Phases 1--3 built three separate marts
+--- sales \& demand intelligence (SDI, schema \texttt{mart}), inventory \& expiry (IER, \texttt{inv}) and traceability \& cold chain
+(TRC, \texttt{trc}). Each answers a part of the question; none can answer it alone. Phase 4 adds:
+\begin{itemize}
+  \item an \textbf{Enterprise Fact Constellation} (DuckDB schema \texttt{con}): three new facts and one monthly summary that share the
+        conformed dimensions of the three marts, published to Postgres \texttt{bi\_con} for Grafana;
+  \item a \textbf{replenishment engine}: ABC service levels, safety stock, re-order point and order-up-to level per warehouse
+        $\times$ medicine, FEFO expiry forecast, greedy inter-warehouse transfers and a prioritised action list;
+  \item a \textbf{master orchestrated workflow} (\texttt{master\_constellation}) with cross-mart sensors, a size-1 DuckDB pool,
+        retry policies, \textbf{SLA monitoring} (Airflow~3 deadline alerts plus per-task SLA checks) and a measured multi-fact
+        join optimisation;
+  \item a \textbf{multi-threaded 24/7 real-time simulator} (\texttt{con\_realtime\_simulator}) that replays a quarter on a simulated
+        clock through the real landing zone and the streaming API;
+  \item two Grafana dashboards required by the plan: the \textbf{360-Degree Inventory Intelligence Dashboard} and the
+        \textbf{Unified DE Observability Dashboard}, in a retro dithered pixel-art style whose banner changes with the plan's mood;
+  \item \textbf{two refreshes} on top of the base plan (\PlanLabelBase, as of \PlanDateBase): refresh~1 =
+        \PlanLabelOne{} delivered by the \emph{real-time simulator}, refresh~2 = \PlanLabelTwo{} delivered as a \emph{batch}
+        by \texttt{sdi\_oversampling}. Both are started with one trigger of the master DAG.
+\end{itemize}
+
+\section{The Enterprise Fact Constellation}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.86\linewidth]{p4_constellation.png}
+\caption{Constellation: facts of the three marts (outer) and the new \texttt{con} facts (centre) joined only through conformed
+dimensions (date, medicine, warehouse). Each mart stays the system of record; \texttt{con} is rebuilt from them once per refresh.}
+\end{figure}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.8cm}L@{}}
+\toprule
+Table & Grain & Built from / why\\\midrule
+\texttt{fact\_inventory\_position\_}\allowbreak\texttt{weekly} & week $\times$ warehouse $\times$ medicine & periodic snapshot at the \emph{common grain}: demand
+(SDI sales), on-hand, stock value, receipts, QA hold (IER), excursion minutes and rejected inbound (TRC). \PosRowsBase{} rows (base)
+$\rightarrow$ \PosRowsOne{} (refresh 1). The one table where the three subject areas meet.\\
+\texttt{fact\_lot\_expiry\_forecast} & lot & FEFO burn-down of every lot against forecast demand: packs that will sell before expiry,
+packs that will not, value at risk, the week it expires.\\
+\texttt{fact\_replenishment\_plan} & warehouse $\times$ medicine, per refresh & SS / ROP / S, position, cover, recommended order,
+transfer in/out, waste forecast, action and priority. Kept for every refresh (\texttt{plan\_no}) so plans can be compared.\\
+\texttt{agg\_enterprise\_kpi\_monthly} & month & turns, days of inventory, fill rate, stock-out days, net sales, margin, stock value,
+inbound OTIF, excursions --- \KpiMonths{} months (\KpiFrom--\KpiTo).\\
+\texttt{kpi\_refresh\_history}, \texttt{refresh\_log} & refresh & headline KPIs and the publish record of each plan, for the
+refresh-over-refresh panels.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Replenishment model}
+For every warehouse $w$ and medicine $m$ (\Warehouses{} warehouses $\times$ \Medicines{} medicines, only pairs with stock or demand):
+\begin{align*}
+SS &= z\sqrt{LT\,\sigma_d^2 + d^2\,\sigma_{LT}^2}, \qquad ROP = d\cdot LT + SS, \qquad S = d\,(LT+R) + SS,\\
+d &= \bar d_{\text{IER outbound, 8 wk}} \times \operatorname{clip}\!\big(1 + h\,(t_{\text{hosp}}-1) + (1-h)\,(t_{\text{sales}}-1),\;0.8,\;1.3\big)
+\end{align*}
+$z$ comes from the \textbf{ABC class} by cumulative net sales (A $<80\%$: 98\%, $z=2.05$; B $<95\%$: 95\%, $z=1.65$; C: 90\%, $z=1.28$).
+$LT$ is measured, not assumed: production order $\rightarrow$ release (manufacturing) plus plant $\rightarrow$ warehouse transit
+(deliveries), with its own standard deviation. The SDI signal adjusts the IER run-rate by the hospital-demand trend (share $h$) and
+the sales trend (last 8 weeks vs the same weeks a year earlier). Position = on-hand $-$ QA hold $-$ forecast waste + in transit.
+Then:
+\begin{itemize}
+  \item \textbf{FEFO waste}: lots are consumed oldest-expiry first at rate $d$; what is left at expiry (horizon 180 days) is waste;
+        lots inside the last 14 days, or with a cold-chain reject, are \textbf{QA hold};
+  \item \textbf{transfers}: warehouses below ROP are filled greedily from warehouses above $S$ (a donor never goes below its own $S$;
+        transfers under 25\% of the need are skipped);
+  \item \textbf{action}: QA hold / Expedite (P1, position below SS or stock-out) $\rightarrow$ Transfer in / Order now (P2, below ROP)
+        $\rightarrow$ Markdown / transfer out (P3, waste forecast) $\rightarrow$ Reduce (P4, above $S$) $\rightarrow$ OK (P5).
+\end{itemize}
+The \emph{mood} of the 360 dashboard (banner art, accent colours) is driven by the P1 share of the plan:
+\textbf{alert} $\geq 25\%$, \textbf{watch} $\geq 10\%$, otherwise \textbf{calm}.
+
+\section{Data engineering}
+\subsection{Master orchestrated workflow and cross-mart sensors}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.95\linewidth]{p4_master_workflow.png}
+\caption{\texttt{master\_constellation}. It starts daily at 04:00 UTC \emph{or} as soon as all three mart BI assets have been
+updated (AssetOrTimeSchedule over \texttt{BI \& INV\_BI \& TRC\_BI}), or by hand with \texttt{\{"refresh\_id": n, "mode": "realtime"|"batch"\}}.}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Start}: a branch either triggers the real-time simulator or \texttt{sdi\_oversampling} (TriggerDagRunOperator), or skips
+        straight to the sensors when the run was started by an asset event;
+  \item \textbf{cross-mart sensors}: three \texttt{@task.sensor} tasks in \emph{reschedule} mode (they free their worker slot between
+        pokes) wait, in dependency order, until the SDI, IER and TRC marts have each \emph{published} the same refresh label
+        (\texttt{bi.refresh\_log}, \texttt{bi\_inv.refresh\_log}, \texttt{bi\_trc.refresh\_log}; exact label match, so the simulator's
+        weekly slices \texttt{<label>-wNN} do not release them early);
+        \texttt{check\_constellation\_needed} short-circuits if the plan for that label already exists;
+  \item \textbf{build $\rightarrow$ reconcile $\rightarrow$ query layer $\rightarrow$ publish $\rightarrow$ reconcile BI}: every DuckDB task
+        runs in the size-1 pool \texttt{duckdb\_mart} (DuckDB allows one writer); \texttt{reconcile\_constellation} proves the drill-across
+        does not double count (weekly demand = SDI sales; receipts, outbound, expired = IER, exactly) and \texttt{reconcile\_bi\_con}
+        proves \texttt{bi\_con} = \texttt{con} (outbound, net sales, KPI months, plan rows); publishing swaps the schema atomically;
+  \item \textbf{retry policy} (shared \texttt{RETRY\_POLICY}): 3 retries with exponential back-off (20~s $\rightarrow$ 40~s
+        $\rightarrow$ 80~s, capped at 5~min); every retry is logged by \texttt{on\_retry} as \texttt{TASK\_RETRY}, so flaky tasks become
+        visible instead of silently healing;
+  \item \textbf{result}: \MasterOk{} successful master runs, \MasterFailed{} failed, average \MasterAvgMin{} min end to end (including the
+        mart pipelines it waits for).
+\end{itemize}
+
+\subsection{SLA monitoring}
+Two layers, both written to \texttt{ops.sla\_event} and shown on the DE dashboard:
+\begin{enumerate}
+  \item \textbf{DAG deadlines} --- Airflow~3 \texttt{DeadlineAlert} (reference = run queued, interval per DAG). When a run is late, the
+        triggerer calls \texttt{sla.on\_deadline\_missed}, which logs \texttt{DEADLINE\_MISSED} with the run id. Deadline callbacks are
+        stored encrypted, so the scheduler, DAG processor and triggerer must share one \texttt{AIRFLOW\_\_CORE\_\_FERNET\_KEY}; without it
+        the triggerer crashed with \emph{InvalidToken} and no alert ever fired. A manual DAG \texttt{con\_sla\_fire\_drill} (one 150-s task,
+        1-min deadline) proves the path end to end;
+  \item \textbf{task SLAs} --- \texttt{sla\_check\_and\_summary} compares each task's duration with its target and logs \texttt{RUN\_OK} or
+        \texttt{TASK\_SLA\_BREACH}; retries are logged as \texttt{TASK\_RETRY}. So far: \TaskSlaOk{} task checks within target,
+        \TaskSlaBreach{} breaches, \SlaRetry{} retries.
+\end{enumerate}
+\begin{center}\small\TabSla\end{center}
+\emph{Reading the table:} runs and slowest run cover the last 30 days. A slowest run above the deadline with 0 misses (e.g.\ the base
+backfill of \texttt{sdi\_stream\_ingest}) happened \emph{before} the shared Fernet key was in place, when deadline callbacks could not
+be decrypted and no alert fired; since the fix every late run is recorded, as the fire drill shows.
+
+\subsection{Multi-fact join optimisation}
+Each 360 widget has a \emph{baseline} query that drills across the raw facts of the three marts at query time (aggregate each fact to the
+common grain in a sub-query, then join --- the only correct way without the constellation; it scans 600k sales lines, 380k stock-days and
+300k sensor readings) and an \emph{optimised} query on the constellation. Both are timed by the query runner into \texttt{ops.query\_log}.
+The optimisations are: aggregate-then-join (no fan-out), a pre-integrated snapshot at the common grain, integer conformed keys, a monthly
+summary table, and the plan materialised per refresh. Overall speed-up: \textbf{\QuerySpeedup$\times$}.
+\begin{center}\small\TabQueries\end{center}
+
+\subsection{Multi-threaded 24/7 real-time simulator}
+\texttt{con\_realtime\_simulator} replays one quarter on a simulated clock instead of dropping it as a batch. A \textbf{clock thread}
+advances one week per tick; \textbf{five producer threads} (manufacturing, shipments, warehouse, sales, IoT) run concurrently and meet at a
+\texttt{threading.Barrier} every tick, so all domains stay on the same simulated date. Batch domains write atomic slices
+(\texttt{*.part} $\rightarrow$ rename) to the landing zone, where the Phase-1 file watcher picks them up; IoT readings are streamed
+\emph{live} to \texttt{POST /ingest/stream/iot} in micro-batches spread over the tick. The last tick uses the plain refresh label --- the
+signal the master DAG's sensors wait for. Refresh~1: \SimTicks{} ticks, \SimSlices{} slices, \SimRows{} rows (\SimIotRows{} IoT readings)
+in \SimMinutes{} min, peak \SimEventsPerS{} events/s, \SimFailed{} failed slices. Every slice is logged to \texttt{ops.simulator\_event}.
+
+\section{BI dashboards and the story they tell}
+Both dashboards are generated from code (\texttt{scripts/build\_grafana\_con\_dashboards.py}) and provisioned into the Grafana folder
+\emph{CON Enterprise 360}. The figures below are crops of the real dashboards after refresh~2.
+
+\subsection{360-Degree Inventory Intelligence Dashboard}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_360_top.png}
+\caption{Hero and KPI cards. The banner art and accent colour follow the plan's mood (P1 share
+\PoneShareBase\% \textrightarrow{} \PoneShareOne\% \textrightarrow{} \PoneShareTwo\%: \MoodBase{} \textrightarrow{} \MoodOne{}
+\textrightarrow{} \MoodTwo).}
+\end{figure}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_360_actions.png}
+\caption{Action board --- \emph{the answer to the inventory problem}: lines by action, the priority queue (P1--P3, with ROP, position and
+order quantity), the action mix per warehouse and the ABC safety stock vs position.}
+\end{figure}
+Reading top to bottom, the dashboard answers four questions:
+\begin{enumerate}
+  \item \textbf{How healthy is the enterprise?} (pulse row) Turns and days of inventory, fill rate vs stock-out days, value at risk, sales
+        \& margin vs stock value, excursions \& rejects --- across \KpiMonths{} months the average is \AvgTurns{} turns,
+        \AvgDoi{} days of inventory, \AvgFill\% fill rate and \AvgStockout{} stock-out days per month; forecast waste totals \TotalWaste.
+  \item \textbf{What must we do today?} (action board) The plan as a work queue sorted by priority. In the base plan \ExpediteBase{} lines
+        had to be expedited and \TransferLinesBase{} filled by transfer (\TransferPacksBase{} packs moved instead of bought).
+  \item \textbf{Is supply keeping up?} (supply row) Days of cover per warehouse, the SDI demand signal, outbound vs receipts vs demand,
+        availability and stock-out days, QA hold and rejected inbound.
+  \item \textbf{What will expire?} (expiry row) Forecast expiry waste per week, the lots that will expire before they sell, and the
+        cold-chain exposure of the last 13 weeks.
+\end{enumerate}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_360_supply.png}\\[2pt]
+\includegraphics[width=\linewidth]{fig_360_expiry.png}
+\caption{Supply \& demand and expiry rows.}
+\end{figure}
+
+\subsection{Unified DE Observability Dashboard}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_de_top.png}\\[2pt]
+\includegraphics[width=\linewidth]{fig_de_workflow.png}
+\caption{One place for the whole platform: KPI cards (workflow runs, task success, deadline misses, task SLA breaches, retries,
+simulator events/s, simulated rows, query speed-up), pipeline runs by DAG (all four phases), tasks per hour and the master task log
+with the refresh label each run carried.}
+\end{figure}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_de_sla.png}\\[2pt]
+\includegraphics[width=\linewidth]{fig_de_sim.png}\\[2pt]
+\includegraphics[width=\linewidth]{fig_de_query.png}
+\caption{SLA events and task time vs target; simulator throughput per domain thread (events/s); drill-across vs constellation query
+time, storage by layer and speed-up.}
+\end{figure}
+
+\clearpage
+\section{Refreshed twice: what changed}
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{fig_360_refresh.png}
+\caption{Refresh-over-refresh row of the 360 dashboard: headline KPIs per plan, plan actions per refresh and the publish log.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+ & Base (\PlanDateBase) & Refresh 1 (\PlanDateOne) & Refresh 2 (\PlanDateTwo)\\\midrule
+Delivered by & base load & real-time simulator & batch (oversampling)\\
+Plan lines & \PlanRowsBase & \PlanRowsOne & \PlanRowsTwo\\
+Replenish lines & \ReplenishBase & \ReplenishOne & \ReplenishTwo\\
+Expedite (P1) & \ExpediteBase & \ExpediteOne & \ExpediteTwo\\
+Transfer lines / packs & \TransferLinesBase{} / \TransferPacksBase & \TransferLinesOne{} / \TransferPacksOne & \TransferLinesTwo{} / \TransferPacksTwo\\
+Order value & \OrderValueBase & \OrderValueOne & \OrderValueTwo\\
+Forecast waste & \WasteBase & \WasteOne & \WasteTwo\\
+QA hold packs & \QaHoldBase & \QaHoldOne & \QaHoldTwo\\
+Healthy lines \% & \HealthyBase & \HealthyOne & \HealthyTwo\\
+Median days of cover & \MedianCoverBase & \MedianCoverOne & \MedianCoverTwo\\
+Turns / stock-out days & \TurnsBase{} / \StockoutBase & \TurnsOne{} / \StockoutOne & \TurnsTwo{} / \StockoutTwo\\
+Fill rate \% & \FillRateBase & \FillRateOne & \FillRateTwo\\
+P1 share \% / mood & \PoneShareBase{} / \MoodBase & \PoneShareOne{} / \MoodOne & \PoneShareTwo{} / \MoodTwo\\\bottomrule
+\end{tabular}\\[4pt]
+\TabActions
+\end{center}
+Each refresh changes the dashboards visibly: new weeks in every time series, a new plan with a different action mix, a new row in the
+refresh tables and --- when the P1 share crosses a threshold --- a different banner. Expedite lines fell from \ExpediteBase{} to
+\ExpediteOne{} after refresh~1 because the simulated quarter delivered the production that the base plan had flagged as late, and
+median cover rose from \MedianCoverBase{} to \MedianCoverOne{} days; the same stock aged, so forecast waste rose from \WasteBase{} to
+\WasteOne. The QA hold cleared once the lots near expiry in the base quarter had been written off. Refresh~2 (the batch quarter) grew the
+plan to \PlanRowsTwo{} lines as new warehouse $\times$ medicine pairs received stock; the engine moved more surplus between
+warehouses (\TransferLinesTwo{} transfer lines, \TransferPacksTwo{} packs) instead of buying it, which cut forecast waste to \WasteTwo{}
+and lifted healthy lines to \HealthyTwo\%. The P1 share stayed under 25\% (\PoneShareTwo\%), so the banner stayed in \emph{watch}.
+
+\section{Assumptions}
+\begin{itemize}
+  \item Demand for replenishment is the IER outbound run-rate (it includes hospital and e-commerce issues that are not in the sales feed),
+        adjusted by the SDI trend signal, which is clipped to $\pm$20--30\% so one noisy week cannot double an order;
+  \item review period $R$ = 7 days (weekly planning); service levels by ABC class as above; lead-time variability is measured from the
+        deliveries;
+  \item FEFO consumption at the forecast rate is the best case for waste --- real picking is not perfectly FEFO, so the waste forecast is
+        a lower bound;
+  \item a lot with a cold-chain reject or within 14 days of expiry cannot be sold (QA hold) and is excluded from the position;
+  \item transfers are planned only between warehouses of the network, ignore transfer cost and are limited by the donor's $S$;
+  \item a future-dated delivery (beyond the last stock snapshot) is counted as \emph{in transit}, not as a receipt;
+  \item the simulator replays generated data; one simulated week is compressed into one tick (45~s by default) --- it runs 24/7 when
+        scheduled, but the two refreshes for grading were each one quarter;
+  \item SLA targets were set from the observed runtimes on this machine plus head-room; they are configuration, not law.
+\end{itemize}
+
+\section{Problems faced and solutions}
+\begin{itemize}
+  \item \textbf{Deadline alerts never fired} --- triggerer crashed with \emph{InvalidToken}: each container generated its own Fernet key.
+        Fixed with one shared key in \texttt{.env}; the callback also resolves the run id from the deadline row, because the triggerer
+        context only carries the deadline id.
+  \item \textbf{Batch refresh rejected} (\emph{'8' is not an integer}) --- templated conf became a string; fixed with
+        \texttt{render\_template\_as\_}\allowbreak\texttt{native\_obj=True} and the refresh enum extended to 7--8.
+  \item \textbf{One DuckDB writer} --- every DuckDB task in all DAGs runs in the size-1 pool \texttt{duckdb\_mart}.
+  \item \textbf{A stray future week} --- a delivery dated after the last snapshot created a week with receipts but no stock; inbound is now
+        capped at the last snapshot date.
+  \item \textbf{Empty increments} --- an empty CSV is read back as VARCHAR; timestamps are now cast explicitly.
+  \item \textbf{Windows} --- \texttt{con} is a reserved device name, so the folders are called \texttt{phase4} / \texttt{constellation}.
+\end{itemize}
+
+\section{How to run}
+\begin{enumerate}
+  \item \texttt{docker compose up -d} (set \texttt{AIRFLOW\_FERNET\_KEY} and \texttt{GRAFANA\_ADMIN\_PASSWORD} in \texttt{.env} first);
+  \item Airflow (\url{http://localhost:8080}) $\rightarrow$ \texttt{master\_constellation} $\rightarrow$ \emph{Trigger} with\\
+        \texttt{\{"refresh\_id": 7, "mode": "realtime"\}} or \texttt{\{"refresh\_id": 8, "mode": "batch"\}};
+  \item Grafana (\url{http://localhost:3000}) $\rightarrow$ folder \emph{CON Enterprise 360};
+  \item deliverables: \texttt{python scripts/build\_con\_excel.py}, \texttt{python scripts/build\_con\_report\_numbers.py},
+        \texttt{python scripts/build\_con\_report\_figures.py r2}, then \texttt{pdflatex main.tex} twice in \texttt{docs/report\_latex\_con}.
+\end{enumerate}
+\end{document}

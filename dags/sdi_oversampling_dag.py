@@ -13,7 +13,7 @@ from datetime import datetime
 
 from airflow.sdk import Param, dag, task, get_current_context
 
-from sdi_common import DEFAULT_ARGS, LANDING_ASSET, STREAM_ASSET, on_failure, record_task
+from sdi_common import deadline_for, DEFAULT_ARGS, LANDING_ASSET, STREAM_ASSET, on_failure, record_task
 
 
 @dag(
@@ -22,10 +22,12 @@ from sdi_common import DEFAULT_ARGS, LANDING_ASSET, STREAM_ASSET, on_failure, re
     schedule=None,
     start_date=datetime(2026, 11, 1),
     catchup=False,
+    deadline=deadline_for("sdi_oversampling"),
     max_active_runs=1,
     default_args={**DEFAULT_ARGS, "on_failure_callback": on_failure},
-    params={"refresh_id": Param(1, type="integer", enum=[1, 2, 3, 4, 5, 6],
-                             description="Phase 1: 1 = 2026Q1, 2 = 2026Q2 | Phase 2: 3 = 2026Q3, 4 = 2026Q4 | Phase 3: 5 = 2027Q1, 6 = 2027Q2")},
+    params={"refresh_id": Param(1, type="integer", enum=[1, 2, 3, 4, 5, 6, 7, 8],
+                             description="Phase 1: 1 = 2026Q1, 2 = 2026Q2 | Phase 2: 3 = 2026Q3, 4 = 2026Q4 | Phase 3: 5 = 2027Q1, "
+                                         "6 = 2027Q2 | Phase 4: 7 = 2027Q3, 8 = 2027Q4")},
     tags=["sdi", "oversampling", "milestone-1"],
 )
 def sdi_oversampling():

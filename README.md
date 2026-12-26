@@ -1,6 +1,6 @@
-# Pharma Cold-Chain DWH + BI — Phase 1 (SDI) + Phase 2 (Inventory, Expiry & Replenishment) + Phase 3 (Traceability & Cold-Chain)
+# Pharma Cold-Chain DWH + BI — Phase 1 (SDI) + Phase 2 (Inventory, Expiry & Replenishment) + Phase 3 (Traceability & Cold-Chain) + Phase 4 (Enterprise Fact Constellation, bonus)
 
-**Intelligent Data Architectures · Fall 2026 · Phases 1–3 complete (SDI, IER and TRC marts, each refreshed twice) · Phase 4 (fact constellation, bonus) in progress**
+**Intelligent Data Architectures · Fall 2026 · Phases 1–3 complete (SDI, IER and TRC marts, each refreshed twice) · Phase 4 bonus (enterprise fact constellation) complete on branch `phase4-constellation`, refreshed twice**
 
 An automated data-engineering pipeline, orchestrated by **Apache Airflow 3**, that oversamples the 7-file
 pharmaceutical supply-chain dataset, ingests it through a **FastAPI ingestion API** + Python **file watcher**,
@@ -32,6 +32,17 @@ directly. `trc_traceability_pipeline` (started when both the inventory mart and 
 in-transit vehicles), carrier OTIF & freight cost efficiency, end-to-end traceability. Refreshed twice
 (base = history through Dec 2026 → refresh 1 = 2027Q1 → refresh 2 = 2027Q2) with one manual trigger per refresh.
 
+**Phase 4 (bonus)** unifies the three marts in an **Enterprise Fact Constellation** (DuckDB schema `con`, published to
+`bi_con.*`): a weekly inventory position at the common warehouse × medicine × week grain, a FEFO lot-expiry forecast, a
+per-refresh **replenishment plan** (ABC service levels, safety stock / ROP / order-up-to, transfers, prioritised actions —
+*the answer to the inventory problem*) and a monthly enterprise KPI summary. One **master DAG** (`master_constellation`)
+triggers the refresh, waits on **cross-mart sensors**, builds, reconciles, times the multi-fact query layer (≈6× faster
+than drilling across) and publishes, under **SLA monitoring** (Airflow 3 deadline alerts + per-task SLAs) and a shared
+**retry policy**. A **multi-threaded 24/7 real-time simulator** (`con_realtime_simulator`: a clock thread + 5 producer
+threads) replays a quarter through the landing zone and the streaming API. Dashboards: **360-Degree Inventory
+Intelligence** and **Unified DE Observability** (retro pixel art, coral / aqua; the banner follows the plan's mood).
+Refreshed twice (base plan = 2027Q2 → refresh 1 = 2027Q3 via the real-time simulator → refresh 2 = 2027Q4 as a batch).
+
 ## 🗂️ Where to find everything
 
 All reports, Excel workbooks and demo videos are in [`deliverables/`](deliverables/), one numbered folder per
@@ -44,12 +55,35 @@ phase/milestone. **Index with direct links: [`deliverables/README.md`](deliverab
 | [`deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/`](deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/) | Milestone.2.SDI.BI: Report, Excel, Video |
 | [`deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/`](deliverables/02_Phase2_IER_Inventory_Expiry_Replenishment/) | Milestone.3.IER: Report, Excel, Video |
 | [`deliverables/03_Phase3_TRC_Traceability_ColdChain/`](deliverables/03_Phase3_TRC_Traceability_ColdChain/) | Milestone.4.TRC: Report, Excel, Video |
+| [`deliverables/04_Phase4_CON_Enterprise_Constellation/`](deliverables/04_Phase4_CON_Enterprise_Constellation/) | Milestone.5.CON: Report, Excel, Video (bonus) |
 
 ## 📄 Oversampling report (data generation methodology + statistics)
 
 [`deliverables/00_Oversampling_Report/Oversampling.Data.Generation.Report.pdf`](deliverables/00_Oversampling_Report/Oversampling.Data.Generation.Report.pdf) (2 pages) ·
 source: [`docs/report_latex_oversampling/`](docs/report_latex_oversampling/) · tables regenerated from every
 `data/oversampled/refresh_*/generation_stats.json` by `python scripts/build_oversampling_report_numbers.py`.
+
+## 📦 Phase 4 deliverables (bonus) — Enterprise Fact Constellation & 360° Inventory Intelligence
+
+| Deliverable | Location |
+|---|---|
+| Project report (PDF, LaTeX) | [`deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Report.pdf`](deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Report.pdf) · source: [`docs/report_latex_con/`](docs/report_latex_con/) (numbers: `scripts/build_con_report_numbers.py`, figures cropped from the real screenshots: `scripts/build_con_report_figures.py r2`) |
+| Excel workbook | [`deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Excel.xlsx`](deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Excel.xlsx) · generator: [`scripts/build_con_excel.py`](scripts/build_con_excel.py) |
+| Demo video (≤5 min) | [`deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Video.mp4`](deliverables/04_Phase4_CON_Enterprise_Constellation/Milestone.5.CON.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P4.md`](docs/VIDEO_SCRIPT_P4.md) · `python scripts/video/build_video_m2.py --phase4` (own voice: `recordings/p4/1.m4a … 15.m4a`) |
+| Constellation code | `pipeline/constellation/` (`transform.py` constellation + replenishment engine, `catalog.py` baseline vs optimised multi-fact queries, `publish.py`), `pipeline/orchestration/sla.py` (deadlines, task SLAs, retry policy), `pipeline/simulation/realtime.py` (multi-threaded simulator) |
+| DAGs | `dags/master_constellation_dag.py` (master workflow + cross-mart sensors), `dags/con_realtime_simulator_dag.py`, `dags/con_sla_fire_drill_dag.py` (proves the deadline-alert path); refresh ids 7/8 in `sdi_oversampling` |
+| Dashboards | `grafana/con_dashboards/` (generator `scripts/build_grafana_con_dashboards.py`, pixel art `scripts/build_pixel_art.py` → `grafana/assets/phase4/`) — Grafana folder *CON Enterprise 360* |
+| Refresh evidence | Grafana + Airflow screenshots after each stage: [`docs/dashboards/p4/`](docs/dashboards/p4/) (`base/`, `r1/`, `r2/`; `python scripts/capture_screens.py <stage> --phase 4`) |
+| Oversampled data | [`data/oversampled/refresh_07_2027Q3`](data/oversampled/refresh_07_2027Q3), [`refresh_08_2027Q4`](data/oversampled/refresh_08_2027Q4) |
+
+![Phase 4 constellation](docs/diagrams/p4_constellation.png)
+
+![Phase 4 master workflow](docs/diagrams/p4_master_workflow.png)
+
+**Phase 4 run** (stack up, Phases 1–3 loaded; `AIRFLOW_FERNET_KEY` set in `.env` — deadline callbacks are encrypted, so
+all Airflow containers must share one key): trigger `master_constellation` with `{"refresh_id": 7, "mode": "realtime"}`
+(simulator) or `{"refresh_id": 8, "mode": "batch"}` (oversampling). Everything downstream — the three marts, the
+constellation, `bi_con` and both dashboards — refreshes from that one trigger. SLA demo: trigger `con_sla_fire_drill`.
 
 ## 📦 Phase 3 deliverables — End-to-End Traceability & Cold-Chain (due 14 Dec 2026)
 
@@ -188,7 +222,7 @@ pytest -q tests
 ## 📁 Repository layout
 
 ```
-dags/                      Airflow DAGs (declarative; logic lives in pipeline/) - 9 DAGs (sdi_*, ier_*, trc_*)
+dags/                      Airflow DAGs (declarative; logic lives in pipeline/) - 12 DAGs (sdi_*, ier_*, trc_*, master_constellation, con_*)
 pipeline/
   config.py, schemas.py    sources, refresh plan, frozen data contract
   oversampling/            data generator
@@ -201,8 +235,11 @@ pipeline/
   inventory/               Phase 2 IER mart: transform, query catalog, bi_inv publish
   traceability/            Phase 3: stream.py (2-min micro-batches, speed layer), transform.py (trc mart),
                            catalog.py (query layer), publish.py (bi_trc)
+  constellation/           Phase 4: transform.py (con constellation + replenishment engine), catalog.py, publish.py (bi_con)
+  orchestration/sla.py     Phase 4: deadline alerts, task SLAs, retry policy -> ops.sla_event
+  simulation/realtime.py   Phase 4: multi-threaded 24/7 real-time simulator -> ops.simulator_event
 sql/                       Postgres bootstrap, DuckDB mart DDL, BI serving-layer DDL
-grafana/                   provisioning + 4 DE dashboards (dashboards/) + BI dashboards (bi_ / ier_ / trc_dashboards/)
+grafana/                   provisioning + 4 DE dashboards (dashboards/) + BI dashboards (bi_ / ier_ / trc_ / con_dashboards/) + pixel art (assets/phase4/)
 data/oversampled/          generated refreshes + data dictionary (committed)
 docs/                      diagrams, dashboard screenshots (m2/base|r1|r2), run evidence, report LaTeX source
 deliverables/              per-milestone reports (PDF), Excel workbooks, demo videos + oversampling report

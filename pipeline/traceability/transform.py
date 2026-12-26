@@ -125,7 +125,8 @@ def load_dims(con) -> dict:
         LEFT JOIN inv.dim_warehouse w ON w.warehouse_id = l.warehouse_id
         LEFT JOIN inv.dim_storage_zone z ON z.storage_zone_id = l.storage_zone_id
         LEFT JOIN trc.dim_vehicle v ON v.telematics_device_id = l.device_id
-        LEFT JOIN (SELECT device_id, min(event_ts) first_ts, max(event_ts) last_ts FROM inc_rc GROUP BY 1) r
+        LEFT JOIN (SELECT device_id, min(event_ts)::TIMESTAMPTZ first_ts, max(event_ts)::TIMESTAMPTZ last_ts  -- an empty
+                   FROM inc_rc GROUP BY 1) r                     -- increment reads back as VARCHAR
                ON r.device_id = l.device_id""")
     con.execute("""UPDATE trc.dim_device d SET warehouse_sk = n.wsk, zone_sk = n.zsk, vehicle_sk = n.vsk,
                           limit_min_c = n.temp_min_c, limit_max_c = n.temp_max_c, limit_max_humidity_pct = n.max_humidity_pct,
