@@ -53,8 +53,8 @@ section[class*="panel-container"]:has(.px-wrap) {{ border:2px solid {TEAL} !impo
   box-shadow:5px 5px 0 0 #000000a0 !important; }}
 .react-grid-item h2, .react-grid-item [class*="title"] h2 {{
   font-family:'Pixelify Sans', monospace !important; font-weight:600 !important; letter-spacing:.04em;
-  text-transform:uppercase; color:{AQUA} !important; font-size:21px !important; line-height:1.25 !important; }}
-[data-testid="header-container"] {{ min-height:40px !important; height:auto !important; }}
+  text-transform:uppercase; color:{AQUA} !important; font-size:28px !important; line-height:1.2 !important; }}
+[data-testid="header-container"] {{ min-height:46px !important; height:auto !important; }}
 [class*="dashboard-row"] , [data-testid*="dashboard-row-title"], [class*="row-title"] {{
   font-family:'Silkscreen', monospace !important; color:{CORAL} !important; text-transform:uppercase;
   letter-spacing:.06em; font-size:22px !important; }}
@@ -147,9 +147,9 @@ def cells_thr(col: str, steps, unit=None, decimals=None) -> dict:
 
 STAT = {"reduceOptions": {"calcs": ["lastNotNull"], "values": False, "fields": ""}, "colorMode": "value",
         "graphMode": "none", "textMode": "value", "justifyMode": "center", "wideLayout": True,
-        "text": {"valueSize": 72}}
+        "text": {"valueSize": 34}}
 STAT_TXT = {**STAT, "reduceOptions": {"calcs": ["lastNotNull"], "values": False, "fields": "/.*/"}, "textMode": "value",
-            "text": {"valueSize": 54}}
+            "text": {"valueSize": 28}}
 LEG = {"showLegend": True, "displayMode": "list", "placement": "bottom"}
 TSO = {"legend": LEG, "tooltip": {"mode": "multi", "sort": "desc"}}
 BARH = {"orientation": "horizontal", "showValue": "auto", "barWidth": 0.72, "groupWidth": 0.8, "legend": LEG,
@@ -219,10 +219,10 @@ b.text(hero("PHASE 4 · ENTERPRISE FACT CONSTELLATION", "INVENTORY<br>INTELLIGEN
             "sales × hospital demand × stock × expiry × cold chain  →  one plan",
             "hero_${mood}", "<div class='px-chip ${mood}'>NETWORK MOOD · ${mood}</div>", mood="${mood}"), h=11)
 b.add("stat", "Plan", f"""SELECT CASE WHEN plan_no = 0 THEN 'BASE' ELSE 'REFRESH ' || plan_no END AS "Plan"
-      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=6, field_cfg=fixed(CORAL), options=STAT_TXT,
+      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(CORAL), options=STAT_TXT,
       desc="Constellation plan currently published (0 = base through 2027Q2, 1 = 2027Q3, 2 = 2027Q4).")
 b.add("stat", "Stock as of", """SELECT to_char(plan_date, 'DD Mon YYYY') AS "As of" FROM bi_con.refresh_log
-      ORDER BY plan_no DESC LIMIT 1""", w=3, h=6, field_cfg=fixed(AQUA), options=STAT_TXT)
+      ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(AQUA), options=STAT_TXT)
 for title, expr, unit, col, d in [
         ("Order value", "sum(order_value_usd)", "currencyUSD", AQUA, "Expedite + Order now lines, at unit cost."),
         ("Expedite lines", "count(*) FILTER (WHERE action = 'Expedite')", "short", CORAL,
@@ -234,7 +234,7 @@ for title, expr, unit, col, d in [
         ("Healthy lines", "100.0 * count(*) FILTER (WHERE action = 'OK') / nullif(count(*), 0)", "percent", AQUA_T,
          "Share of warehouse x medicine lines inside policy.")]:
     b.add("stat", title, f"""SELECT {expr} AS "{title}" FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH}""",
-          w=3, h=6, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
+          w=3, h=4, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
 
 b.row("▚ Enterprise pulse · monthly constellation KPIs (bi_con.kpi_monthly)")
 b.add("timeseries", "Inventory turns & days of inventory", """SELECT month_start::timestamptz AS time,
@@ -409,7 +409,7 @@ for title, sql, unit, col, desc in [
          SELECT round((sum(ms) FILTER (WHERE variant = 'baseline') / nullif(sum(ms) FILTER (WHERE variant = 'optimized'
          AND query_name IN (SELECT query_name FROM m WHERE variant = 'baseline')), 0))::numeric, 1) AS "x" FROM m""",
          "x", CORAL, "Median drill-across baseline time / median constellation-table time.")]:
-    d.add("stat", title, sql, w=3, h=6, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
+    d.add("stat", title, sql, w=3, h=4, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
           options=STAT, desc=desc)
 
 d.row("▚ Workflow · every DAG of the enterprise pipeline (ops.pipeline_run)")
