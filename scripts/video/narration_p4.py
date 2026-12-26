@@ -1,5 +1,5 @@
-"""Narration + picture for Milestone.5.CON.Video (Phase 4 bonus; exported as docs/VIDEO_SCRIPT_P4.md).
-`image` = real screenshot from the running stack (scripts/capture_screens.py <stage> --phase 4) or a diagram;
+"""Narration + picture for Milestone.5.CON.Video (Phase 4 bonus; exported as docs/video_scripts/VIDEO_SCRIPT_P4.md).
+`image` = real screenshot from the running stack (scripts/dashboards/capture_screens.py <stage> --phase 4) or a diagram;
 `crop` = (left, top, right, bottom) in screenshot pixels (1920-wide full-page captures).
 Record your own voice as recordings/p4/1.m4a ... 15.m4a to replace the computer voice.
     python scripts/video/build_video_m2.py --phase4"""

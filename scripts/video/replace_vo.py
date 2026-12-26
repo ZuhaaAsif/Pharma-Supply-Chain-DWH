@@ -1,15 +1,15 @@
 """
 Replace the computer voice in the Milestone 2 video with your own recordings, one file per section.
 
-  1. Record each section of docs/VIDEO_SCRIPT_M2.md separately and name the files by section number:
+  1. Record each section of docs/video_scripts/VIDEO_SCRIPT_M2.md separately and name the files by section number:
          1.m4a  2.m4a  3.m4a  ...  14.m4a
      (any audio format: wav, mp3, m4a, ogg, opus, flac, webm ... ; "01.wav" or "section 1.mp3" also work)
   2. Put them in  recordings/m2/   (or pass another folder as the argument)
   3. Run:
          python scripts/video/replace_vo.py                 # uses recordings/m2/
          python scripts/video/replace_vo.py D:/my/vo_folder # or any folder
-         python scripts/video/replace_vo.py --phase2        # Phase 2 video: recordings/p2/, docs/VIDEO_SCRIPT_P2.md
-         python scripts/video/replace_vo.py --phase3        # Phase 3 video: recordings/p3/, docs/VIDEO_SCRIPT_P3.md
+         python scripts/video/replace_vo.py --phase2        # Phase 2 video: recordings/p2/, docs/video_scripts/VIDEO_SCRIPT_P2.md
+         python scripts/video/replace_vo.py --phase3        # Phase 3 video: recordings/p3/, docs/video_scripts/VIDEO_SCRIPT_P3.md
 
 What happens
   * each scene is rebuilt around YOUR recording: the scene lasts as long as you speak, so the screenshot scroll and

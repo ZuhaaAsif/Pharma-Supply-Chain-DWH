@@ -1,4 +1,4 @@
-"""Narration for Milestone.1.SDI.DWH.Video — one entry per scene (also exported as docs/VIDEO_SCRIPT.md)."""
+"""Narration for Milestone.1.SDI.DWH.Video — one entry per scene (also exported as docs/video_scripts/VIDEO_SCRIPT.md)."""
 SCENES = [
     ("title", "Milestone 1: Sales and Demand Intelligence data warehouse",
      "Assalam o alaikum. This is our Milestone 1 demo for the pharmaceutical cold chain project. We built the Sales and Demand "

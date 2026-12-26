@@ -1,5 +1,5 @@
-"""Narration + picture for Milestone.3.IER.Video (Phase 2; exported as docs/VIDEO_SCRIPT_P2.md).
-Every image is a real screenshot captured from the running stack after that stage (scripts/capture_screens.py --phase 2)."""
+"""Narration + picture for Milestone.3.IER.Video (Phase 2; exported as docs/video_scripts/VIDEO_SCRIPT_P2.md).
+Every image is a real screenshot captured from the running stack after that stage (scripts/dashboards/capture_screens.py --phase 2)."""
 P2 = "docs/dashboards/p2"
 
 SCENES = [

@@ -1,5 +1,5 @@
-"""Narration + picture for Milestone.2.SDI.BI.Video (also exported as docs/VIDEO_SCRIPT_M2.md).
-Every image is a real screenshot captured from the running stack after that stage (scripts/capture_screens.py)."""
+"""Narration + picture for Milestone.2.SDI.BI.Video (also exported as docs/video_scripts/VIDEO_SCRIPT_M2.md).
+Every image is a real screenshot captured from the running stack after that stage (scripts/dashboards/capture_screens.py)."""
 M2 = "docs/dashboards/m2"
 
 SCENES = [

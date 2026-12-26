@@ -25,5 +25,7 @@ deliverables/
 └── 04_Phase4_CON_Enterprise_Constellation/
 ```
 
-Where the rest lives: Airflow DAGs `dags/` · pipeline code `pipeline/` · SQL `sql/` · Grafana dashboards `grafana/` ·
-generated data + data dictionaries `data/oversampled/` · report sources `docs/report_latex_*` · run evidence `docs/evidence/`.
+Where the rest lives (full map in the [main README](../README.md#-repository-map)): Airflow DAGs `dags/` · pipeline code
+`pipeline/` · SQL `sql/` · Grafana dashboards `grafana/` · generated data + data dictionaries `data/oversampled/` ·
+report LaTeX sources `docs/report_latex_*` · screenshots `docs/dashboards/<phase>/<stage>/` · run evidence `docs/evidence/` ·
+video narration `docs/video_scripts/` · builders for reports / Excel / dashboards / videos `scripts/<kind>/`.

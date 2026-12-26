@@ -129,7 +129,7 @@ services:
       - ./grafana/ier_dashboards:/var/lib/grafana/ier-dashboards
       - ./grafana/trc_dashboards:/var/lib/grafana/trc-dashboards
       - ./grafana/con_dashboards:/var/lib/grafana/con-dashboards
-      - ./grafana/assets:/usr/share/grafana/public/img/pharma:ro      # pixel art (scripts/build_pixel_art.py)
+      - ./grafana/assets:/usr/share/grafana/public/img/pharma:ro      # pixel art (scripts/dashboards/build_pixel_art.py)
     depends_on:
       postgres: {condition: service_healthy}
 

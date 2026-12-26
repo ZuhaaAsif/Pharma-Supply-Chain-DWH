@@ -1,8 +1,8 @@
 """
 Renders deliverables/01_Phase1_SDI_Sales_Demand/Milestone2_BI/Milestone.2.SDI.BI.Video.mp4 (1920x1080, 30 fps, <= 5 min) on Windows:
-  * narration   : YOUR recordings from recordings/m2/ (1.m4a ... 14.m4a, one per section of docs/VIDEO_SCRIPT_M2.md);
+  * narration   : YOUR recordings from recordings/m2/ (1.m4a ... 14.m4a, one per section of docs/video_scripts/VIDEO_SCRIPT_M2.md);
                   any section without a recording falls back to Windows SAPI text-to-speech (voice Zira)
-  * picture     : title bar + REAL screenshot captured from the running stack (scripts/capture_screens.py);
+  * picture     : title bar + REAL screenshot captured from the running stack (scripts/dashboards/capture_screens.py);
                   tall dashboards scroll slowly from top to bottom while the scene plays
   * captions    : narration burnt in, sentence by sentence, timed by character count
   * assembly    : ffmpeg (imageio-ffmpeg binary), one clip per scene, then concatenated
@@ -36,25 +36,25 @@ PHASE4 = "--phase4" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "4"
 if PHASE4:   # Phase 4 (CON enterprise fact constellation, bonus)
     from narration_p4 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "04_Phase4_CON_Enterprise_Constellation" / "Milestone.5.CON.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P4.md", "Milestone.5.CON.Video"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "video_scripts" / "VIDEO_SCRIPT_P4.md", "Milestone.5.CON.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/con_video_p4" if os.name == "nt" else "/tmp/con_video_p4"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p4"))
 elif PHASE3:   # Phase 3 (TRC traceability & cold-chain mart)
     from narration_p3 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "03_Phase3_TRC_Traceability_ColdChain" / "Milestone.4.TRC.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P3.md", "Milestone.4.TRC.Video"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "video_scripts" / "VIDEO_SCRIPT_P3.md", "Milestone.4.TRC.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/trc_video_p3" if os.name == "nt" else "/tmp/trc_video_p3"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p3"))
 elif PHASE2:   # Phase 2 (IER inventory mart): same renderer, its own narration, output, script and recordings folder
     from narration_p2 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "02_Phase2_IER_Inventory_Expiry_Replenishment" / "Milestone.3.IER.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P2.md", "Milestone.3.IER.Video"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "video_scripts" / "VIDEO_SCRIPT_P2.md", "Milestone.3.IER.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/ier_video_p2"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p2"))
 else:
     from narration_m2 import SCENES  # noqa: E402
     OUT = ROOT / "deliverables" / "01_Phase1_SDI_Sales_Demand/Milestone2_BI" / "Milestone.2.SDI.BI.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_M2.md", "Milestone.2.SDI.BI.Video"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "video_scripts" / "VIDEO_SCRIPT_M2.md", "Milestone.2.SDI.BI.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/sdi_video_m2"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "m2"))
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wma", ".webm", ".mp4", ".mov", ".3gp", ".amr"}

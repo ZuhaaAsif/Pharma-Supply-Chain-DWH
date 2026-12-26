@@ -1,6 +1,6 @@
-"""Narration + picture for Milestone.4.TRC.Video (Phase 3; exported as docs/VIDEO_SCRIPT_P3.md).
-`image` = real screenshot from the running stack (scripts/capture_screens.py <stage> --phase 3, via run_demo_p3.py);
-`fallback` = the static re-draw of the same panel queries (scripts/build_trc_report_figures.py), used until the real
+"""Narration + picture for Milestone.4.TRC.Video (Phase 3; exported as docs/video_scripts/VIDEO_SCRIPT_P3.md).
+`image` = real screenshot from the running stack (scripts/dashboards/capture_screens.py <stage> --phase 3, via run_demo_p3.py);
+`fallback` = the static re-draw of the same panel queries (scripts/reports/build_trc_report_figures.py), used until the real
 screenshot exists. Record your own voice as recordings/p3/1.m4a ... 14.m4a to replace the computer voice."""
 P3, PV = "docs/dashboards/p3", "docs/dashboards/p3/preview"
 
