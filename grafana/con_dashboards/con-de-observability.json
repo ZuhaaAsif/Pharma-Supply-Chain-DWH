@@ -1,0 +1,1643 @@
+{
+ "uid": "con-de-observability",
+ "title": "CON \u00b7 2 \u00b7 Unified Data-Engineering Observability",
+ "description": "One pane for the whole enterprise workflow: master_constellation + the nine phase DAGs, Airflow deadline alerts / task SLAs / retries (ops.sla_event), the multi-threaded real-time simulator (ops.simulator_event), the constellation query layer (ops.query_log) and storage (ops.storage_snapshot).",
+ "tags": [
+  "con",
+  "phase-4",
+  "data-engineering"
+ ],
+ "timezone": "utc",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "1m",
+ "liveNow": false,
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Phase 4 \u00b7 CON dashboards",
+   "type": "dashboards",
+   "tags": [
+    "con"
+   ],
+   "asDropdown": true,
+   "includeVars": false,
+   "keepTime": false
+  },
+  {
+   "title": "TRC (Phase 3)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence-traceability"
+   ],
+   "asDropdown": true
+  },
+  {
+   "title": "IER (Phase 2)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence-inventory"
+   ],
+   "asDropdown": true
+  },
+  {
+   "title": "SDI (Phase 1)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence"
+   ],
+   "asDropdown": true
+  }
+ ],
+ "annotations": {
+  "list": [
+   {
+    "name": "Constellation refreshes",
+    "enable": true,
+    "iconColor": "#FF6F61",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "sdi-postgres"
+    },
+    "target": {
+     "refId": "Anno",
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT plan_date::timestamptz AS time, 'Constellation plan ' || plan_no || ': ' || plan_label AS text, 'refresh' AS tags FROM bi_con.refresh_log"
+    }
+   }
+  ]
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "demood",
+    "label": "demood",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "sdi-postgres"
+    },
+    "multi": false,
+    "includeAll": false,
+    "current": {},
+    "refresh": 1,
+    "sort": 1,
+    "query": "SELECT CASE WHEN count(*) > 0 THEN 'de_watch' ELSE 'de' END FROM ops.sla_event WHERE kind IN ('DEADLINE_MISSED', 'TASK_SLA_BREACH') AND recorded_at > now() - interval '24 hours'",
+    "definition": "SELECT CASE WHEN count(*) > 0 THEN 'de_watch' ELSE 'de' END FROM ops.sla_event WHERE kind IN ('DEADLINE_MISSED', 'TASK_SLA_BREACH') AND recorded_at > now() - interval '24 hours'",
+    "hide": 2
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "text",
+   "title": "",
+   "description": "",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "mode": "html",
+    "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;600&family=VT323&display=swap'); :root { --coral:#FF6F61; --aqua:#85CED1; --abyss:#0B1F26; --deep:#123A44; --teal:#2F6E75; --cream:#F7EBDD; } body, .main-view, [class*=\"page-wrapper\"], [class*=\"canvas-content\"], [class*=\"body-wrapper\"] { background-color:#0B1F26 !important; } body { background-image:url(/public/img/pharma/phase4/tile_calm.png) !important; background-size:64px 64px !important; image-rendering:pixelated; } .react-grid-item { font-family:'Pixelify Sans', 'VT323', monospace !important; } section[class*=\"panel-container\"]:not(:has(.px-wrap)) { background:#0B1F26d9 url(/public/img/pharma/phase4/tile_calm.png) !important; background-size:64px 64px !important; background-blend-mode:multiply; border:2px solid #2F6E75 !important; border-radius:0 !important; box-shadow:5px 5px 0 0 #000000a0, inset 0 0 0 2px #123A44 !important; } section[class*=\"panel-container\"]:not(:has(.px-wrap)):hover { border-color:#FF6F61 !important; } section[class*=\"panel-container\"]:has(.px-wrap) { border:2px solid #2F6E75 !important; border-radius:0 !important; box-shadow:5px 5px 0 0 #000000a0 !important; } .react-grid-item h2, .react-grid-item [class*=\"title\"] h2 { font-family:'Silkscreen', monospace !important; font-weight:400 !important; letter-spacing:.06em; text-transform:uppercase; color:#85CED1 !important; font-size:13px !important; } [class*=\"dashboard-row\"] , [data-testid*=\"dashboard-row-title\"], [class*=\"row-title\"] { font-family:'Silkscreen', monospace !important; color:#FF6F61 !important; text-transform:uppercase; letter-spacing:.08em; } table, [role=\"table\"] { font-family:'Pixelify Sans', monospace !important; } [role=\"table\"], [role=\"table\"] [role=\"row\"], [role=\"table\"] > div { background-color:transparent !important; } [role=\"table\"] [role=\"row\"]:hover { background-color:#2F6E7540 !important; } [role=\"columnheader\"] { color:#FF6F61 !important; font-family:'Silkscreen', monospace !important; font-size:11px !important; text-transform:uppercase; } .px-wrap { position:absolute; inset:0; overflow:hidden; image-rendering:pixelated; } .px-hero { position:absolute; inset:0; background-size:cover; background-position:center 70%; image-rendering:pixelated; } .px-hero::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg, #0000 0 3px, #0b1f2633 3px 4px); pointer-events:none; } .px-copy { position:absolute; left:3.5%; top:12%; z-index:2; } .px-kicker { font-family:'Silkscreen', monospace; color:#FF6F61; font-size:14px; letter-spacing:.25em; text-shadow:2px 2px 0 #0B1F26; } .px-title { font-family:'Silkscreen', monospace; color:#F7EBDD; font-size:62px; line-height:.95; margin:10px 0 12px; text-shadow:4px 4px 0 #0B1F26, 8px 8px 0 #0b1f2680; letter-spacing:.02em; } .px-sub { font-family:'VT323', monospace; color:#C4E8E9; font-size:26px; text-shadow:2px 2px 0 #0B1F26; } .px-chip { display:inline-block; margin-top:14px; padding:4px 10px; font-family:'Silkscreen', monospace; font-size:12px; color:#0B1F26; background:#85CED1; box-shadow:3px 3px 0 #0B1F26; letter-spacing:.12em; } .px-chip.watch { background:#FFB3AA; } .px-chip.alert { background:#FF6F61; } .px-note { font-family:'Pixelify Sans', monospace; color:#C4E8E9; font-size:14px; line-height:1.5; padding:6px 10px; } .px-note b { color:#FF6F61; font-weight:600; }</style><div class='px-wrap'><div class='px-hero' style=\"background-image:url('/public/img/pharma/phase4/banner_${demood}.png')\"></div><div class='px-copy'><div class='px-kicker'>PHASE 4 \u00b7 ENTERPRISE WORKFLOW</div><div class='px-title'>PIPELINE<br>OBSERVATORY</div><div class='px-sub'>master DAG \u00b7 cross-mart sensors \u00b7 deadlines \u00b7 retries \u00b7 real-time simulator</div><div class='px-chip'>SLA WATCH \u00b7 LAST 24 H</div></div></div>",
+    "code": {
+     "language": "html",
+     "showLineNumbers": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Workflow runs",
+   "description": "master_constellation runs in the time range.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 0,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT count(DISTINCT dag_run_id) AS \"Runs\" FROM ops.pipeline_run WHERE dag_id = 'master_constellation' AND $__timeFilter(started_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#85CED1"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Task success",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 3,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT 100.0 * count(*) FILTER (WHERE status IN ('SUCCESS','success','ok','OK')) / nullif(count(*), 0) AS \"Success\" FROM ops.pipeline_run WHERE $__timeFilter(started_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C4E8E9"
+     },
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Deadline misses",
+   "description": "Airflow 3 Deadline Alerts (DAGRUN_QUEUED_AT + interval).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 6,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT count(*) AS \"Missed\" FROM ops.sla_event WHERE kind = 'DEADLINE_MISSED' AND $__timeFilter(recorded_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Task SLA breaches",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 9,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT count(*) AS \"Breaches\" FROM ops.sla_event WHERE kind = 'TASK_SLA_BREACH' AND $__timeFilter(recorded_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C2493F"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Retries",
+   "description": "3 retries, 20 s exponential back-off, capped at 5 min.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 12,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT count(*) AS \"Retries\" FROM ops.sla_event WHERE kind = 'TASK_RETRY' AND $__timeFilter(recorded_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FFB3AA"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "Simulator events / s",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 15,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT round(avg(events_per_s)::numeric, 1) AS \"events/s\" FROM ops.simulator_event WHERE $__timeFilter(recorded_at) AND status = 'ok'"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#85CED1"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "Simulated rows",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 18,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT sum(rows_committed) AS \"Rows\" FROM ops.simulator_event WHERE $__timeFilter(recorded_at)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C4E8E9"
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 9,
+   "type": "stat",
+   "title": "Constellation speed-up",
+   "description": "Median drill-across baseline time / median constellation-table time.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 21,
+    "y": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "WITH m AS (SELECT query_name, variant, percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms) ms FROM ops.query_log WHERE query_name LIKE 'CA%' AND status = 'SUCCESS' GROUP BY 1, 2) SELECT round((sum(ms) FILTER (WHERE variant = 'baseline') / nullif(sum(ms) FILTER (WHERE variant = 'optimized' AND query_name IN (SELECT query_name FROM m WHERE variant = 'baseline')), 0))::numeric, 1) AS \"x\" FROM m"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "unit": "x",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 10,
+   "type": "row",
+   "title": "\u259a Workflow \u00b7 every DAG of the enterprise pipeline (ops.pipeline_run)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 13
+   }
+  },
+  {
+   "id": 11,
+   "type": "barchart",
+   "title": "Task runtime by DAG (median seconds)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 10,
+    "x": 0,
+    "y": 14
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT dag_id AS \"DAG\", round(percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM finished_at - started_at))::numeric, 1) AS \"Median s\", round(max(extract(epoch FROM finished_at - started_at))::numeric, 1) AS \"Max s\" FROM ops.pipeline_run WHERE finished_at IS NOT NULL AND $__timeFilter(started_at) GROUP BY 1 ORDER BY 2 DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Median s"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Max s"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 30,
+    "stacking": "none"
+   },
+   "transparent": true
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Tasks finished per hour, by status",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 14,
+    "x": 10,
+    "y": 14
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT date_trunc('hour', started_at) AS time, count(*) FILTER (WHERE lower(status) IN ('success','ok')) AS \"Succeeded\", count(*) FILTER (WHERE lower(status) NOT IN ('success','ok')) AS \"Other / failed\" FROM ops.pipeline_run WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 80,
+      "drawStyle": "bars",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "normal",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Succeeded"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Other / failed"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 13,
+   "type": "table",
+   "title": "master_constellation \u00b7 task log",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 24
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT started_at AS \"Started\", batch_label AS \"Label\", task AS \"Task\", round(extract(epoch FROM finished_at - started_at)::numeric, 1) AS \"Seconds\", status AS \"Status\", left(details::text, 160) AS \"Details\" FROM ops.pipeline_run WHERE dag_id = 'master_constellation' AND $__timeFilter(started_at) ORDER BY started_at DESC LIMIT 60"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Status"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "SUCCESS": {
+            "color": "#85CED1",
+            "index": 0
+           },
+           "success": {
+            "color": "#85CED1",
+            "index": 1
+           },
+           "ok": {
+            "color": "#85CED1",
+            "index": 2
+           },
+           "FAILED": {
+            "color": "#FF6F61",
+            "index": 3
+           },
+           "failed": {
+            "color": "#FF6F61",
+            "index": 4
+           },
+           "SKIPPED": {
+            "color": "#2F6E75",
+            "index": 5
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 14,
+   "type": "row",
+   "title": "\u259a SLAs, deadlines & retries (ops.sla_event)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 33
+   }
+  },
+  {
+   "id": 15,
+   "type": "barchart",
+   "title": "Events by DAG and kind",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 10,
+    "x": 0,
+    "y": 34
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT dag_id AS \"DAG\", count(*) FILTER (WHERE kind = 'DEADLINE_MISSED') AS \"DEADLINE_MISSED\", count(*) FILTER (WHERE kind = 'TASK_SLA_BREACH') AS \"TASK_SLA_BREACH\", count(*) FILTER (WHERE kind = 'TASK_RETRY') AS \"TASK_RETRY\", count(*) FILTER (WHERE kind = 'RUN_OK') AS \"RUN_OK\" FROM ops.sla_event WHERE $__timeFilter(recorded_at) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "DEADLINE_MISSED"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "TASK_SLA_BREACH"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C2493F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "TASK_RETRY"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "RUN_OK"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 30,
+    "stacking": "normal"
+   },
+   "transparent": true
+  },
+  {
+   "id": 16,
+   "type": "table",
+   "title": "SLA event log",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 14,
+    "x": 10,
+    "y": 34
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT recorded_at AS \"When\", kind AS \"Kind\", dag_id AS \"DAG\", task_id AS \"Task\", round(target_seconds::numeric) AS \"Target s\", round(actual_seconds::numeric, 1) AS \"Actual s\", left(details::text, 140) AS \"Details\" FROM ops.sla_event WHERE $__timeFilter(recorded_at) ORDER BY recorded_at DESC LIMIT 80"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Kind"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "DEADLINE_MISSED": {
+            "color": "#FF6F61",
+            "index": 0
+           },
+           "TASK_SLA_BREACH": {
+            "color": "#C2493F",
+            "index": 1
+           },
+           "TASK_RETRY": {
+            "color": "#FFB3AA",
+            "index": 2
+           },
+           "RUN_OK": {
+            "color": "#85CED1",
+            "index": 3
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 17,
+   "type": "bargauge",
+   "title": "Run time vs deadline (latest run of each DAG)",
+   "description": "Each DAG's elapsed time against its Deadline Alert budget (pipeline/orchestration/sla.py).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 7,
+    "w": 24,
+    "x": 0,
+    "y": 44
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT dag_id AS \"DAG\", round(100 * actual_seconds / nullif(target_seconds, 0))::int AS \"% of budget\" FROM ( SELECT DISTINCT ON (dag_id) dag_id, actual_seconds, target_seconds FROM ops.sla_event WHERE kind IN ('RUN_OK', 'DEADLINE_MISSED') AND target_seconds > 0 ORDER BY dag_id, recorded_at DESC) s ORDER BY 2 DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 120,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#85CED1",
+        "value": null
+       },
+       {
+        "color": "#FFB3AA",
+        "value": 70
+       },
+       {
+        "color": "#FF6F61",
+        "value": 100
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "lcd",
+    "showUnfilled": true,
+    "valueMode": "color",
+    "namePlacement": "left",
+    "minVizHeight": 14,
+    "maxVizHeight": 22,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": true,
+     "fields": ""
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 18,
+   "type": "row",
+   "title": "\u259a Real-time simulator \u00b7 5 producer threads + clock (ops.simulator_event)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 51
+   }
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Throughput by domain (events / s)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 52
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT recorded_at AS time, domain, events_per_s FROM ops.simulator_event WHERE $__timeFilter(recorded_at) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "manufacturing"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "shipments"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "warehouse"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "sales"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "iot"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F7EBDD"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transformations": [
+    {
+     "id": "prepareTimeSeries",
+     "options": {
+      "format": "multi"
+     }
+    }
+   ],
+   "transparent": true
+  },
+  {
+   "id": 20,
+   "type": "barchart",
+   "title": "Rows committed per simulated week",
+   "description": "Latest simulator run: each tick is one week of the quarter, all producers released together by a barrier.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 52
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT 'W' || lpad(tick::text, 2, '0') AS \"Week\", sum(rows_committed) FILTER (WHERE domain = 'manufacturing') AS \"manufacturing\", sum(rows_committed) FILTER (WHERE domain = 'shipments') AS \"shipments\", sum(rows_committed) FILTER (WHERE domain = 'warehouse') AS \"warehouse\", sum(rows_committed) FILTER (WHERE domain = 'sales') AS \"sales\", sum(rows_committed) FILTER (WHERE domain = 'iot') AS \"iot\" FROM ops.simulator_event WHERE sim_run_id = (SELECT sim_run_id FROM ops.simulator_event ORDER BY recorded_at DESC LIMIT 1) GROUP BY tick ORDER BY tick"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "manufacturing"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "shipments"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "warehouse"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "sales"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "iot"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F7EBDD"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "normal",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 21,
+   "type": "row",
+   "title": "\u259a Query layer & storage \u00b7 multi-fact baseline vs constellation (ops.query_log, ops.storage_snapshot)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 61
+   }
+  },
+  {
+   "id": 22,
+   "type": "barchart",
+   "title": "Constellation catalog: median ms, drill-across vs constellation table",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 62
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT query_name AS \"Query\", round(percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms) FILTER (WHERE variant = 'baseline')::numeric, 1) AS \"Baseline (drill-across)\", round(percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms) FILTER (WHERE variant = 'optimized')::numeric, 1) AS \"Optimized (con.*)\" FROM ops.query_log WHERE query_name LIKE 'CA%' AND status = 'SUCCESS' GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Baseline (drill-across)"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Optimized (con.*)"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "none",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 23,
+   "type": "barchart",
+   "title": "Storage by store / layer (latest snapshot, MB)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 62
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT store || ' \u00b7 ' || layer AS \"Layer\", round(sum(size_mb)::numeric, 1) AS \"MB\" FROM ops.storage_snapshot WHERE captured_at = (SELECT max(captured_at) FROM ops.storage_snapshot) GROUP BY 1 ORDER BY 2 DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "decmbytes",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#85CED1"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     },
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 30,
+    "stacking": "none"
+   },
+   "transparent": true
+  }
+ ],
+ "style": "dark",
+ "graphTooltip": 1
+}

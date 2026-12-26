@@ -146,7 +146,7 @@ def master_constellation():
         from pipeline.constellation.catalog import CATALOG
         from pipeline.query.runner import run_catalog
         t0 = time.perf_counter()
-        r = run_catalog(recon["plan_label"], triggered_by="airflow", catalog=CATALOG, snapshot_subdir="con")
+        r = run_catalog(recon["plan_label"], triggered_by="airflow", catalog=CATALOG, snapshot_subdir="constellation")  # not "con": reserved device name on Windows
         return {"executions": r["executions"], "failed": r["failed"], "label": recon["plan_label"],
                 "task_s": time.perf_counter() - t0}
 

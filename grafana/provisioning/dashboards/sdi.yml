@@ -28,3 +28,10 @@ providers:
     updateIntervalSeconds: 30
     options:
       path: /var/lib/grafana/trc-dashboards
+  - name: CON enterprise 360 dashboards (Phase 4)
+    folder: CON Enterprise 360
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/con-dashboards

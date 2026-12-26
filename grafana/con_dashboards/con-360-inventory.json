@@ -1,0 +1,2856 @@
+{
+ "uid": "con-360-inventory",
+ "title": "CON \u00b7 1 \u00b7 360\u00b0 Inventory Intelligence",
+ "description": "Phase 4 enterprise fact constellation: sales + hospital demand (SDI) x stock, expiry, FEFO (IER) x cold chain (TRC) -> one replenishment plan per refresh. Reads bi_con.*, republished by master_constellation.",
+ "tags": [
+  "con",
+  "phase-4",
+  "business-intelligence-constellation"
+ ],
+ "timezone": "utc",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "1m",
+ "liveNow": false,
+ "time": {
+  "from": "2023-01-01T00:00:00.000Z",
+  "to": "2027-12-31T23:59:59.000Z"
+ },
+ "links": [
+  {
+   "title": "Phase 4 \u00b7 CON dashboards",
+   "type": "dashboards",
+   "tags": [
+    "con"
+   ],
+   "asDropdown": true,
+   "includeVars": false,
+   "keepTime": false
+  },
+  {
+   "title": "TRC (Phase 3)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence-traceability"
+   ],
+   "asDropdown": true
+  },
+  {
+   "title": "IER (Phase 2)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence-inventory"
+   ],
+   "asDropdown": true
+  },
+  {
+   "title": "SDI (Phase 1)",
+   "type": "dashboards",
+   "tags": [
+    "business-intelligence"
+   ],
+   "asDropdown": true
+  }
+ ],
+ "annotations": {
+  "list": [
+   {
+    "name": "Constellation refreshes",
+    "enable": true,
+    "iconColor": "#FF6F61",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "sdi-postgres"
+    },
+    "target": {
+     "refId": "Anno",
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT plan_date::timestamptz AS time, 'Constellation plan ' || plan_no || ': ' || plan_label AS text, 'refresh' AS tags FROM bi_con.refresh_log"
+    }
+   }
+  ]
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "warehouse",
+    "label": "Warehouse",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "sdi-postgres"
+    },
+    "multi": true,
+    "includeAll": true,
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "refresh": 2,
+    "sort": 1,
+    "query": "SELECT DISTINCT warehouse_id FROM bi_con.replenishment_plan ORDER BY 1",
+    "definition": "SELECT DISTINCT warehouse_id FROM bi_con.replenishment_plan ORDER BY 1"
+   },
+   {
+    "name": "mood",
+    "label": "mood",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "sdi-postgres"
+    },
+    "multi": false,
+    "includeAll": false,
+    "current": {},
+    "refresh": 1,
+    "sort": 1,
+    "query": "SELECT CASE WHEN share >= 25 THEN 'alert' WHEN share >= 10 THEN 'watch' ELSE 'calm' END FROM (SELECT 100.0 * count(*) FILTER (WHERE priority = 1) / nullif(count(*), 0) AS share FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan)) s",
+    "definition": "SELECT CASE WHEN share >= 25 THEN 'alert' WHEN share >= 10 THEN 'watch' ELSE 'calm' END FROM (SELECT 100.0 * count(*) FILTER (WHERE priority = 1) / nullif(count(*), 0) AS share FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan)) s",
+    "hide": 2
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "text",
+   "title": "",
+   "description": "",
+   "gridPos": {
+    "h": 11,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "mode": "html",
+    "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;600&family=VT323&display=swap'); :root { --coral:#FF6F61; --aqua:#85CED1; --abyss:#0B1F26; --deep:#123A44; --teal:#2F6E75; --cream:#F7EBDD; } body, .main-view, [class*=\"page-wrapper\"], [class*=\"canvas-content\"], [class*=\"body-wrapper\"] { background-color:#0B1F26 !important; } body { background-image:url(/public/img/pharma/phase4/tile_calm.png) !important; background-size:64px 64px !important; image-rendering:pixelated; } .react-grid-item { font-family:'Pixelify Sans', 'VT323', monospace !important; } section[class*=\"panel-container\"]:not(:has(.px-wrap)) { background:#0B1F26d9 url(/public/img/pharma/phase4/tile_calm.png) !important; background-size:64px 64px !important; background-blend-mode:multiply; border:2px solid #2F6E75 !important; border-radius:0 !important; box-shadow:5px 5px 0 0 #000000a0, inset 0 0 0 2px #123A44 !important; } section[class*=\"panel-container\"]:not(:has(.px-wrap)):hover { border-color:#FF6F61 !important; } section[class*=\"panel-container\"]:has(.px-wrap) { border:2px solid #2F6E75 !important; border-radius:0 !important; box-shadow:5px 5px 0 0 #000000a0 !important; } .react-grid-item h2, .react-grid-item [class*=\"title\"] h2 { font-family:'Silkscreen', monospace !important; font-weight:400 !important; letter-spacing:.06em; text-transform:uppercase; color:#85CED1 !important; font-size:13px !important; } [class*=\"dashboard-row\"] , [data-testid*=\"dashboard-row-title\"], [class*=\"row-title\"] { font-family:'Silkscreen', monospace !important; color:#FF6F61 !important; text-transform:uppercase; letter-spacing:.08em; } table, [role=\"table\"] { font-family:'Pixelify Sans', monospace !important; } [role=\"table\"], [role=\"table\"] [role=\"row\"], [role=\"table\"] > div { background-color:transparent !important; } [role=\"table\"] [role=\"row\"]:hover { background-color:#2F6E7540 !important; } [role=\"columnheader\"] { color:#FF6F61 !important; font-family:'Silkscreen', monospace !important; font-size:11px !important; text-transform:uppercase; } .px-wrap { position:absolute; inset:0; overflow:hidden; image-rendering:pixelated; } .px-hero { position:absolute; inset:0; background-size:cover; background-position:center 70%; image-rendering:pixelated; } .px-hero::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg, #0000 0 3px, #0b1f2633 3px 4px); pointer-events:none; } .px-copy { position:absolute; left:3.5%; top:12%; z-index:2; } .px-kicker { font-family:'Silkscreen', monospace; color:#FF6F61; font-size:14px; letter-spacing:.25em; text-shadow:2px 2px 0 #0B1F26; } .px-title { font-family:'Silkscreen', monospace; color:#F7EBDD; font-size:62px; line-height:.95; margin:10px 0 12px; text-shadow:4px 4px 0 #0B1F26, 8px 8px 0 #0b1f2680; letter-spacing:.02em; } .px-sub { font-family:'VT323', monospace; color:#C4E8E9; font-size:26px; text-shadow:2px 2px 0 #0B1F26; } .px-chip { display:inline-block; margin-top:14px; padding:4px 10px; font-family:'Silkscreen', monospace; font-size:12px; color:#0B1F26; background:#85CED1; box-shadow:3px 3px 0 #0B1F26; letter-spacing:.12em; } .px-chip.watch { background:#FFB3AA; } .px-chip.alert { background:#FF6F61; } .px-note { font-family:'Pixelify Sans', monospace; color:#C4E8E9; font-size:14px; line-height:1.5; padding:6px 10px; } .px-note b { color:#FF6F61; font-weight:600; }</style><div class='px-wrap'><div class='px-hero' style=\"background-image:url('/public/img/pharma/phase4/hero_${mood}.png')\"></div><div class='px-copy'><div class='px-kicker'>PHASE 4 \u00b7 ENTERPRISE FACT CONSTELLATION</div><div class='px-title'>INVENTORY<br>INTELLIGENCE 360\u00b0</div><div class='px-sub'>sales \u00d7 hospital demand \u00d7 stock \u00d7 expiry \u00d7 cold chain  \u2192  one plan</div><div class='px-chip ${mood}'>NETWORK MOOD \u00b7 ${mood}</div></div></div>",
+    "code": {
+     "language": "html",
+     "showLineNumbers": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Plan",
+   "description": "Constellation plan currently published (0 = base through 2027Q2, 1 = 2027Q3, 2 = 2027Q4).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 0,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT CASE WHEN plan_no = 0 THEN 'BASE' ELSE 'REFRESH ' || plan_no END AS \"Plan\" FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "unit": "none"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/.*/"
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "valueSize": 28
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Stock as of",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 3,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT to_char(plan_date, 'DD Mon YYYY') AS \"As of\" FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#85CED1"
+     },
+     "unit": "none"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/.*/"
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "valueSize": 28
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Order value",
+   "description": "Expedite + Order now lines, at unit cost.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 6,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT sum(order_value_usd) AS \"Order value\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#85CED1"
+     },
+     "unit": "currencyUSD",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Expedite lines",
+   "description": "Inventory position below safety stock: order on the fastest lane.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 9,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT count(*) FILTER (WHERE action = 'Expedite') AS \"Expedite lines\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "unit": "short",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Transfer packs",
+   "description": "Surplus moved between warehouses instead of buying.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 12,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT sum(transfer_packs) AS \"Transfer packs\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FFB3AA"
+     },
+     "unit": "short",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "Forecast waste",
+   "description": "FEFO sell-down: stock that will expire before demand can consume it (180-day horizon).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 15,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT sum(forecast_waste_value_usd) AS \"Forecast waste\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C2493F"
+     },
+     "unit": "currencyUSD",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "QA hold packs",
+   "description": "Exposed to a TRC excursion in the last 14 days.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 18,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT sum(qa_hold_packs) AS \"QA hold packs\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "unit": "short",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 9,
+   "type": "stat",
+   "title": "Healthy lines",
+   "description": "Share of warehouse x medicine lines inside policy.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 3,
+    "x": 21,
+    "y": 11
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT 100.0 * count(*) FILTER (WHERE action = 'OK') / nullif(count(*), 0) AS \"Healthy lines\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring})"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C4E8E9"
+     },
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": ""
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 10,
+   "type": "row",
+   "title": "\u259a Enterprise pulse \u00b7 monthly constellation KPIs (bi_con.kpi_monthly)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 15
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Inventory turns & days of inventory",
+   "description": "Turns = 12 x outbound value / average stock value. The two move in opposite directions.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 0,
+    "y": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT month_start::timestamptz AS time, inventory_turns_annualised AS \"Turns (annualised)\", days_of_inventory AS \"Days of inventory\" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 18,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     },
+     "decimals": 1
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Turns (annualised)"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Days of inventory"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Days of inventory"
+      },
+      "properties": [
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Service: hospital fill rate vs stock-out rate",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 8,
+    "y": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT month_start::timestamptz AS time, hospital_fill_rate_pct AS \"Hospital fill rate %\", stockout_rate_pct AS \"Stock-out rate %\", inbound_otif_pct AS \"Inbound OTIF %\" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     },
+     "decimals": 1
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Hospital fill rate %"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Stock-out rate %"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Inbound OTIF %"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "Value at risk: waste, expiring-90d, cold-chain exposure",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 16,
+    "y": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT month_start::timestamptz AS time, waste_value_usd AS \"Expired + damaged\", exp_90_value_usd AS \"Expiring within 90 d\", cold_chain_value_exposed_usd AS \"Cold-chain exposed\" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 25,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Expired + damaged"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Expiring within 90 d"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Cold-chain exposed"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "Sales & gross margin (SDI) against average stock value (IER)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 16,
+    "x": 0,
+    "y": 25
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT month_start::timestamptz AS time, net_sales_usd AS \"Net sales\", gross_margin_usd AS \"Gross margin\", avg_stock_value_usd AS \"Avg stock value\" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "drawStyle": "line",
+      "lineInterpolation": "smooth",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Net sales"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Gross margin"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Avg stock value"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "Cold-chain excursions & reject-candidate shipments (TRC)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 16,
+    "y": 25
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT month_start::timestamptz AS time, excursions AS \"Excursions\", shipments_reject_candidate AS \"Reject-candidate shipments\" FROM bi_con.kpi_monthly WHERE $__timeFilter(month_start) ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 80,
+      "drawStyle": "bars",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Excursions"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reject-candidate shipments"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 16,
+   "type": "row",
+   "title": "\u259a Action board \u00b7 newest replenishment plan (ROP / safety stock / FEFO waste / QA hold / transfers)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 33
+   }
+  },
+  {
+   "id": 17,
+   "type": "barchart",
+   "title": "Lines by action",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 6,
+    "x": 0,
+    "y": 34
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT action AS \"Action\", count(*) AS \"Lines\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY action, priority ORDER BY priority, action"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF6F61"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 30,
+    "stacking": "none"
+   },
+   "transparent": true
+  },
+  {
+   "id": 18,
+   "type": "table",
+   "title": "Priority queue (priority 1-3)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 10,
+    "w": 18,
+    "x": 6,
+    "y": 34
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT priority AS \"P\", action AS \"Action\", warehouse_id AS \"WH\", generic_name AS \"Medicine\", abc_class AS \"ABC\", round(days_of_cover::numeric, 1) AS \"Cover d\", round(reorder_point_packs) AS \"ROP\", inventory_position_packs AS \"Position\", order_packs AS \"Order\", transfer_packs AS \"Transfer\", transfer_from_warehouse AS \"From\", round(margin_at_risk_usd) AS \"Margin at risk\", reason AS \"Why\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND priority <= 3 AND warehouse_id IN (${warehouse:sqlstring}) ORDER BY priority, margin_at_risk_usd DESC NULLS LAST LIMIT 60"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "filterable": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Action"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "QA hold": {
+            "color": "#5E2830",
+            "index": 0
+           },
+           "Expedite": {
+            "color": "#FF6F61",
+            "index": 1
+           },
+           "Transfer in": {
+            "color": "#FFB3AA",
+            "index": 2
+           },
+           "Order now": {
+            "color": "#C2493F",
+            "index": 3
+           },
+           "Markdown / transfer out": {
+            "color": "#C4E8E9",
+            "index": 4
+           },
+           "Reduce": {
+            "color": "#2F6E75",
+            "index": 5
+           },
+           "OK": {
+            "color": "#85CED1",
+            "index": 6
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Cover d"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#85CED1",
+           "value": null
+          },
+          {
+           "color": "#FF6F61",
+           "value": 0
+          },
+          {
+           "color": "#FFB3AA",
+           "value": 14
+          },
+          {
+           "color": "#85CED1",
+           "value": 30
+          }
+         ]
+        }
+       },
+       {
+        "id": "decimals",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Margin at risk"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "currencyUSD"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Why"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 420
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 19,
+   "type": "barchart",
+   "title": "Action mix per warehouse",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 44
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id AS \"Warehouse\", count(*) FILTER (WHERE action = 'QA hold') AS \"QA hold\", count(*) FILTER (WHERE action = 'Expedite') AS \"Expedite\", count(*) FILTER (WHERE action = 'Transfer in') AS \"Transfer in\", count(*) FILTER (WHERE action = 'Order now') AS \"Order now\", count(*) FILTER (WHERE action = 'Markdown / transfer out') AS \"Markdown / transfer out\", count(*) FILTER (WHERE action = 'Reduce') AS \"Reduce\", count(*) FILTER (WHERE action = 'OK') AS \"OK\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "QA hold"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5E2830"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Expedite"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Transfer in"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Order now"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C2493F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Markdown / transfer out"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reduce"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#2F6E75"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "OK"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "normal",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 20,
+   "type": "barchart",
+   "title": "ABC class: safety stock vs inventory position (packs)",
+   "description": "SS = z * sqrt(LT * sd_d^2 + d^2 * sd_LT^2), z from the ABC service level (A 98%, B 95%, C 90%).",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 44
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT abc_class || ' \u00b7 ' || round(avg(service_level_pct)) || '%' AS \"Class\", round(sum(safety_stock_packs)) AS \"Safety stock\", round(sum(reorder_point_packs)) AS \"Reorder point\", sum(inventory_position_packs) AS \"Inventory position\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY abc_class ORDER BY abc_class"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Safety stock"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reorder point"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Inventory position"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "none",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 21,
+   "type": "row",
+   "title": "\u259a Supply vs demand \u00b7 weekly position snapshot (bi_con.position_weekly)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 53
+   }
+  },
+  {
+   "id": 22,
+   "type": "timeseries",
+   "title": "Weekly outbound vs receipts vs demand (packs)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 16,
+    "x": 0,
+    "y": 54
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT week_start::timestamptz AS time, sum(outbound_packs) AS \"Outbound\", sum(receipts_packs) AS \"Receipts\", sum(demand_packs) AS \"Retail + hospital demand\" FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 10,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Outbound"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Receipts"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Retail + hospital demand"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F7EBDD"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 23,
+   "type": "barchart",
+   "title": "Days of cover by warehouse (newest week)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 16,
+    "y": 54
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id || ' ' || max(warehouse_name) AS \"Warehouse\", round((sum(eow_available_packs)::numeric / nullif(sum(outbound_packs), 0)) * 7, 1) AS \"Days of cover\" FROM bi_con.position_weekly WHERE week_start = (SELECT max(week_start) FROM bi_con.position_weekly) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY warehouse_id ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "d",
+     "decimals": 1,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#FF6F61",
+        "value": null
+       },
+       {
+        "color": "#FFB3AA",
+        "value": 21
+       },
+       {
+        "color": "#85CED1",
+        "value": 45
+       }
+      ]
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 30,
+    "stacking": "none"
+   },
+   "transparent": true
+  },
+  {
+   "id": 24,
+   "type": "timeseries",
+   "title": "Availability % and stock-out days",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 63
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT week_start::timestamptz AS time, avg(availability_pct) AS \"Availability %\", sum(stockout_days) AS \"Stock-out days\" FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "drawStyle": "line",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Availability %"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Stock-out days"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Stock-out days"
+      },
+      "properties": [
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       },
+       {
+        "id": "custom.drawStyle",
+        "value": "bars"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 70
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Availability %"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "percent"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 25,
+   "type": "barchart",
+   "title": "Demand signal: SDI trend indices behind the plan",
+   "description": "Demand per day = IER outbound (8 weeks) x blended SDI signal, clipped to 0.8-1.3.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 63
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id AS \"Warehouse\", round(avg(sales_trend_index)::numeric, 3) AS \"Retail sales trend\", round(avg(hospital_trend_index)::numeric, 3) AS \"Hospital trend\", round(avg(demand_signal_index)::numeric, 3) AS \"Blended signal\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     },
+     "decimals": 3
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Retail sales trend"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Hospital trend"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Blended signal"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "none",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 26,
+   "type": "row",
+   "title": "\u259a Expiry & cold chain \u00b7 FEFO waste forecast and excursion exposure",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 71
+   }
+  },
+  {
+   "id": 27,
+   "type": "barchart",
+   "title": "Forecast expiry waste by warehouse (USD)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 0,
+    "y": 72
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id AS \"Warehouse\", round(sum(forecast_waste_value_usd)) AS \"Forecast waste\", round(sum(margin_at_risk_usd)) AS \"Margin at risk\" FROM bi_con.replenishment_plan WHERE plan_no = (SELECT max(plan_no) FROM bi_con.replenishment_plan) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Forecast waste"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Margin at risk"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "none",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 28,
+   "type": "table",
+   "title": "Lots that will expire before they sell (FEFO sell-down)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 16,
+    "x": 8,
+    "y": 72
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id AS \"WH\", generic_name AS \"Medicine\", warehouse_lot_id AS \"Lot\", expiry_date AS \"Expires\", days_to_expiry AS \"Days\", available_packs AS \"On hand\", sellable_before_expiry AS \"Sellable\", forecast_waste_packs AS \"Waste packs\", round(forecast_waste_value_usd) AS \"Waste USD\" FROM bi_con.lot_expiry_forecast WHERE forecast_waste_packs > 0 AND warehouse_id IN (${warehouse:sqlstring}) ORDER BY forecast_waste_value_usd DESC LIMIT 40"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Days"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#85CED1",
+           "value": null
+          },
+          {
+           "color": "#FF6F61",
+           "value": 0
+          },
+          {
+           "color": "#FFB3AA",
+           "value": 60
+          },
+          {
+           "color": "#85CED1",
+           "value": 120
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Waste USD"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "currencyUSD"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "gauge",
+         "mode": "basic",
+         "valueDisplayMode": "text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 29,
+   "type": "barchart",
+   "title": "Cold-chain value exposed by warehouse (last 13 weeks)",
+   "description": "In-transit excursions are attributed to the shipment's destination warehouse.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 81
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT warehouse_id AS \"Warehouse\", round(sum(value_exposed_usd)) AS \"Value exposed\", sum(excursions) AS \"Excursions\" FROM bi_con.position_weekly WHERE week_start > (SELECT max(week_start) FROM bi_con.position_weekly) - 91 AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Value exposed"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Excursions"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Excursions"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "short"
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "none",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 30,
+   "type": "timeseries",
+   "title": "QA hold & rejected inbound (packs)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 81
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "time_series",
+     "rawQuery": true,
+     "rawSql": "SELECT week_start::timestamptz AS time, sum(packs_exposed) AS \"Packs exposed\", sum(rejected_inbound_packs) AS \"Rejected inbound\" FROM bi_con.position_weekly WHERE $__timeFilter(week_start) AND warehouse_id IN (${warehouse:sqlstring}) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 75,
+      "drawStyle": "bars",
+      "lineInterpolation": "stepAfter",
+      "pointSize": 4,
+      "showPoints": "never",
+      "gradientMode": "none",
+      "barAlignment": 0,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisBorderShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Packs exposed"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Rejected inbound"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 31,
+   "type": "row",
+   "title": "\u259a Refresh over refresh \u00b7 how the plan moved (bi_con.kpi_history, bi_con.refresh_log)",
+   "collapsed": false,
+   "panels": [],
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 89
+   }
+  },
+  {
+   "id": 32,
+   "type": "table",
+   "title": "Headline KPIs per plan",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 90
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT CASE WHEN plan_no = 0 THEN 'Base' ELSE 'Refresh ' || plan_no END AS \"Plan\", max(plan_label) AS \"Label\", max(plan_date) AS \"As of\", round(max(value) FILTER (WHERE kpi = 'replenish_lines')::numeric, 1) AS \"Replenish lines\", round(max(value) FILTER (WHERE kpi = 'expedite_lines')::numeric, 1) AS \"Expedite lines\", round(max(value) FILTER (WHERE kpi = 'transfer_lines')::numeric, 1) AS \"Transfer lines\", round(max(value) FILTER (WHERE kpi = 'order_value_usd')::numeric, 1) AS \"Order value USD\", round(max(value) FILTER (WHERE kpi = 'forecast_waste_value_usd')::numeric, 1) AS \"Forecast waste USD\", round(max(value) FILTER (WHERE kpi = 'qa_hold_packs')::numeric, 1) AS \"QA hold packs\", round(max(value) FILTER (WHERE kpi = 'healthy_pct')::numeric, 1) AS \"Healthy %\", round(max(value) FILTER (WHERE kpi = 'median_days_of_cover')::numeric, 1) AS \"Median cover d\", round(max(value) FILTER (WHERE kpi = 'month_inventory_turns_annualised')::numeric, 1) AS \"Turns\", round(max(value) FILTER (WHERE kpi = 'month_stockout_rate_pct')::numeric, 1) AS \"Stock-out %\", round(max(value) FILTER (WHERE kpi = 'month_hospital_fill_rate_pct')::numeric, 1) AS \"Hospital fill %\" FROM bi_con.kpi_history GROUP BY plan_no ORDER BY plan_no"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "center"
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#C4E8E9"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Plan"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "Base": {
+            "color": "#85CED1",
+            "index": 0
+           },
+           "Refresh 1": {
+            "color": "#FFB3AA",
+            "index": 1
+           },
+           "Refresh 2": {
+            "color": "#FF6F61",
+            "index": 2
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  },
+  {
+   "id": 33,
+   "type": "barchart",
+   "title": "Plan actions per refresh",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 96
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT CASE WHEN plan_no = 0 THEN 'Base' ELSE 'Refresh ' || plan_no END AS \"Plan\", count(*) FILTER (WHERE action = 'QA hold') AS \"QA hold\", count(*) FILTER (WHERE action = 'Expedite') AS \"Expedite\", count(*) FILTER (WHERE action = 'Transfer in') AS \"Transfer in\", count(*) FILTER (WHERE action = 'Order now') AS \"Order now\", count(*) FILTER (WHERE action = 'Markdown / transfer out') AS \"Markdown / transfer out\", count(*) FILTER (WHERE action = 'Reduce') AS \"Reduce\", count(*) FILTER (WHERE action = 'OK') AS \"OK\" FROM bi_con.replenishment_plan GROUP BY plan_no ORDER BY plan_no"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0,
+      "gradientMode": "none"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "QA hold"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5E2830"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Expedite"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF6F61"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Transfer in"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FFB3AA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Order now"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C2493F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Markdown / transfer out"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C4E8E9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reduce"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#2F6E75"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "OK"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#85CED1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "vertical",
+    "showValue": "auto",
+    "barWidth": 0.72,
+    "groupWidth": 0.8,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "barRadius": 0,
+    "xTickLabelMaxLength": 18,
+    "stacking": "normal",
+    "xTickLabelRotation": 0
+   },
+   "transparent": true
+  },
+  {
+   "id": 34,
+   "type": "table",
+   "title": "Publish log",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "sdi-postgres"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 96
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "sdi-postgres"
+     },
+     "editorMode": "code",
+     "format": "table",
+     "rawQuery": true,
+     "rawSql": "SELECT plan_no AS \"#\", plan_label AS \"Label\", plan_date AS \"As of\", position_rows AS \"Position rows\", plan_rows AS \"Plan rows\", round(publish_seconds::numeric, 2) AS \"Publish s\", published_at AS \"Published\", dag_run_id AS \"Airflow run\" FROM bi_con.refresh_log ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transparent": true
+  }
+ ],
+ "style": "dark",
+ "graphTooltip": 1
+}

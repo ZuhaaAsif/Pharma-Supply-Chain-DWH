@@ -116,6 +116,8 @@ services:
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/bi-dashboards/sdi-bi-overview.json
+      # Phase 4: the hero Text panel injects the pixel-art <style> block (fonts, dithered tiles, coral/aqua chrome)
+      GF_PANELS_DISABLE_SANITIZE_HTML: "true"
     ports: ["3000:3000"]
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning
@@ -123,6 +125,8 @@ services:
       - ./grafana/bi_dashboards:/var/lib/grafana/bi-dashboards
       - ./grafana/ier_dashboards:/var/lib/grafana/ier-dashboards
       - ./grafana/trc_dashboards:/var/lib/grafana/trc-dashboards
+      - ./grafana/con_dashboards:/var/lib/grafana/con-dashboards
+      - ./grafana/assets:/usr/share/grafana/public/img/pharma:ro      # pixel art (scripts/build_pixel_art.py)
     depends_on:
       postgres: {condition: service_healthy}
 
