@@ -53,7 +53,7 @@ section[class*="panel-container"]:has(.px-wrap) {{ border:2px solid {TEAL} !impo
   box-shadow:5px 5px 0 0 #000000a0 !important; }}
 .react-grid-item h2, .react-grid-item [class*="title"] h2 {{
   font-family:'Silkscreen', monospace !important; font-weight:400 !important; letter-spacing:.06em;
-  text-transform:uppercase; color:{AQUA} !important; font-size:13px !important; }}
+  text-transform:uppercase; color:{AQUA} !important; font-size:16px !important; line-height:1.3 !important; }}
 [class*="dashboard-row"] , [data-testid*="dashboard-row-title"], [class*="row-title"] {{
   font-family:'Silkscreen', monospace !important; color:{CORAL} !important; text-transform:uppercase;
   letter-spacing:.08em; }}
@@ -61,7 +61,11 @@ table, [role="table"] {{ font-family:'Pixelify Sans', monospace !important; }}
 [role="table"], [role="table"] [role="row"], [role="table"] > div {{ background-color:transparent !important; }}
 [role="table"] [role="row"]:hover {{ background-color:#2F6E7540 !important; }}
 [role="columnheader"] {{ color:{CORAL} !important; font-family:'Silkscreen', monospace !important;
-  font-size:11px !important; text-transform:uppercase; }}
+  font-size:13px !important; text-transform:uppercase; }}
+[role="cell"], [role="table"] [role="row"] > div {{ font-size:15px !important; }}
+[class*="LegendLabel"], [class*="legend"] button, [class*="legend"] div, [class*="VizLegend"] {{ font-size:15px !important; }}
+[class*="VizTooltip"], [class*="tooltip"] {{ font-size:15px !important; }}
+[class*="dashboard-row"] , [data-testid*="dashboard-row-title"] {{ font-size:17px !important; }}
 .px-wrap {{ position:absolute; inset:0; overflow:hidden; image-rendering:pixelated; }}
 .px-hero {{ position:absolute; inset:0; background-size:cover; background-position:center 70%;
   image-rendering:pixelated; }}
@@ -142,16 +146,17 @@ def cells_thr(col: str, steps, unit=None, decimals=None) -> dict:
 
 
 STAT = {"reduceOptions": {"calcs": ["lastNotNull"], "values": False, "fields": ""}, "colorMode": "value",
-        "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center", "wideLayout": True,
-        "text": {"titleSize": 13, "valueSize": 34}}
+        "graphMode": "none", "textMode": "value", "justifyMode": "center", "wideLayout": True,
+        "text": {"valueSize": 52}}
 STAT_TXT = {**STAT, "reduceOptions": {"calcs": ["lastNotNull"], "values": False, "fields": "/.*/"}, "textMode": "value",
-            "text": {"valueSize": 28}}
+            "text": {"valueSize": 40}}
 LEG = {"showLegend": True, "displayMode": "list", "placement": "bottom"}
 TSO = {"legend": LEG, "tooltip": {"mode": "multi", "sort": "desc"}}
 BARH = {"orientation": "horizontal", "showValue": "auto", "barWidth": 0.72, "groupWidth": 0.8, "legend": LEG,
-        "tooltip": {"mode": "multi"}, "barRadius": 0, "xTickLabelMaxLength": 30, "stacking": "none"}
+        "tooltip": {"mode": "multi"}, "barRadius": 0, "xTickLabelMaxLength": 30, "stacking": "none",
+        "text": {"valueSize": 16}}
 BARV = {**BARH, "orientation": "vertical", "xTickLabelRotation": 0, "xTickLabelMaxLength": 18}
-TABLE = {"showHeader": True, "cellHeight": "sm", "footer": {"show": False}}
+TABLE = {"showHeader": True, "cellHeight": "md", "footer": {"show": False}}
 
 
 class ConBoard(Board):
@@ -214,10 +219,10 @@ b.text(hero("PHASE 4 · ENTERPRISE FACT CONSTELLATION", "INVENTORY<br>INTELLIGEN
             "sales × hospital demand × stock × expiry × cold chain  →  one plan",
             "hero_${mood}", "<div class='px-chip ${mood}'>NETWORK MOOD · ${mood}</div>", mood="${mood}"), h=11)
 b.add("stat", "Plan", f"""SELECT CASE WHEN plan_no = 0 THEN 'BASE' ELSE 'REFRESH ' || plan_no END AS "Plan"
-      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(CORAL), options=STAT_TXT,
+      FROM bi_con.refresh_log ORDER BY plan_no DESC LIMIT 1""", w=3, h=5, field_cfg=fixed(CORAL), options=STAT_TXT,
       desc="Constellation plan currently published (0 = base through 2027Q2, 1 = 2027Q3, 2 = 2027Q4).")
 b.add("stat", "Stock as of", """SELECT to_char(plan_date, 'DD Mon YYYY') AS "As of" FROM bi_con.refresh_log
-      ORDER BY plan_no DESC LIMIT 1""", w=3, h=4, field_cfg=fixed(AQUA), options=STAT_TXT)
+      ORDER BY plan_no DESC LIMIT 1""", w=3, h=5, field_cfg=fixed(AQUA), options=STAT_TXT)
 for title, expr, unit, col, d in [
         ("Order value", "sum(order_value_usd)", "currencyUSD", AQUA, "Expedite + Order now lines, at unit cost."),
         ("Expedite lines", "count(*) FILTER (WHERE action = 'Expedite')", "short", CORAL,
@@ -229,7 +234,7 @@ for title, expr, unit, col, d in [
         ("Healthy lines", "100.0 * count(*) FILTER (WHERE action = 'OK') / nullif(count(*), 0)", "percent", AQUA_T,
          "Share of warehouse x medicine lines inside policy.")]:
     b.add("stat", title, f"""SELECT {expr} AS "{title}" FROM bi_con.replenishment_plan WHERE plan_no = {LATEST} AND {WH}""",
-          w=3, h=4, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
+          w=3, h=5, field_cfg=fixed(col, unit, 1 if unit == "percent" else 0), options=STAT, desc=d)
 
 b.row("▚ Enterprise pulse · monthly constellation KPIs (bi_con.kpi_monthly)")
 b.add("timeseries", "Inventory turns & days of inventory", """SELECT month_start::timestamptz AS time,
@@ -404,7 +409,7 @@ for title, sql, unit, col, desc in [
          SELECT round((sum(ms) FILTER (WHERE variant = 'baseline') / nullif(sum(ms) FILTER (WHERE variant = 'optimized'
          AND query_name IN (SELECT query_name FROM m WHERE variant = 'baseline')), 0))::numeric, 1) AS "x" FROM m""",
          "x", CORAL, "Median drill-across baseline time / median constellation-table time.")]:
-    d.add("stat", title, sql, w=3, h=4, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
+    d.add("stat", title, sql, w=3, h=5, field_cfg=fixed(col, unit, 1 if unit in ("percent", "x") else None),
           options=STAT, desc=desc)
 
 d.row("▚ Workflow · every DAG of the enterprise pipeline (ops.pipeline_run)")
@@ -449,7 +454,7 @@ d.add("bargauge", "Run time vs deadline (latest run of each DAG)", """SELECT dag
                                                                            {"color": CORAL, "value": 100}]}},
                  "overrides": []},
       options={"orientation": "horizontal", "displayMode": "lcd", "showUnfilled": True, "valueMode": "color",
-               "namePlacement": "left", "minVizHeight": 14, "maxVizHeight": 22,
+               "namePlacement": "left", "minVizHeight": 18, "maxVizHeight": 26, "text": {"titleSize": 15, "valueSize": 18},
                "reduceOptions": {"calcs": ["lastNotNull"], "values": True, "fields": ""}},
       desc="Each DAG's elapsed time against its Deadline Alert budget (pipeline/orchestration/sla.py).")
 
