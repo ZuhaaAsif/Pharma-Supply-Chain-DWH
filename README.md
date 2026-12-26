@@ -1,6 +1,6 @@
 # Pharma Cold-Chain DWH + BI — Phase 1 (SDI) + Phase 2 (Inventory, Expiry & Replenishment) + Phase 3 (Traceability & Cold-Chain)
 
-**Intelligent Data Architectures · Fall 2026 · Phase 1 complete: Milestone 1 (pipeline up to the query layer) + Milestone 2 (BI layer, dashboards refreshed twice)**
+**Intelligent Data Architectures · Fall 2026 · Phases 1–3 complete (SDI, IER and TRC marts, each refreshed twice) · Phase 4 (fact constellation, bonus) in progress**
 
 An automated data-engineering pipeline, orchestrated by **Apache Airflow 3**, that oversamples the 7-file
 pharmaceutical supply-chain dataset, ingests it through a **FastAPI ingestion API** + Python **file watcher**,
@@ -32,13 +32,19 @@ directly. `trc_traceability_pipeline` (started when both the inventory mart and 
 in-transit vehicles), carrier OTIF & freight cost efficiency, end-to-end traceability. Refreshed twice
 (base = history through Dec 2026 → refresh 1 = 2027Q1 → refresh 2 = 2027Q2) with one manual trigger per refresh.
 
+## 📄 Oversampling report (data generation methodology + statistics)
+
+[`deliverables/Oversampling.Data.Generation.Report.pdf`](deliverables/Oversampling.Data.Generation.Report.pdf) (2 pages) ·
+source: [`docs/report_latex_oversampling/`](docs/report_latex_oversampling/) · tables regenerated from every
+`data/oversampled/refresh_*/generation_stats.json` by `python scripts/build_oversampling_report_numbers.py`.
+
 ## 📦 Phase 3 deliverables — End-to-End Traceability & Cold-Chain (due 14 Dec 2026)
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, 5 pages, LaTeX) | [`deliverables/Milestone.1.TRC.Report.pdf`](deliverables/Milestone.1.TRC.Report.pdf) · source: [`docs/report_latex_trc/`](docs/report_latex_trc/) (numbers: `scripts/build_trc_report_numbers.py`, figures: `scripts/build_trc_report_figures.py`) |
-| Excel workbook | [`deliverables/Milestone.1.TRC.Excel.xlsx`](deliverables/Milestone.1.TRC.Excel.xlsx) · generator: [`scripts/build_trc_excel.py`](scripts/build_trc_excel.py) |
-| Demo video (≤5 min) | [`deliverables/Milestone.1.TRC.Video.mp4`](deliverables/Milestone.1.TRC.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P3.md`](docs/VIDEO_SCRIPT_P3.md) · `python scripts/video/build_video_m2.py --phase3` (own voice: `recordings/p3/1.m4a … 14.m4a`) |
+| Project report (PDF, 5 pages, LaTeX) | [`deliverables/Milestone.4.TRC.Report.pdf`](deliverables/Milestone.4.TRC.Report.pdf) · source: [`docs/report_latex_trc/`](docs/report_latex_trc/) (numbers: `scripts/build_trc_report_numbers.py`, figures: `scripts/build_trc_report_figures.py`) |
+| Excel workbook | [`deliverables/Milestone.4.TRC.Excel.xlsx`](deliverables/Milestone.4.TRC.Excel.xlsx) · generator: [`scripts/build_trc_excel.py`](scripts/build_trc_excel.py) |
+| Demo video (≤5 min) | [`deliverables/Milestone.4.TRC.Video.mp4`](deliverables/Milestone.4.TRC.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P3.md`](docs/VIDEO_SCRIPT_P3.md) · `python scripts/video/build_video_m2.py --phase3` (own voice: `recordings/p3/1.m4a … 14.m4a`) |
 | Speed layer + mart code | `pipeline/traceability/` (`stream.py`, `transform.py`, `catalog.py`, `publish.py`), `sql/06_trc_live_postgres.sql`, `sql/07_traceability_mart_ddl.sql`, `sql/08_bi_traceability_postgres.sql` |
 | DAGs | `dags/trc_telemetry_microbatch_dag.py` (every 2 min), `dags/trc_traceability_pipeline_dag.py`, `dags/trc_bi_refresh_dag.py` (+ refresh ids 5/6 and IoT generator v2 in `sdi_oversampling`) |
 | Dashboards | `grafana/trc_dashboards/` (generator `scripts/build_grafana_trc_dashboards.py`) — Grafana folder *TRC Business Intelligence*; Phase-3 panels added to the DE streaming / storage / query dashboards |
@@ -62,9 +68,9 @@ are captured after each stage. Then `python scripts/build_trc_report_numbers.py`
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, LaTeX) | [`deliverables/Milestone.1.IER.Report.pdf`](deliverables/Milestone.1.IER.Report.pdf) · source: [`docs/report_latex_ier/`](docs/report_latex_ier/) |
-| Excel workbook | [`deliverables/Milestone.1.IER.Excel.xlsx`](deliverables/Milestone.1.IER.Excel.xlsx) · generator: [`scripts/build_ier_excel.py`](scripts/build_ier_excel.py) |
-| Demo video (≤5 min, mart + dashboards refreshed twice) | [`deliverables/Milestone.1.IER.Video.mp4`](deliverables/Milestone.1.IER.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P2.md`](docs/VIDEO_SCRIPT_P2.md) |
+| Project report (PDF, LaTeX) | [`deliverables/Milestone.3.IER.Report.pdf`](deliverables/Milestone.3.IER.Report.pdf) · source: [`docs/report_latex_ier/`](docs/report_latex_ier/) |
+| Excel workbook | [`deliverables/Milestone.3.IER.Excel.xlsx`](deliverables/Milestone.3.IER.Excel.xlsx) · generator: [`scripts/build_ier_excel.py`](scripts/build_ier_excel.py) |
+| Demo video (≤5 min, mart + dashboards refreshed twice) | [`deliverables/Milestone.3.IER.Video.mp4`](deliverables/Milestone.3.IER.Video.mp4) · script: [`docs/VIDEO_SCRIPT_P2.md`](docs/VIDEO_SCRIPT_P2.md) |
 | Mart code | `pipeline/inventory/` (`transform.py`, `catalog.py`, `publish.py`), `sql/04_inventory_mart_ddl.sql`, `sql/05_bi_inventory_postgres.sql` |
 | DAGs | `dags/ier_inventory_pipeline_dag.py`, `dags/ier_bi_refresh_dag.py` (+ refresh ids 3/4 in `sdi_oversampling`) |
 | Dashboards | `grafana/ier_dashboards/` (generator `scripts/build_grafana_ier_dashboards.py`) — Grafana folder *IER Business Intelligence* |
@@ -91,8 +97,8 @@ Repository: https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH
 
 | Deliverable | Location |
 |---|---|
-| Project report (PDF, ≤5 pages, LaTeX) | [`deliverables/Milestone.1.SDI.BI.Report.pdf`](deliverables/Milestone.1.SDI.BI.Report.pdf) · source: [`docs/report_latex_bi/`](docs/report_latex_bi/) |
-| Excel workbook | [`deliverables/Milestone.1.SDI.BI.Excel.xlsx`](deliverables/Milestone.1.SDI.BI.Excel.xlsx) |
+| Project report (PDF, ≤5 pages, LaTeX) | [`deliverables/Milestone.2.SDI.BI.Report.pdf`](deliverables/Milestone.2.SDI.BI.Report.pdf) · source: [`docs/report_latex_bi/`](docs/report_latex_bi/) |
+| Excel workbook | [`deliverables/Milestone.2.SDI.BI.Excel.xlsx`](deliverables/Milestone.2.SDI.BI.Excel.xlsx) |
 | Demo video (≤5 min, DWH + dashboards refreshed twice) | [`deliverables/Milestone.2.SDI.BI.Video.mp4`](deliverables/Milestone.2.SDI.BI.Video.mp4) · script: [`docs/VIDEO_SCRIPT_M2.md`](docs/VIDEO_SCRIPT_M2.md) |
 | BI code | `dags/sdi_bi_refresh_dag.py`, `pipeline/bi/publish.py`, `sql/03_bi_postgres.sql`, `grafana/bi_dashboards/`, `scripts/build_grafana_bi_dashboards.py` |
 | Refresh evidence | dashboard screenshots after each refresh: [`docs/dashboards/m2/`](docs/dashboards/m2/) (`base/`, `r1/`, `r2/`) · run logs: [`docs/evidence/m2/`](docs/evidence/m2/) |
@@ -141,7 +147,7 @@ docker compose up -d --build              # first build takes a few minutes
 ```bash
 pip install -r requirements.txt playwright openpyxl   # host side: screenshots use your installed Chrome
 python scripts/run_demo_m2.py
-python scripts/build_bi_excel.py                      # -> deliverables/Milestone.1.SDI.BI.Excel.xlsx
+python scripts/build_bi_excel.py                      # -> deliverables/Milestone.2.SDI.BI.Excel.xlsx
 ```
 
 Then, in this order (the demo in the video):
@@ -186,5 +192,5 @@ sql/                       Postgres bootstrap, DuckDB mart DDL, BI serving-layer
 grafana/                   provisioning + 4 DE dashboards (dashboards/) + BI dashboards (bi_ / ier_ / trc_dashboards/)
 data/oversampled/          generated refreshes + data dictionary (committed)
 docs/                      diagrams, dashboard screenshots (m2/base|r1|r2), run evidence, report LaTeX source
-deliverables/              M1 + M2 reports (PDF), Excel workbooks, demo videos
+deliverables/              per-milestone reports (PDF), Excel workbooks, demo videos + oversampling report
 ```

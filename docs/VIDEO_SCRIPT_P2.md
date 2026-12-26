@@ -1,4 +1,4 @@
-# Milestone.1.IER.Video — narration script
+# Milestone.3.IER.Video — narration script
 
 ## 1. Phase 2: Inventory, Expiry & Replenishment
 

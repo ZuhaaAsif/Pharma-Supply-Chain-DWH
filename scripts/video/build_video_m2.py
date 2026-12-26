@@ -9,8 +9,8 @@ Renders deliverables/Milestone.2.SDI.BI.Video.mp4 (1920x1080, 30 fps, <= 5 min) 
 
     python scripts/video/build_video_m2.py            (scene text lives in scripts/video/narration_m2.py)
     python scripts/video/build_video_m2.py --tts      (ignore recordings, computer voice only)
-    python scripts/video/build_video_m2.py --phase2   (Phase 2 video: narration_p2.py, recordings/p2/, Milestone.1.IER.Video.mp4)
-    python scripts/video/build_video_m2.py --phase3   (Phase 3 video: narration_p3.py, recordings/p3/, Milestone.1.TRC.Video.mp4;
+    python scripts/video/build_video_m2.py --phase2   (Phase 2 video: narration_p2.py, recordings/p2/, Milestone.3.IER.Video.mp4)
+    python scripts/video/build_video_m2.py --phase3   (Phase 3 video: narration_p3.py, recordings/p3/, Milestone.4.TRC.Video.mp4;
                                                        on Linux/macOS the fallback voice is espeak-ng)
 """
 from __future__ import annotations
@@ -32,14 +32,14 @@ PHASE2 = "--phase2" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "2"
 PHASE3 = "--phase3" in sys.argv or os.getenv("SDI_VIDEO_PHASE") == "3"
 if PHASE3:   # Phase 3 (TRC traceability & cold-chain mart)
     from narration_p3 import SCENES  # noqa: E402
-    OUT = ROOT / "deliverables" / "Milestone.1.TRC.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P3.md", "Milestone.1.TRC.Video"
+    OUT = ROOT / "deliverables" / "Milestone.4.TRC.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P3.md", "Milestone.4.TRC.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/trc_video_p3" if os.name == "nt" else "/tmp/trc_video_p3"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p3"))
 elif PHASE2:   # Phase 2 (IER inventory mart): same renderer, its own narration, output, script and recordings folder
     from narration_p2 import SCENES  # noqa: E402
-    OUT = ROOT / "deliverables" / "Milestone.1.IER.Video.mp4"
-    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P2.md", "Milestone.1.IER.Video"
+    OUT = ROOT / "deliverables" / "Milestone.3.IER.Video.mp4"
+    SCRIPT_MD, SCRIPT_TITLE = ROOT / "docs" / "VIDEO_SCRIPT_P2.md", "Milestone.3.IER.Video"
     WORK = Path(os.getenv("SDI_VIDEO_WORK", "D:/tmp/ier_video_p2"))
     VO_DIR = Path(os.getenv("SDI_VO_DIR", ROOT / "recordings" / "p2"))
 else:

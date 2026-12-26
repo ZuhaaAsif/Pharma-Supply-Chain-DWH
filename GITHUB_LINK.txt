@@ -1,5 +1,5 @@
 Intelligent Data Architectures - Fall 2026
-Project: Pharma Cold-Chain DWH + BI  |  Milestone 1 - SDI (Sales & Demand Intelligence) DWH
+Project: Pharma Cold-Chain DWH + BI (Phases 1-3 complete; Phase 4 fact constellation in progress)
 
 GitHub repository:
 https://github.com/ZuhaaAsif/Pharma-Supply-Chain-DWH
@@ -8,9 +8,12 @@ Group members:
 1. Zuhaa Asif     - 29169
 2. Kashaf Saleem  - 29175
 
-Contents of the repository:
-- deliverables/Milestone.1.SDI.DWH.Report.pdf
-- deliverables/Milestone.1.SDI.DWH.Excel.xlsx
-- deliverables/Milestone.1.SDI.DWH.Video.mp4
-- dags/, pipeline/, sql/, grafana/, scripts/   (all code: Airflow, ingestion API, DWH, dashboards)
-- data/oversampled/ (oversampled data) + data/oversampled/DATA_DICTIONARY.md
+Deliverables (deliverables/):
+- Oversampling.Data.Generation.Report.pdf          data generation methodology + statistics (all refreshes)
+- Milestone.1.SDI.DWH.{Report.pdf,Excel.xlsx,Video.mp4}   Phase 1 M1 - SDI mart up to the query layer
+- Milestone.2.SDI.BI.{Report.pdf,Excel.xlsx,Video.mp4}    Phase 1 M2 - SDI BI layer, refreshed twice
+- Milestone.3.IER.{Report.pdf,Excel.xlsx,Video.mp4}       Phase 2 - Inventory, Expiry & Replenishment mart
+- Milestone.4.TRC.{Report.pdf,Excel.xlsx,Video.mp4}       Phase 3 - Traceability & Cold-Chain mart
+
+Code: dags/, pipeline/, sql/, grafana/, scripts/   (Airflow DAGs, ingestion API, DWH, dashboards)
+Data: data/oversampled/ (generated refreshes) + DATA_DICTIONARY.md / DATA_DICTIONARY_REFRESHES_3-6.md

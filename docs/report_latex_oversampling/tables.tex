@@ -1,0 +1,45 @@
+\newcommand{\RowsTable}{%
+\begin{tabularx}{\linewidth}{@{}l r RRRRRR r r@{}}
+\toprule
+\textbf{File} & \textbf{Base} & \textbf{R1}\newline{\scriptsize 2026Q1 SDI} & \textbf{R2}\newline{\scriptsize 2026Q2 SDI} & \textbf{R3}\newline{\scriptsize 2026Q3 IER} & \textbf{R4}\newline{\scriptsize 2026Q4 IER} & \textbf{R5}\newline{\scriptsize 2027Q1 TRC} & \textbf{R6}\newline{\scriptsize 2027Q2 TRC} & \textbf{New} & \textbf{+\%}\\
+\midrule
+01 master & 63 & 63 & 63 & 63 & 63 & 63 & 63 & 378 & snapshot\\
+02 manufacturing & 561 & 56 & 35 & 40 & 56 & 68 & 34 & 289 & 51.5\\
+03 delivery & 999 & 105 & 53 & 74 & 91 & 156 & 57 & 536 & 53.7\\
+04 warehouse & 112,184 & 16,004 & 14,470 & 13,428 & 14,458 & 18,419 & 16,947 & 93,726 & 83.5\\
+05 sales & 500,000 & 25,969 & 17,337 & 16,094 & 28,708 & 22,935 & 15,470 & 126,513 & 25.3\\
+06 hospital & 27,216 & 2,268 & 2,268 & 2,268 & 2,268 & 2,262 & 2,262 & 13,596 & 50.0\\
+07 IoT (stream) & 293,425 & 25,548 & 22,132 & 24,453 & 25,336 & 28,877 & 23,217 & 149,563 & 51.0\\
+\midrule
+\textbf{Total} & \textbf{934,448} & \textbf{70,013} & \textbf{56,358} & \textbf{56,420} & \textbf{70,980} & \textbf{72,780} & \textbf{58,050} & \textbf{384,601} & \textbf{41.2}\\
+malformed injected & -- & 160 & 126 & 124 & 163 & 153 & 117 & 843 & \\
+\bottomrule
+\end{tabularx}}
+
+\newcommand{\GrowthTable}{%
+\begin{tabularx}{\linewidth}{@{}l RRRRRR@{}}
+\toprule
+\textbf{Growth factor $g$} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} & \textbf{R5} & \textbf{R6}\\
+\midrule
+02 manufacturing & 0.984 & 1.049 & 0.958 & 1.016 & 1.048 & 1.021\\
+03 delivery & 1.003 & 1.003 & 0.947 & 1.000 & 1.091 & 1.095\\
+04 warehouse & 1.250 & 1.250 & 1.235 & 1.168 & 1.152 & 1.178\\
+05 sales & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900\\
+06 hospital & 1.033 & 1.036 & 1.037 & 1.034 & 1.035 & 1.033\\
+07 IoT (stream) & 0.997 & 0.990 & 0.984 & 0.993 & 1.000 & 1.000\\
+\bottomrule
+\end{tabularx}}
+
+\newcommand{\WindowTable}{%
+\begin{tabularx}{\linewidth}{@{}l l l l L@{}}
+\toprule
+\textbf{Refresh} & \textbf{Mart} & \textbf{New window} & \textbf{Template window} & \textbf{SKUs re-priced (SCD-2)}\\
+\midrule
+R1 \texttt{refresh\_01\_2026Q1} & SDI & 2026-01-01 -- 2026-03-31 & 2025-01-02 -- 2025-04-01 & MED030, MED025, MED003, MED002, MED036, MED039\\
+R2 \texttt{refresh\_02\_2026Q2} & SDI & 2026-04-01 -- 2026-06-30 & 2025-04-02 -- 2025-07-01 & MED018, MED010, MED029, MED056, MED048, MED045\\
+R3 \texttt{refresh\_03\_2026Q3} & IER & 2026-07-01 -- 2026-09-30 & 2025-07-02 -- 2025-10-01 & MED042, MED025, MED043, MED055, MED061, MED048\\
+R4 \texttt{refresh\_04\_2026Q4} & IER & 2026-10-01 -- 2026-12-31 & 2025-10-02 -- 2026-01-01 & MED047, MED022, MED017, MED038, MED007, MED018\\
+R5 \texttt{refresh\_05\_2027Q1} & TRC & 2027-01-01 -- 2027-03-31 & 2026-01-02 -- 2026-04-01 & MED003, MED036, MED051, MED040, MED046, MED009\\
+R6 \texttt{refresh\_06\_2027Q2} & TRC & 2027-04-01 -- 2027-06-30 & 2026-04-02 -- 2026-07-01 & MED057, MED052, MED034, MED010, MED062, MED013\\
+\bottomrule
+\end{tabularx}}

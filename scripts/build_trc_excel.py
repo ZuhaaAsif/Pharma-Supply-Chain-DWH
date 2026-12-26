@@ -1,5 +1,5 @@
 """
-Builds the Phase-3 workbook (deliverables/Milestone.1.TRC.Excel.xlsx) from the live BI serving layer (Postgres
+Builds the Phase-3 workbook (deliverables/Milestone.4.TRC.Excel.xlsx) from the live BI serving layer (Postgres
 bi_trc.*), the speed layer (trc_live.*), ops.* logs and the DuckDB traceability mart, after the base load + 2
 refreshes. Rates, shares, deltas, cost ratios and the detection recall are Excel FORMULAS over the exported rows,
 so every number can be audited; the zone heatmap uses Excel colour-scale conditional formatting.
@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from pipeline import config  # noqa: E402
 from pipeline.db import duck  # noqa: E402
 
-OUT = ROOT / "deliverables" / "Milestone.1.TRC.Excel.xlsx"
+OUT = ROOT / "deliverables" / "Milestone.4.TRC.Excel.xlsx"
 PG = psycopg2.connect(config.PG_DSN, options="-c timezone=UTC")
 F = "Arial"
 HDR, KPI_FILL = PatternFill("solid", fgColor="1F3A5F"), PatternFill("solid", fgColor="F3F2EE")

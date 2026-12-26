@@ -1,5 +1,5 @@
 """
-Builds deliverables/Milestone.1.SDI.BI.Excel.xlsx from the live BI serving layer (Postgres bi.*) after the
+Builds deliverables/Milestone.2.SDI.BI.Excel.xlsx from the live BI serving layer (Postgres bi.*) after the
 base load + 2 refreshes. Ratios, deltas and percentages are Excel FORMULAS over the exported rows,
 so the workbook can be audited cell by cell.
 
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline import config  # noqa: E402
 
-OUT = ROOT / "deliverables" / "Milestone.1.SDI.BI.Excel.xlsx"
+OUT = ROOT / "deliverables" / "Milestone.2.SDI.BI.Excel.xlsx"
 PG = psycopg2.connect(config.PG_DSN, options="-c timezone=UTC")
 F = "Arial"
 HDR, KPI_FILL = PatternFill("solid", fgColor="1F3A5F"), PatternFill("solid", fgColor="F3F2EE")

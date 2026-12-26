@@ -1,0 +1,96 @@
+% Oversampling.Report  -  build:  python scripts/build_oversampling_report_numbers.py ; pdflatex main.tex (x2)
+% numbers.tex / tables.tex are generated from data/oversampled/refresh_*/generation_stats.json
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.5cm,top=1.35cm,bottom=1.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{55534E}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\setlist{itemsep=0.5pt,topsep=2pt,leftmargin=1.2em}
+\captionsetup{font={small,it},labelfont={bf},skip=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Oversampling.Report \,\textperiodcentered\, Pharma Cold-Chain DWH + BI \,\textperiodcentered\, Data Oversampling Layer}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\input{numbers.tex}
+\input{tables.tex}
+
+\begin{document}
+{\LARGE\bfseries\color{navy} Data Oversampling Layer --- Generation Methodology \& Statistics}\\[2pt]
+{\small\color{muted} Intelligent Data Architectures, Fall 2026 \;\textperiodcentered\; Zuhaa Asif (29169), Kashaf Saleem (29175)\\
+code: \texttt{pipeline/oversampling/generator.py}, DAG \texttt{sdi\_oversampling}}
+
+\section{Purpose and orchestration}
+The pipeline has to look like a live 24/7 operation, so new records must keep arriving in all 7 source files and every
+mart must visibly refresh twice over \emph{different time periods}. The generator produces one new calendar quarter per
+refresh, \emph{appended} to the history already in the DWH (nothing is deleted or rewritten). It runs as the Airflow DAG
+\texttt{sdi\_oversampling} with parameter \texttt{refresh\_id}:
+\texttt{plan\_refresh} $\rightarrow$ \texttt{generate} $\rightarrow$ \texttt{quality\_check} $\rightarrow$ \texttt{publish}.
+\texttt{publish} copies the six batch files into the landing zone watched by the file-watcher and replays the IoT file through
+the streaming ingestion API; its Airflow Assets then start the ingestion, mart and BI-refresh DAGs automatically.
+So far \NRefresh{} refreshes have been generated: two per mart (Phase 1 SDI, Phase 2 IER, Phase 3 TRC).
+
+\begin{center}\small\WindowTable\end{center}
+
+\section{Method: seasonal temporal bootstrap}
+\begin{itemize}
+\item \textbf{Template = same quarter one year earlier.} This keeps seasonality (e.g.\ winter demand peaks, summer
+      temperature excursions) instead of averaging it away.
+\item \textbf{Whole rows / whole entities are resampled with replacement}: complete shipments (all lines), complete
+      warehouse-lot trajectories, complete sales rows. This preserves the joint distribution of
+      channel $\times$ pharmacy $\times$ segment $\times$ payer, which per-column sampling or SMOTE-style interpolation would break.
+\item \textbf{Dates shift by a whole number of 52-week blocks}, so weekday patterns and intervals inside a row
+      (dispatch $\rightarrow$ arrival, manufacture $\rightarrow$ expiry) survive unchanged.
+\item \textbf{Keys and lineage.} New primary keys continue each file's own sequence. Foreign keys are re-pointed to entities
+      generated in the same refresh (sale $\rightarrow$ new lot $\rightarrow$ new shipment $\rightarrow$ new batch), so
+      end-to-end traceability holds for new data too.
+\item \textbf{Business rules re-applied} (found by profiling the base data): Gross = Qty $\times$ RRP, COGS = Qty $\times$
+      wholesale price, Tax = 6\% of Net, Closing = Opening + Received $-$ Dispensed $-$ Wastage, DaysToExpiry recomputed,
+      breach flags re-derived from each medicine's temperature limits.
+\item \textbf{SCD-2 exercise:} 6 SKUs (10\%) are re-priced by +3--8\% in every refresh, creating new \texttt{dim\_medicine} versions.
+\item \textbf{IoT generator v2 (refreshes 5--6, Phase 3):} each warehouse logger replays its own series from the same quarter
+      with $\pm$0.3\,\textdegree C / $\pm$0.8\,\%RH jitter; every new shipment gets the full trace of a similar base shipment
+      (same transport mode, cold-chain flag, closest transit time) on a new logger. Known reefer, HVAC and humidity faults
+      are injected as ground truth to measure excursion-detection recall.
+\item \textbf{Deliberate corruption:} 0.3\% of rows are malformed (\BadKinds) to prove the staging validation rules catch them.
+\end{itemize}
+
+\section{Why this much data}
+Volume per file and refresh = template rows $\times$ $g$, where $g$ is the file's own trailing-12-month growth, clipped to
+0.90--1.25. A new quarter therefore has the \emph{same density as history}: trend charts show no artificial cliff or spike,
+and quarter-on-quarter comparisons are like-for-like. Hospital demand is a complete panel (12 hospitals $\times$ 63 SKUs
+$\times$ 3 months $\approx$ 2,268 rows), and master data is a full 63-row snapshot each time. An average refresh of
+\AvgRefresh{} rows (\SalesPerQ{} sales, \WhPerQ{} warehouse snapshots, \IotPerQ{} IoT readings) is large enough to move every
+KPI visibly (a new top-10 mover list, new near-expiry lots, new excursions each quarter) yet small enough to ingest and refresh
+all marts within minutes on a 4\,GB laptop Docker VM, which keeps the live demo practical.
+
+\section{Statistics of the generated data}
+\begin{center}\small\RowsTable\end{center}
+\captionof{table}{Rows generated per file and refresh (R1--R2 Phase 1, R3--R4 Phase 2, R5--R6 Phase 3). In total
+\NewRows{} new rows were added to the \BaseRows{} base rows (+\NewPct\%), of which \BadRows{} (\BadPct\%) were deliberately malformed.}
+
+\begin{center}\small\GrowthTable\end{center}
+\captionof{table}{Growth factor $g$ applied to the template volume. Sales is held at the lower clip (0.90) because its
+trailing 12-month trend is below $-$10\%; warehouse snapshots carry the steepest trend in the base data and are held near the upper clip.}
+
+{\raggedright Full column-level treatment (type, nulls, example and generation rule for every column):
+\texttt{data/oversampled/DATA\_DICTIONARY.md} and \texttt{DATA\_DICTIONARY\_REFRESHES\_3-6.md}; raw per-refresh statistics:
+\texttt{data/oversampled/refresh\_*/generation\_stats.json}.\par}
+\end{document}
